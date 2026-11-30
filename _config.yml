@@ -1,0 +1,5 @@
+# GitHub Pages: publish only the site pages, not the working notes
+exclude:
+  - README.md
+  - FIGURES-TO-VERIFY.md
+  - _build

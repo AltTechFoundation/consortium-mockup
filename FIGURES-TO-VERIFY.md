@@ -21,8 +21,10 @@ Every number in the mockup was taken from the current alttechconsortium.in site 
 
 ## Decisions needed
 1. **A2W ownership.** The A2W page says A2W is AltTech Foundation's offer. Here it is shown as the Consortium's water offer. Who offers A2W commercially?
-2. **Public contact.** The mockup uses the live site's details: Hariharan@alttech.foundation and +91 91484 83490. Should the Consortium have its own general address?
+2. **Public contact.** Done: rangarajan@alttech.foundation and surabhi.jha@alttech.foundation, phone +91 98454 50543. The "Get my savings estimate" emails go to both of them.
 3. **"We give back".** The mockup says net proceeds go into Foundation Green, RainReach and WOW Action Forum "with our sister organisation, AltTech Foundation". Confirm that wording. Add one impact number per programme if you have them.
 4. **Savings estimate.** The CTAs now read "See what you could save" and "Get my savings estimate". If the estimate is free, adding "free" would make them stronger. The four questions (building type and location, area or rooms, monthly power spend, monthly water spend) are new. Adjust them if you want different inputs.
 5. **Team.** Dr Hariharan's and UVK's roles are taken from their bios. Replace them with their actual titles. Mahesh S, Athul S and Lakshmikanth are marked as placeholders on the page.
-6. **Removed pages.** Success Stories (placeholder text) and Team (empty) are left out. Add real case studies when you have them.
+6. **"We guarantee the savings".** The site now promises guaranteed savings (home, sectors, commitments, How it works, contact). Make sure contracts back this, e.g. a minimum saving or a price cap, and decide whether to say what the guarantee covers.
+7. **Capex option.** Solutions now offers two ways to pay: a BOOT subscription (5 years for water; term set per site for energy and air) or capex with payback in under 36 months. Confirm the 36-month ceiling holds for every offer, especially solar.
+8. **Removed pages.** Success Stories (placeholder text) and Team (empty) are left out. Add real case studies when you have them.

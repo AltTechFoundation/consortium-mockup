@@ -24,6 +24,10 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 
   var reduce = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || /[?&]static/.test(location.search);
+  // home film: no autoplay for reduce-motion visitors (poster frame stays)
+  Array.prototype.forEach.call(document.querySelectorAll("video.film"), function (v) {
+    if (reduce) { v.removeAttribute("autoplay"); v.pause(); }
+  });
 
   // Reveal on scroll
   var items = document.querySelectorAll(".card, .pain, .step, .offer-tile, .sector, .big-number, .person, .post, .stage, .ask-card, .cta-row, .offer-card");

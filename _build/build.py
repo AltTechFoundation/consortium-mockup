@@ -5,13 +5,16 @@ Every page shares the same header, footer and stylesheet (assets/style.css).
 All figures come from the current alttechconsortium.in site or the A2W page;
 see FIGURES-TO-VERIFY.md before the mockup becomes real copy.
 """
+import html as htmllib
+import json
 import os
+import re
 from urllib.parse import quote
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 EMAILS = [("Rangarajan VG", "Partnerships", "rangarajan@alttech.foundation"),
-          ("Surabhi Jha", "Business Development", "surabhi.jha@alttech.foundation")]
+          ("Surabhi Jha", "Outreach and Service", "surabhi.jha@alttech.foundation")]
 EMAIL = ",".join(e for _, _, e in EMAILS)   # mailto: goes to both
 PHONE = "+91 98454 50543"
 PHONE_HREF = "+919845450543"
@@ -31,22 +34,71 @@ SOLUTION_MENU = [
 
 FOUNDATION = "https://alttech.foundation/"
 
+# ---------------------------------------------------------------- SEO
+# The final address of the site. Canonical links, the sitemap, social cards and
+# llms.txt all point here. Change it if the site goes live somewhere else.
+SITE = "https://www.alttechconsortium.in/"
+# While this is a design mockup on GitHub Pages, keep search engines out, so the
+# mockup never competes with the real site. Set to True only on the real domain.
+INDEXABLE = False
+
+KEYWORDS = ["Net Zero Water", "Net Zero Water India", "Net Zero Energy", "Watergy",
+            "green technologies", "green building technologies", "water management for buildings",
+            "wastewater recycling", "rainwater harvesting", "BOOT water plant", "zero capex water",
+            "energy efficiency", "solar for buildings", "HVAC and chiller efficiency",
+            "power quality monitoring", "ESG and BRSR water reporting"]
+
+# filename: (title, meta description, page type for structured data)
+SEO = {
+    "index.html": ("Net Zero Water & Energy for Buildings in India | AltTech Consortium",
+                   "Green technologies for Net Zero Water and Net Zero Energy. We fund, build and run water, energy and air systems for buildings in India. Zero capital.", "home"),
+    "solutions.html": ("Green Technologies for Water, Energy & Air | AltTech Consortium",
+                   "Green technologies for buildings: Net Zero Water (A2W), solar + efficiency, power monitoring and cooling. Zero capital on BOOT, or capex back in 36 months.", "collection"),
+    "water.html": ("Net Zero Water for Buildings in India: A2W | AltTech Consortium",
+                   "A2W Assured Water: we fund, build and run your water system for 5 years on BOOT, then it's yours. Reuse, rainwater and compliance, towards Net Zero Water.", "service"),
+    "cooling.html": ("Chiller & HVAC Efficiency, Cleaner Air | AltTech Consortium",
+                   "Your central AC takes nearly 60% of your power bill. We re-engineer chillers and AHUs to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.", "service"),
+    "solar.html": ("Net Zero Energy: Solar + Efficiency | AltTech Consortium",
+                   "Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy, with 20–70% off the energy bill. Zero capital on BOOT.", "service"),
+    "monitoring.html": ("Power Quality & Energy Monitoring | AltTech Consortium",
+                   "Fix power quality at the transformer and meter every high-value asset. Save 8–12% on your local grid and about 25% with full monitoring, so savings stay saved.", "service"),
+    "sectors.html": ("Net Zero Water & Energy for Hotels, Malls, Tech Parks | AltTech",
+                   "Hotels, hospitals, malls, tech parks, campuses and factories: where each loses water and energy, and how AltTech Consortium cuts it with guaranteed savings.", "page"),
+    "how-it-works.html": ("How It Works: Zero-Capital BOOT Model | AltTech Consortium",
+                   "Four steps from your first email to a running water or energy system in 3–6 months. Zero capital on BOOT, or capex paid back in under 36 months.", "page"),
+    "about.html": ("About Us: Net Zero Water & Energy Team | AltTech Consortium",
+                   "Engineers and economists with 30+ years on zero-energy buildings, 3,000+ energy audits and 200M+ sq ft of sustainability consulting across India.", "about"),
+    "give-back.html": ("We Give Back: AltTech Foundation | AltTech Consortium",
+                   "Our net proceeds fund sustainability education and action through our sister organisation, AltTech Foundation: Foundation Green, RainReach and WOW.", "page"),
+    "resources.html": ("Net Zero Water, Energy & Watergy Essays | AltTech Consortium",
+                   "Essays on Net Zero Water, Net Zero Energy and watergy: how India's buildings and cities use water, energy and air, and how to use all three better.", "page"),
+    "contact.html": ("Get Your Water & Energy Savings Estimate | AltTech Consortium",
+                   "Answer four quick questions and see what your building will save on water and energy. Call +91 98454 50543 or email the AltTech Consortium team.", "contact"),
+}
+CRUMB = {"water.html": "solutions", "cooling.html": "solutions", "solar.html": "solutions", "monitoring.html": "solutions"}
+
 NAV = [
     ("home", "index.html", "Home"),
+    ("about", "about.html", "About us"),
     ("solutions", "solutions.html", "Solutions"),
     ("sectors", "sectors.html", "Who we work with"),
     ("how", "how-it-works.html", "How it works"),
-    ("about", "about.html", "About"),
     ("giveback", "give-back.html", "We give back"),
     ("resources", "resources.html", "Resources"),
 ]
 
 
 # ---------------------------------------------------------------- helpers
-def hero(eyebrow, h1, p, buttons, slim=False):
+def hero(eyebrow, h1, p, buttons, slim=False, film=False):
     btns = "".join('<a class="btn %s" href="%s">%s</a>' % (c, h, t) for t, h, c in buttons)
+    if film:
+        art = ('<div class="hero-film"><video class="film" autoplay muted loop playsinline preload="metadata" '
+               'poster="assets/hero-poster.jpg" aria-label="Animation: a building\'s water system, from failing plant to a managed, monitored network">'
+               '<source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video></div>')
+    else:
+        art = '<div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc" data-speed="0.32"></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>'
     return f"""
-<section class="hero{' slim' if slim else ''}">
+<section class="hero{' slim' if slim else ''}{' has-film' if film else ''}">{art if film else ''}
   <div class="wrap">
     <div class="hero-copy" data-speed="-0.08">
       <p class="eyebrow">{eyebrow}</p>
@@ -54,7 +106,7 @@ def hero(eyebrow, h1, p, buttons, slim=False):
       <p>{p}</p>
       <div class="hero-actions">{btns}</div>
     </div>
-    <div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc" data-speed="0.32"></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>
+    {'' if film else art}
   </div>
 </section>"""
 
@@ -166,8 +218,91 @@ def ticks(items):
     return '<ul class="ticks">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
 
 
+
+# ------------------------------------------------------------ SEO head
+def _text(h):
+    """HTML fragment -> plain text."""
+    return htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def url_for(filename):
+    return SITE if filename == "index.html" else SITE + filename
+
+
+ORG = {
+    "@type": "Organization", "@id": SITE + "#org", "name": "AltTech Consortium", "url": SITE,
+    "logo": SITE + "assets/logo.png", "image": SITE + "assets/hero-poster.jpg",
+    "description": "AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air, with zero capital on a BOOT model and guaranteed savings.",
+    "email": EMAILS[0][2], "telephone": "+91-98454-50543",
+    "address": {"@type": "PostalAddress", "streetAddress": "252, 2nd Main, 5th Cross, RMV II Stage",
+                "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560094", "addressCountry": "IN"},
+    "areaServed": {"@type": "Country", "name": "India"},
+    "knowsAbout": KEYWORDS,
+    "contactPoint": [{"@type": "ContactPoint", "contactType": r, "email": e, "telephone": "+91-98454-50543",
+                      "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Kannada"]} for _, r, e in EMAILS],
+}
+
+
+def seo_head(key, filename, title, description, body):
+    url = url_for(filename)
+    t, d = htmllib.escape(title, quote=True), htmllib.escape(description, quote=True)
+    graph = [ORG]
+    kind = SEO.get(filename, ("", "", "page"))[2]
+    if kind == "home":
+        graph.append({"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": "AltTech Consortium",
+                      "publisher": {"@id": SITE + "#org"}, "inLanguage": "en-IN"})
+    if kind == "service":
+        h1 = re.search(r"<p class=\"eyebrow\">(.*?)</p>", body)
+        graph.append({"@type": "Service", "name": _text(h1.group(1)) if h1 else title, "url": url,
+                      "description": description, "provider": {"@id": SITE + "#org"},
+                      "areaServed": {"@type": "Country", "name": "India"},
+                      "serviceType": "Green building technology", "category": "Net Zero water and energy"})
+    if kind == "collection":
+        graph.append({"@type": "ItemList", "name": "AltTech Consortium solutions", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": _text(n), "url": url_for(h)} for i, (h, n, _) in enumerate(SOLUTION_MENU, 1)]})
+    qas = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", body, re.S)
+    if qas and key != "about":
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}} for q, a in qas]})
+    if filename != "index.html":
+        crumbs = [("Home", SITE)]
+        if filename in CRUMB:
+            crumbs.append(("Solutions", url_for("solutions.html")))
+        crumbs.append((_text(title.split("|")[0]).strip(), url))
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    robots = "index, follow, max-image-preview:large" if INDEXABLE else "noindex, nofollow"
+    return f"""<meta name="robots" content="{robots}">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#022323">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AltTech Consortium">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/hero-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{SITE}assets/hero-poster.jpg">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="llms.txt">
+<script type="application/ld+json">{ld}</script>"""
+
+
 # ----------------------------------------------------------- page frame
+BUILT = {}
+
+
 def page(key, filename, title, description, body):
+    if filename in SEO:
+        title, description = SEO[filename][0], SEO[filename][1]
+    BUILT[filename] = (title, description, body)
     parts = []
     for k, h, t in NAV:
         cur = ' aria-current="page"' if k == key else ""
@@ -183,13 +318,11 @@ def page(key, filename, title, description, body):
             parts.append('<a href="%s"%s>%s</a>' % (h, cur, t))
     links = "".join(parts)
     html = f"""<!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{title}</title>
-<meta name="description" content="{description}">
+{seo_head(key, filename, title, description, body)}
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,13 +347,13 @@ def page(key, filename, title, description, body):
     <div class="foot-grid">
       <div>
         <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium">
-        <p>AltTech Consortium designs, funds, builds and runs water, energy and air systems for buildings.</p>
+        <p>AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air.</p>
         <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" style="text-decoration:underline">AltTech Foundation ↗</a></p>
       </div>
       <div><h4>Solutions</h4><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
       <div><h4>Company</h4><ul>
-        <li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
+        <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
       <div><h4>Contact</h4>
         {"".join(f'<p><a href="mailto:{e}">{e}</a></p>' for _, _, e in EMAILS)}
         <p><a href="tel:{PHONE_HREF}">{PHONE}</a></p>
@@ -292,7 +425,7 @@ def outcomes(items):
   <div class="wrap">
     {head("What you get", "Your bill. Your site. The planet.")}
     {cards(items, "grid-3")}
-    <p class="cta-row"><a class="btn btn-sun" href="contact.html">See what you'd save →</a><span>No capital from you. Savings measured every day.</span></p>
+    <p class="cta-row"><a class="btn btn-sun" href="contact.html">See what you'll save →</a><span>Zero capital on BOOT. Savings measured every day.</span></p>
   </div>
 </section>"""
 
@@ -306,10 +439,10 @@ def build():
          "AltTech Consortium funds, builds and runs the water, energy and air systems in your building.",
          hero("AltTech Consortium", "Assured water.<br>Zero capital.<br>Lower bills.",
               "We fund, build and run the systems behind your building's water, energy and air. You keep your capital. We guarantee the savings.",
-              [("Talk to us", "contact.html", "btn-sun"), ("See our solutions", "solutions.html", "btn-line")])
+              [("Talk to us", "contact.html", "btn-sun"), ("See our solutions", "solutions.html", "btn-line")], film=True)
          + stats([("₹0", "Capital for your water plant"), ("3 yrs", "Water price locked at what you pay today"), ("5 yrs", "Then the water plant is yours")],
                  "The water offer in three numbers")
-         + problem("The problem", "Water is your biggest headache.", "₹40–60", "Lakhs a year",
+         + problem("The problem", "Your focus is business. We'll take care of water.", "₹40–60", "Lakhs a year",
                    "What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.",
                    [("Water arrives by tanker", "Each tanker costs ₹1,000–3,000, and the borewell goes deeper every year."),
                     ("Water compliance piles up", "Groundwater, pollution-control and drinking-water rules, each filed separately."),
@@ -321,6 +454,15 @@ def build():
   <div class="wrap">
     {head("What we do", "Water. Energy. Air.", "Four offers across the three things every building runs on. Each one funded by us, built by us and measured every day.")}
     {tiles()}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {head("Green technologies, explained", "Net Zero Water. Net Zero Energy. Watergy.", "Three ideas behind everything we build.")}
+    {cards([("Net Zero Water", "Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain."),
+            ("Net Zero Energy", "Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar."),
+            ("Watergy", "Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.")], "grid-3")}
+    <p class="cta-row"><a class="btn btn-sun" href="solutions.html">See the technologies →</a><span>Built for Indian buildings. Funded by us, or paid back in under 36 months.</span></p>
   </div>
 </section>"""
          + commitments()
@@ -400,11 +542,11 @@ def build():
     page("solutions", "water.html", "Water · A2W Assured Water · AltTech Consortium",
          "A2W: we fund, build, own and run your water system for five years. Then the plant is yours.",
          hero("Water · A2W Assured Water", "Better water.<br>Zero capital.<br>No headache.",
-              "We fund, build, own and run your water system for five years. Then it's yours.",
+              "We fund, build, own and run your water system for five years, and take your site towards Net Zero Water. Then it's yours.",
               [("Talk to us", "contact.html", "btn-sun"), ("See how it works", "#offer", "btn-line")], slim=True)
          + stats([("₹0", "Upfront capital"), ("5 yrs", "BOOT contract, then the plant is yours"), ("3 yrs", "Price locked at what you pay today")],
                  "A2W in three numbers")
-         + problem("The problem", "Water is becoming your headache.", "₹40–60", "Lakhs a year",
+         + problem("The problem", "Managing water. Simplifying operations.", "₹40–60", "Lakhs a year",
                    "What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.",
                    [("Tankers and deeper borewells", "Each tanker costs ₹1,000–3,000. The source gets worse every year."),
                     ("Fresh water, used once", "Bengaluru uses about 180 crore litres a day, Mumbai 300 crore, Delhi 350 crore."),
@@ -466,7 +608,7 @@ def build():
                     ("Softeners wear pipes out", "Rock salt, scaling and shorter pipe life add up to constant maintenance."),
                     ("Plants drift out of tune", "Small losses from equipment side to low side, every hour it runs."),
                     ("Comfort can't slip", "Guests, patients and tenants notice the moment the AC does.")])
-         + offer("What we do", "We tune it, feed it and run it.", "No compromise on comfort. No capital from you.",
+         + offer("What we do", "We tune it, feed it and run it.", "No compromise on comfort. Zero capital on BOOT.",
                  "We study the whole plant, from equipment side to low side, and fix what wastes the most first.",
                  ["Audit the plant", "Re-engineer", "Switch to treated water", "Run &amp; maintain"],
                  [("Scope", "Chillers, cooling towers, AHUs and the water that feeds them"),
@@ -484,7 +626,7 @@ def build():
     page("solutions", "solar.html", "Solar + efficiency · AltTech Consortium",
          "Cut waste first, then make your own power. You produce what you consume.",
          hero("Solar + efficiency", "Use less.<br>Make your own.<br>Pay the grid less.",
-              "Solar pays off when you cut waste first. We get the mix right, so you produce much of what you consume.",
+              "Solar pays off when you cut waste first. We get the mix right, so you produce much of what you consume, on the road to Net Zero Energy.",
               [("Talk to us", "contact.html", "btn-sun"), ("All solutions", "solutions.html", "btn-line")], slim=True)
          + stats([("₹8–14", "What you pay per unit today"), ("20–70%", "Off your energy bill"), ("~70%", "Less grid power in hybrid mode")],
                  "Solar in three numbers")
@@ -647,12 +789,13 @@ def build():
 <section class="bg-white" id="team">
   <div class="wrap">
     {head("Meet the team", "The people who answer for your savings.")}
+    <h3 class="team-sub">Mentors</h3>
     <div class="team-grid lead-grid">
-      {person("HC", "Dr. Hariharan Chandrashekar", "Environmental economist",
+      {person("HC", "Dr. Hariharan Chandrashekar", "Mentor",
               "Thirty years on zero-energy buildings, free from the grid for energy, water and waste.",
               "Founder, BCIL AltTech Foundation",
               "Dr. Hariharan is an environmental economist, entrepreneur, sustainability professional, mentor, writer, policy advocate and urban analyst. He is founder of BCIL AltTech Foundation, a non-government, not-for-profit, industry-led and industry-managed trust. His work over thirty years has focused on zero-energy development strategies for buildings, with freedom from the grid for energy, water and waste.")}
-      {person("UV", "U V Krishna Mohan Rao", "Energy efficiency",
+      {person("UV", "U V Krishna Mohan Rao", "Mentor",
               "Nearly four decades of energy efficiency for marquee companies in India and 20 other countries.",
               "3,000+ energy audits · 200M+ sq ft",
               "An engineer with a Masters from the College of Engineering, University of Wisconsin, and IIM-A in the early 1980s. He worked for a decade with C K Prahalad. For nearly four decades he has practised energy efficiency for marquee companies in India and 20 other countries, presiding over 3,000+ energy audits. He has covered over 200 million sq ft in sustainability consulting, including IT parks, malls, hotels, resorts, residences and temple complexes.")}
@@ -661,11 +804,11 @@ def build():
     <div class="crew">
       {member("NK", "Niki N Kalpa", "Senior Associate, Strategy")}
       {member("RV", "Rangarajan VG", "Senior Associate, Partnerships")}
-      {member("SJ", "Surabhi Jha", "Senior Associate, Business Development")}
-      {member("PK", "Praveenkumar", "Senior Associate, Technology")}
-      {member("MS", "Mahesh S", "Associate, Coordination", True)}
-      {member("AS", "Athul S", "Associate, and EA to Dr Hariharan", True)}
-      {member("LK", "Lakshmikanth", "Associate, RWH", True)}
+      {member("SJ", "Surabhi Jha", "Senior Associate, Outreach and Service")}
+      {member("PK", "Praveen Kumar", "Senior Associate, Technology")}
+      {member("MN", "Mahesh N S", "Associate, Projects")}
+      {member("AK", "Athul Krishnan CG", "Geologist | Net Zero Manager")}
+      {member("LK", "Lakshmikanth", "Associate, RWH")}
     </div>
   </div>
 </section>"""
@@ -725,9 +868,9 @@ def build():
         f'<a class="post" href="{h}" target="_blank" rel="noopener"><div class="art"><i></i><i></i></div><div class="body"><h3>{t}</h3><p>{p}</p><span class="more">Read the essay →</span></div></a>'
         for h, t, p in posts)
     page("resources", "resources.html", "Resources · AltTech Consortium",
-         "Essays from the AltTech Consortium team on how cities and companies use water.",
-         hero("Resources", "Straight talk<br>on water.",
-              "Essays from our team on how cities and companies use water, and how to use it better.",
+         "Essays from the AltTech Consortium team on how buildings and cities use water, energy and air.",
+         hero("Resources", "Straight talk on<br>water, energy and air.",
+              "Essays and ideas from our team on Net Zero Water, Net Zero Energy and watergy: how buildings and cities use water, energy and air, and how to use all three better.",
               [("Talk to us", "contact.html", "btn-sun")], slim=True)
          + f"""
 <section>
@@ -736,7 +879,7 @@ def build():
     <div class="grid-3">{post_html}</div>
   </div>
 </section>"""
-         + strip("strip-teal", "Got a water question?", "Ask the people who wrote these.", "Ask us →", "contact.html"))
+         + strip("strip-teal", "Got a water, energy or air question?", "Ask the people behind these essays.", "Ask us →", "contact.html"))
 
     # ---------------------------------------------------------- CONTACT
     page("contact", "contact.html", "Contact · AltTech Consortium",
@@ -770,6 +913,96 @@ def build():
 </section>""")
 
 
+# ------------------------------------------------- crawler and AI files
+PAGE_ORDER = ["index.html", "solutions.html", "water.html", "solar.html", "monitoring.html", "cooling.html",
+              "sectors.html", "how-it-works.html", "about.html", "give-back.html", "resources.html", "contact.html"]
+
+
+def to_text(body, keep_ask=False):
+    """Page body -> compact Markdown: headings, paragraphs and lists only."""
+    b = re.sub(r'<p class="cta-row">.*?</p>', "", body, flags=re.S)
+    b = re.sub(r'<a class="btn[^"]*"[^>]*>.*?</a>', "", b, flags=re.S)
+    if not keep_ask:
+        b = re.sub(r'<div class="ask-card">.*?</div>', "", b, flags=re.S)
+    b = re.sub(r'<span class="(?:more|num)">.*?</span>', "", b, flags=re.S)
+    b = re.sub(r'<div class="sectors">(.*?)</div>', lambda m: "\n" + ", ".join(re.findall(r"<span>(.*?)</span>", m.group(1))) + "\n", b, flags=re.S)
+    b = re.sub(r"<video.*?</video>", "", b, flags=re.S)
+    for n in (1, 2, 3, 4):
+        b = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda m, n=n: "\n\n" + "#" * (n + 1) + " " + re.sub(r"<br\s*/?>", " ", m.group(1)) + "\n", b, flags=re.S)
+    b = re.sub(r"<summary>(.*?)</summary>", r"\n\n**Q: \1**\n", b, flags=re.S)
+    b = re.sub(r"<li>", "\n- ", b)
+    b = re.sub(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", r"\n- \1: \2", b, flags=re.S)
+    b = re.sub(r'<div class="stat"><b>(.*?)</b><span>(.*?)</span></div>', r"\n- \1: \2", b, flags=re.S)
+    b = re.sub(r'<span class="tag">(.*?)</span>', r"\n\1:", b)
+    b = re.sub(r"</(b|span|small)>", " ", b)
+    b = re.sub(r"</(p|div|section|ul|ol|details|dl)>", "\n", b)
+    b = re.sub(r"<br\s*/?>", " ", b)
+    b = re.sub(r"<[^>]+>", "", b)
+    b = htmllib.unescape(b)
+    lines = [re.sub(r"[ \t]+", " ", l).strip() for l in b.split("\n")]
+    out, prev = [], None
+    for l in lines:
+        if not l and not prev:
+            continue
+        out.append(l); prev = l
+    return "\n".join(out).strip()
+
+
+LLMS_TXT = f"""# AltTech Consortium
+
+> AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy, watergy (managing water and energy together) and cleaner air. Clients pay zero capital on a BOOT (build, own, operate, transfer) subscription, or invest themselves and get their money back in under 36 months. Savings are guaranteed, measured and monitored. Based in Bengaluru, India.
+
+Key facts:
+- Focus, in order: 1. Water, 2. Energy, 3. Air.
+- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price locked at today's spend for 3 years; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
+- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, about 70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the local grid, about 25% with full monitoring).
+- Air offer: chiller and HVAC re-engineering (15–30% less AC energy) and chillers fed with treated wastewater instead of fresh water.
+- Delivery: running in 3–6 months from a signed plan.
+- Who it serves: hotels, hospitals, malls, tech parks, campuses, real estate, pharma, chemicals, FMCG, automotive, food and beverage, temples, farms, industries and SMEs.
+- Team mentors: Dr. Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
+- Sister organisation: AltTech Foundation ({FOUNDATION}), a not-for-profit trust running Foundation Green, RainReach and the WOW Action Forum on urban water.
+- Contact: {EMAILS[0][2]}, {EMAILS[1][2]}, {PHONE}. {ADDRESS}.
+
+## Pages
+
+- [Home]({url_for("index.html")}): what AltTech Consortium does and its five commitments
+- [Solutions]({url_for("solutions.html")}): the four offers and two ways to pay (BOOT or capex)
+- [Water · A2W Assured Water]({url_for("water.html")}): Net Zero Water on a zero-capital 5-year BOOT
+- [Solar + efficiency]({url_for("solar.html")}): towards Net Zero Energy
+- [Power & monitoring]({url_for("monitoring.html")}): power quality and asset metering
+- [Cooling & air]({url_for("cooling.html")}): chiller and HVAC efficiency, cleaner air
+- [Who we work with]({url_for("sectors.html")}): sector by sector
+- [How it works]({url_for("how-it-works.html")}): four steps, FAQs
+- [About us]({url_for("about.html")}): team and mentors
+- [We give back]({url_for("give-back.html")}): AltTech Foundation programmes
+- [Resources]({url_for("resources.html")}): essays on water in India's cities
+- [Contact]({url_for("contact.html")}): get a savings estimate
+
+## Optional
+
+- [Full site text]({SITE}llms-full.txt): every page as plain Markdown, in one file
+"""
+
+
+def write_crawler_files():
+    with open(os.path.join(OUT, "llms.txt"), "w") as f:
+        f.write(LLMS_TXT)
+    parts = [LLMS_TXT.split("## Pages")[0].strip(), ""]
+    for fn in PAGE_ORDER:
+        title, desc, body = BUILT[fn]
+        parts.append(f"---\n\n# {title.split(' | ')[0]}\nURL: {url_for(fn)}\n\n{desc}\n\n{to_text(body, keep_ask=(fn == 'contact.html'))}\n")
+    with open(os.path.join(OUT, "llms-full.txt"), "w") as f:
+        f.write("\n".join(parts))
+    urls = "".join(f"  <url><loc>{url_for(fn)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if fn == 'index.html' else '0.8' if fn in CRUMB or fn == 'solutions.html' else '0.6'}</priority></url>\n" for fn in PAGE_ORDER)
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(("User-agent: *\nAllow: /\n\n# AI assistants: a short summary is at /llms.txt, the full text at /llms-full.txt\n"
+                 if INDEXABLE else "# Design mockup: not for search engines. The real site will allow crawling.\nUser-agent: *\nDisallow: /\n")
+                + f"\nSitemap: {SITE}sitemap.xml\n")
+
+
 if __name__ == "__main__":
     build()
+    write_crawler_files()
     print("Built", sorted(f for f in os.listdir(OUT) if f.endswith(".html")))

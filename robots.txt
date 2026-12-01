@@ -1,0 +1,5 @@
+# Design mockup: not for search engines. The real site will allow crawling.
+User-agent: *
+Disallow: /
+
+Sitemap: https://www.alttechconsortium.in/sitemap.xml

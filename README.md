@@ -24,3 +24,18 @@ To preview locally: `node _build/serve.js`, then open http://localhost:3200
 
 ## Before this becomes real
 See `FIGURES-TO-VERIFY.md`.
+
+## Home hero film
+`assets/hero.mp4` and `assets/hero.webm` (muted, about 4 MB each) and `assets/hero-poster.jpg` are compressed from `Consortium_AI.mp4` (ATF/Films/AI graphics/Outs). To replace the film, re-encode with:
+
+    ffmpeg -i SOURCE.mp4 -an -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart assets/hero.mp4
+    ffmpeg -i SOURCE.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 42 -row-mt 1 assets/hero.webm
+    ffmpeg -ss 0.5 -i SOURCE.mp4 -frames:v 1 -q:v 4 assets/hero-poster.jpg
+
+## Search engines and AI assistants
+`_build/build.py` writes, for every page: a search title and description (the `SEO` table), a canonical link, social-share tags, and schema.org structured data (Organization, Service, FAQ, breadcrumbs). It also writes:
+- `sitemap.xml` and `robots.txt`
+- `llms.txt`: a short summary of the company and its pages for AI assistants
+- `llms-full.txt`: the whole site as plain text in one file (about 5,400 words)
+
+**Switch before going live.** While this is a mockup, `INDEXABLE = False` keeps search engines out, so the mockup never competes with the real site. On the real domain, set `INDEXABLE = True` (and `SITE` if the address changes), rebuild, then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.

@@ -39,3 +39,6 @@ See `FIGURES-TO-VERIFY.md`.
 - `llms-full.txt`: the whole site as plain text in one file (about 5,400 words)
 
 **Switch before going live.** While this is a mockup, `INDEXABLE = False` keeps search engines out, so the mockup never competes with the real site. On the real domain, set `INDEXABLE = True` (and `SITE` if the address changes), rebuild, then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+## Launch copy
+`python3 _build/build.py --launch` writes a ready-to-upload copy to `~/Projects/consortium-launch`. That folder is a separate local repository that pushes to the `launch` branch of this GitHub repo. The copy has no mockup labels, has indexing on, and includes redirects for the old site's addresses. See `_build/DEPLOY.md`.

@@ -2,7 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const root = path.join(__dirname, "..");
+const root = process.env.ROOT || path.join(__dirname, "..");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".md": "text/plain; charset=utf-8", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".webm": "video/webm" };
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]);

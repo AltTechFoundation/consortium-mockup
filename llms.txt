@@ -26,6 +26,10 @@ Key facts:
 - [About us](https://www.alttechconsortium.in/about.html): team and mentors
 - [We give back](https://www.alttechconsortium.in/give-back.html): AltTech Foundation programmes
 - [Resources](https://www.alttechconsortium.in/resources.html): essays on water in India's cities
+  - [Should water be used just once?](https://www.alttechconsortium.in/essay-water-used-once.html): Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.
+  - [What water fix do you have at your office?](https://www.alttechconsortium.in/essay-office-water-fix.html): When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?
+  - [Water woes of India's cities](https://www.alttechconsortium.in/essay-water-woes-india-cities.html): A long look at how India's cities got here, and what has to change.
+
 - [Contact](https://www.alttechconsortium.in/contact.html): get a savings estimate
 
 ## Optional

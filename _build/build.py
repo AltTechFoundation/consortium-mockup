@@ -41,6 +41,11 @@ SITE = "https://www.alttechconsortium.in/"
 # While this is a design mockup on GitHub Pages, keep search engines out, so the
 # mockup never competes with the real site. Set to True only on the real domain.
 INDEXABLE = False
+# Launch build: `python3 _build/build.py --launch` writes a ready-to-upload copy of the
+# site (no mockup labels, indexing on, redirects for the old site's addresses) to LAUNCH_OUT.
+LAUNCH = False
+LAUNCH_OUT = os.path.join(os.path.expanduser("~"), "Projects", "consortium-launch")
+ESSAYS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json")))
 
 KEYWORDS = ["Net Zero Water", "Net Zero Water India", "Net Zero Energy", "Watergy",
             "green technologies", "green building technologies", "water management for buildings",
@@ -75,6 +80,9 @@ SEO = {
     "contact.html": ("Get Your Water & Energy Savings Estimate | AltTech Consortium",
                    "Answer four quick questions and see what your building will save on water and energy. Call +91 98454 50543 or email the AltTech Consortium team.", "contact"),
 }
+for _e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json"))):
+    SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " An essay from AltTech Consortium on water in India.", "article")
+SEO["404.html"] = ("Page not found | AltTech Consortium", "This page has moved or no longer exists.", "notfound")
 CRUMB = {"water.html": "solutions", "cooling.html": "solutions", "solar.html": "solutions", "monitoring.html": "solutions"}
 
 NAV = [
@@ -257,6 +265,12 @@ def seo_head(key, filename, title, description, body):
                       "description": description, "provider": {"@id": SITE + "#org"},
                       "areaServed": {"@type": "Country", "name": "India"},
                       "serviceType": "Green building technology", "category": "Net Zero water and energy"})
+    if kind == "article":
+        graph.append({"@type": "Article", "headline": _text(title.split(" | ")[0]), "description": description, "url": url,
+                      "inLanguage": "en-IN", "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
+                      "image": SITE + "assets/hero-poster.jpg", "mainEntityOfPage": url})
+    if kind == "notfound":
+        graph = []
     if kind == "collection":
         graph.append({"@type": "ItemList", "name": "AltTech Consortium solutions", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": _text(n), "url": url_for(h)} for i, (h, n, _) in enumerate(SOLUTION_MENU, 1)]})
@@ -264,19 +278,23 @@ def seo_head(key, filename, title, description, body):
     if qas and key != "about":
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}} for q, a in qas]})
-    if filename != "index.html":
+    if filename not in ("index.html", "404.html"):
         crumbs = [("Home", SITE)]
         if filename in CRUMB:
             crumbs.append(("Solutions", url_for("solutions.html")))
+        if filename.startswith("essay-"):
+            crumbs.append(("Resources", url_for("resources.html")))
         crumbs.append((_text(title.split("|")[0]).strip(), url))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     robots = "index, follow, max-image-preview:large" if INDEXABLE else "noindex, nofollow"
+    if kind == "notfound":
+        robots = "noindex"
     return f"""<meta name="robots" content="{robots}">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<link rel="canonical" href="{url}">
+{"" if kind == "notfound" else f'<link rel="canonical" href="{url}">'}
 <meta name="theme-color" content="#022323">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AltTech Consortium">
@@ -292,14 +310,14 @@ def seo_head(key, filename, title, description, body):
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{SITE}assets/hero-poster.jpg">
 <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="llms.txt">
-<script type="application/ld+json">{ld}</script>"""
+{f'<script type="application/ld+json">{ld}</script>' if graph else ""}"""
 
 
 # ----------------------------------------------------------- page frame
 BUILT = {}
 
 
-def page(key, filename, title, description, body):
+def page(key, filename, title, description, body, base=None):
     if filename in SEO:
         title, description = SEO[filename][0], SEO[filename][1]
     BUILT[filename] = (title, description, body)
@@ -322,7 +340,7 @@ def page(key, filename, title, description, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{seo_head(key, filename, title, description, body)}
+{f'<base href="{base}">' if base else ""}{seo_head(key, filename, title, description, body)}
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +348,7 @@ def page(key, filename, title, description, body):
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="mock-bar">Design mockup · not the live AltTech Consortium website</div>
+{"" if LAUNCH else '<div class="mock-bar">Design mockup · not the live AltTech Consortium website</div>'}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
@@ -359,7 +377,7 @@ def page(key, filename, title, description, body):
         <p><a href="tel:{PHONE_HREF}">{PHONE}</a></p>
         <p>{ADDRESS}</p></div>
     </div>
-    <div class="foot-bottom"><span>© 2026 AltTech Consortium. All rights reserved.</span><span>Design mockup for review</span></div>
+    <div class="foot-bottom"><span>© 2026 AltTech Consortium. All rights reserved.</span>{"" if LAUNCH else "<span>Design mockup for review</span>"}</div>
   </div>
 </footer>
 <a class="float-cta" href="contact.html">See what you'll save →</a>
@@ -367,6 +385,7 @@ def page(key, filename, title, description, body):
 </body>
 </html>
 """
+    os.makedirs(os.path.dirname(os.path.join(OUT, filename)), exist_ok=True)
     with open(os.path.join(OUT, filename), "w") as f:
         f.write(html)
 
@@ -856,16 +875,9 @@ def build():
          + strip("strip-sun", "Work with us.", "We better your bottom line, while we do our bit to heal the planet.", "Talk to us →", "contact.html"))
 
     # ---------------------------------------------------------- RESOURCES
-    posts = [
-        ("https://www.alttechconsortium.in/blogs/blogOne", "Should water be used just once?",
-         "Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists."),
-        ("https://www.alttechconsortium.in/blogs/blogTwo", "What water fix do you have at your office?",
-         "When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?"),
-        ("https://www.alttechconsortium.in/blogs/blogThree", "Water woes of India's cities",
-         "A long look at how India's cities got here, and what has to change."),
-    ]
+    posts = [(e["file"], e["title"], e["summary"]) for e in ESSAYS]
     post_html = "".join(
-        f'<a class="post" href="{h}" target="_blank" rel="noopener"><div class="art"><i></i><i></i></div><div class="body"><h3>{t}</h3><p>{p}</p><span class="more">Read the essay →</span></div></a>'
+        f'<a class="post" href="{h}"><div class="art"><i></i><i></i></div><div class="body"><h3>{t}</h3><p>{p}</p><span class="more">Read the essay →</span></div></a>'
         for h, t, p in posts)
     page("resources", "resources.html", "Resources · AltTech Consortium",
          "Essays from the AltTech Consortium team on how buildings and cities use water, energy and air.",
@@ -880,6 +892,32 @@ def build():
   </div>
 </section>"""
          + strip("strip-teal", "Got a water, energy or air question?", "Ask the people behind these essays.", "Ask us →", "contact.html"))
+
+    # ---------------------------------------------------------- ESSAYS
+    for i, e in enumerate(ESSAYS):
+        paras = "".join(f"<{k}>{htmllib.escape(t, quote=False)}</{k}>" for k, t in e["blocks"])
+        others = "".join(f'<li><a href="{o["file"]}">{o["title"]}</a></li>' for o in ESSAYS if o is not e)
+        page("resources", e["file"], e["title"], e["summary"],
+             hero("Essay", e["title"], e["summary"],
+                  [("All essays", "resources.html", "btn-line"), ("Talk to us", "contact.html", "btn-sun")], slim=True)
+             + f"""
+<section class="bg-white">
+  <div class="wrap">
+    <article class="essay">{paras}
+      <p class="essay-end">Like what you read? <a href="contact.html">Talk to us</a> about your building, or call <a href="tel:{PHONE_HREF}">{PHONE}</a>.</p>
+      <h3>More essays</h3><ul>{others}</ul>
+    </article>
+  </div>
+</section>"""
+             + strip("strip-teal", "Turn the idea into savings.", "Four quick questions, and we'll show you what your building will save.", "See what you'll save →", "contact.html"))
+
+    # ---------------------------------------------------------- 404
+    page("", "404.html", "Page not found", "This page has moved or no longer exists.",
+         hero("Page not found", "This page<br>has moved.",
+              "The site has been rebuilt, so some old links no longer work. Everything is still here.",
+              [("Go to the home page", "index.html", "btn-sun"), ("See our solutions", "solutions.html", "btn-line")], slim=True)
+         + strip("strip-sun", "Looking for something specific?", "Ask us and we'll point you to it.", "Talk to us →", "contact.html"),
+         base="/" if LAUNCH else "/consortium-mockup/")
 
     # ---------------------------------------------------------- CONTACT
     page("contact", "contact.html", "Contact · AltTech Consortium",
@@ -915,7 +953,7 @@ def build():
 
 # ------------------------------------------------- crawler and AI files
 PAGE_ORDER = ["index.html", "solutions.html", "water.html", "solar.html", "monitoring.html", "cooling.html",
-              "sectors.html", "how-it-works.html", "about.html", "give-back.html", "resources.html", "contact.html"]
+              "sectors.html", "how-it-works.html", "about.html", "give-back.html", "resources.html", "contact.html"] + [e["file"] for e in ESSAYS]
 
 
 def to_text(body, keep_ask=False):
@@ -976,6 +1014,7 @@ Key facts:
 - [About us]({url_for("about.html")}): team and mentors
 - [We give back]({url_for("give-back.html")}): AltTech Foundation programmes
 - [Resources]({url_for("resources.html")}): essays on water in India's cities
+""" + "".join(f"  - [{e['title']}]({url_for(e['file'])}): {e['summary']}\n" for e in ESSAYS) + f"""
 - [Contact]({url_for("contact.html")}): get a savings estimate
 
 ## Optional
@@ -1002,7 +1041,90 @@ def write_crawler_files():
                 + f"\nSitemap: {SITE}sitemap.xml\n")
 
 
+# ------------------------------------------- launch: redirects and deploy notes
+# Every address on the old alttechconsortium.in, and where it now lives.
+REDIRECTS = {
+    "about": "about.html", "contact": "contact.html",
+    "managed": "sectors.html", "altech": "give-back.html", "project": "index.html", "team": "about.html#team",
+    "approach": "how-it-works.html", "engage": "how-it-works.html", "resource": "resources.html", "solution": "solutions.html",
+    "solution/solution1": "cooling.html", "solution/solution2": "solutions.html", "solution/solution3": "solutions.html",
+    "solution/solution4": "water.html", "solution/solution5": "solar.html", "solution/solution6": "monitoring.html",
+    "solution/solution7": "cooling.html", "solution/solution8": "cooling.html", "solution/solution9": "monitoring.html",
+    **{"blogs/" + e["old"]: e["file"] for e in ESSAYS},
+}
+
+
+def redirect_html(target):
+    full = SITE + target
+    return f"""<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{full}">
+<meta http-equiv="refresh" content="0; url={full}">
+<script>location.replace("{full}" + location.hash);</script>
+</head><body><p>This page has moved to <a href="{full}">{full}</a>.</p></body></html>
+"""
+
+
+def write_launch_extras():
+    import shutil
+    src_assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+    shutil.copytree(src_assets, os.path.join(OUT, "assets"), dirs_exist_ok=True)
+    os.makedirs(os.path.join(OUT, "_redirects"), exist_ok=True)
+    for old, new in REDIRECTS.items():
+        if old in ("about", "contact"):
+            continue  # same name in the new site: about.html and contact.html replace them
+        path = os.path.join(OUT, old + ".html")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(redirect_html(new))
+    # S3: one exact-key redirect object per old address (a real 301, no prefix matching)
+    host = SITE.rstrip("/")
+    lines = ["#!/bin/bash",
+             "# Upload the new site to the existing AWS setup. Read DEPLOY.md first.",
+             "# Fill in these two values (ask whoever manages the AWS account):",
+             'BUCKET="your-s3-bucket-name"',
+             'DISTRIBUTION="your-cloudfront-distribution-id"',
+             "set -euo pipefail",
+             'cd "$(dirname "$0")"',
+             'case "$BUCKET" in your-*) echo "Set BUCKET and DISTRIBUTION at the top of this file first."; exit 1;; esac',
+             "",
+             "# 1. Back up the current live site",
+             'mkdir -p "backup-$(date +%Y%m%d)" && aws s3 sync "s3://$BUCKET" "backup-$(date +%Y%m%d)"',
+             "",
+             "# 2. Upload the new site and remove the old site's files",
+             'aws s3 sync . "s3://$BUCKET" --delete --exclude ".git*" --exclude "_*" --exclude "backup-*" --exclude "*.md" --exclude "*.sh" --exclude "CNAME.example"',
+             "",
+             "# 3. Send every old address (with or without .html) to its new page",
+             ]
+    for old, new in REDIRECTS.items():
+        tgt = "/" + new
+        lines.append(f'aws s3api put-object --bucket "$BUCKET" --key "{old}" --website-redirect-location "{tgt}" --content-type text/html > /dev/null')
+        if old not in ("about", "contact"):
+            lines.append(f'aws s3api put-object --bucket "$BUCKET" --key "{old}.html" --website-redirect-location "{tgt}" --content-type text/html > /dev/null')
+    lines += ["",
+              "# 4. Clear CloudFront's cache so visitors get the new site straight away",
+              'aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*"',
+              f'echo "Done. Check {host}/ and {host}/approach (should land on How it works)."']
+    with open(os.path.join(OUT, "deploy-s3.sh"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    os.chmod(os.path.join(OUT, "deploy-s3.sh"), 0o755)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "DEPLOY.md"), os.path.join(OUT, "DEPLOY.md"))
+    with open(os.path.join(OUT, "_redirects", "map.csv"), "w") as f:
+        f.write("old address,new address\n" + "".join(f"/{o},/{n}\n" for o, n in REDIRECTS.items()))
+    with open(os.path.join(OUT, "_config.yml"), "w") as f:
+        f.write("# GitHub Pages: publish the site files only\nexclude:\n  - DEPLOY.md\n  - deploy-s3.sh\n  - CNAME.example\n")
+    with open(os.path.join(OUT, "CNAME.example"), "w") as f:
+        f.write(SITE.split("/")[2] + "\n")
+
+
 if __name__ == "__main__":
+    import sys
+    if "--launch" in sys.argv:
+        LAUNCH, INDEXABLE, OUT = True, True, LAUNCH_OUT
     build()
     write_crawler_files()
+    if LAUNCH:
+        write_launch_extras()
     print("Built", sorted(f for f in os.listdir(OUT) if f.endswith(".html")))

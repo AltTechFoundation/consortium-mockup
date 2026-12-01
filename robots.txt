@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# AI assistants: a short summary is at /llms.txt, the full text at /llms-full.txt
+
+Sitemap: https://www.alttechconsortium.in/sitemap.xml

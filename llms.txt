@@ -1,0 +1,37 @@
+# AltTech Consortium
+
+> AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy, watergy (managing water and energy together) and cleaner air. Clients pay zero capital on a BOOT (build, own, operate, transfer) subscription, or invest themselves and get their money back in under 36 months. Savings are guaranteed, measured and monitored. Based in Bengaluru, India.
+
+Key facts:
+- Focus, in order: 1. Water, 2. Energy, 3. Air.
+- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price locked at today's spend for 3 years; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
+- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, about 70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the local grid, about 25% with full monitoring).
+- Air offer: chiller and HVAC re-engineering (15–30% less AC energy) and chillers fed with treated wastewater instead of fresh water.
+- Delivery: running in 3–6 months from a signed plan.
+- Who it serves: hotels, hospitals, malls, tech parks, campuses, real estate, pharma, chemicals, FMCG, automotive, food and beverage, temples, farms, industries and SMEs.
+- Team mentors: Dr. Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
+- Sister organisation: AltTech Foundation (https://alttech.foundation/), a not-for-profit trust running Foundation Green, RainReach and the WOW Action Forum on urban water.
+- Contact: rangarajan@alttech.foundation, surabhi.jha@alttech.foundation, +91 98454 50543. 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka 560094.
+
+## Pages
+
+- [Home](https://www.alttechconsortium.in/): what AltTech Consortium does and its five commitments
+- [Solutions](https://www.alttechconsortium.in/solutions.html): the four offers and two ways to pay (BOOT or capex)
+- [Water · A2W Assured Water](https://www.alttechconsortium.in/water.html): Net Zero Water on a zero-capital 5-year BOOT
+- [Solar + efficiency](https://www.alttechconsortium.in/solar.html): towards Net Zero Energy
+- [Power & monitoring](https://www.alttechconsortium.in/monitoring.html): power quality and asset metering
+- [Cooling & air](https://www.alttechconsortium.in/cooling.html): chiller and HVAC efficiency, cleaner air
+- [Who we work with](https://www.alttechconsortium.in/sectors.html): sector by sector
+- [How it works](https://www.alttechconsortium.in/how-it-works.html): four steps, FAQs
+- [About us](https://www.alttechconsortium.in/about.html): team and mentors
+- [We give back](https://www.alttechconsortium.in/give-back.html): AltTech Foundation programmes
+- [Resources](https://www.alttechconsortium.in/resources.html): essays on water in India's cities
+  - [Should water be used just once?](https://www.alttechconsortium.in/essay-water-used-once.html): Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.
+  - [What water fix do you have at your office?](https://www.alttechconsortium.in/essay-office-water-fix.html): When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?
+  - [Water woes of India's cities](https://www.alttechconsortium.in/essay-water-woes-india-cities.html): A long look at how India's cities got here, and what has to change.
+
+- [Contact](https://www.alttechconsortium.in/contact.html): get a savings estimate
+
+## Optional
+
+- [Full site text](https://www.alttechconsortium.in/llms-full.txt): every page as plain Markdown, in one file

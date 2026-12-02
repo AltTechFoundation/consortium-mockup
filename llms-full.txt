@@ -7,6 +7,8 @@ Key facts:
 - Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price locked at today's spend for 3 years; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
 - Energy offers: efficiency plus on-site solar (20–70% off the energy bill, about 70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the local grid, about 25% with full monitoring).
 - Air offer: chiller and HVAC re-engineering (15–30% less AC energy) and chillers fed with treated wastewater instead of fresh water.
+- Who qualifies: sites using 50 KLD (50,000 litres a day) or more, with no upper limit; the bigger the use, the bigger the savings.
+- How to start: fill in a short questionnaire and get a free 2-page solution framework within 3 working days, showing the water–energy–carbon–cost nexus at the site and how to save on all four. The detailed savings estimate carries a fee, credited against the contract.
 - Delivery: running in 3–6 months from a signed plan.
 - Who it serves: hotels, hospitals, malls, tech parks, campuses, real estate, pharma, chemicals, FMCG, automotive, food and beverage, temples, farms, industries and SMEs.
 - Team mentors: Dr. Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
@@ -20,7 +22,9 @@ URL: https://www.alttechconsortium.in/
 
 Green technologies for Net Zero Water and Net Zero Energy. We fund, build and run water, energy and air systems for buildings in India. Zero capital.
 
-AltTech Consortium
+Pause film
+
+For hotels, hospitals, malls and tech parks in India
 
 ## Assured water. Zero capital. Lower bills.
 
@@ -28,7 +32,15 @@ We fund, build and run the systems behind your building's water, energy and air.
 
 - ₹0: Capital for your water plant
 - 3 yrs: Water price locked at what you pay today
-- 5 yrs: Then the water plant is yours
+- 5 yrs: Then the plant transfers to you
+
+Already working Figures to update
+
+36 crore Litres a year saved by 9 client companies
+
+2 High-rise enclaves designed for zero water import
+
+3,000+ Energy audits led by our team
 
 The problem
 
@@ -48,6 +60,27 @@ You pay ₹8–14 a unit, and the central AC alone takes nearly 60% of the bill.
 #### Air costs more than it should
 Chillers drink lakhs of litres and burn power to keep your air cool and clean.
 
+Savings calculator
+
+### See what you'll save, in ten seconds.
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
 Stop running a water company on the side.Hand us the plant, the people and the paperwork.
 
 What we do
@@ -64,7 +97,7 @@ We fund, build, own and run your water system for five years. Then the plant is 
 - Price locked for 3 years
 - Volume and quality guaranteed
 - All water compliance handled
-- The plant is yours after year 5
+- The plant transfers to you after year 5
 
 Energy · Solar + efficiency:~70% Less grid power
 
@@ -85,7 +118,7 @@ Not sure?:
 
 #### Start with your bills
 
-Answer four quick questions. We'll tell you which of these pays back first.
+Fill in a quick questionnaire. We'll tell you which of these pays back first.
 
 Green technologies, explained
 
@@ -101,42 +134,22 @@ Your building makes as much clean energy as it uses over a year. Efficiency firs
 #### Watergy
 Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.
 
-What you can hold us to
-
-### Five commitments.
-Whatever we build for you, these come with it.
-
-#### Zero capital, or fast payback
-We fund it on a BOOT subscription, or you invest and earn it back in under 36 months.
-
-#### Running in 3–6 months
-From signed plan to working system, never longer.
-
-#### Savings, guaranteed
-We guarantee the savings, then measure, monitor and manage every one.
-
-#### One partner
-Design, finance, build, run and maintain. One contract.
-
-#### Net Zero, step by step
-Water and energy plans built for your site, towards Net Zero.
+Five commitments come with everything we build.Zero capital or fast payback. Running in 3–6 months. Savings guaranteed. One partner. Net Zero, step by step.
 
 Who we work with
 
 ### Built for buildings that use a lot.
-If your building runs on borewells, tankers or a big AC plant, we will cut its bills. We guarantee the savings.
-
-Hotels, Hospitals, Malls, Tech parks, Campuses, Real estate, Pharma, Chemicals, FMCG, Automotive, Food & beverage
+Sites using 50 KLD (50,000 litres a day) or more, on borewells, tankers or a big AC plant. The bigger the use, the bigger the savings. We guarantee them.
 
 How we start
 
 ### Four steps to lower bills.
 
-1 Answer four quick questions about your site.
+1 Fill in a quick questionnaire about your site.
 
-2 We sign an NDA and meet to look at the investment.
+2 Within 3 working days, a free 2-page framework: your water, energy, carbon and cost, and how we save on all four.
 
-3 You get a solution plan with savings and payback.
+3 We meet under NDA and prepare your detailed savings estimate. Its fee comes off your contract.
 
 4 We build in 3–6 months, then measure every litre and unit saved.
 
@@ -159,7 +172,7 @@ Solutions
 
 Water. Energy. Air. Pay nothing upfront, or invest and get your money back in under 36 months.
 
-Pick your starting point
+Four offers
 
 ### Every offer, one way of working.
 We design it, build it, run it and measure it. You choose who funds it.
@@ -173,7 +186,7 @@ We fund, build, own and run your water system for five years. Then the plant is 
 - Price locked for 3 years
 - Volume and quality guaranteed
 - All water compliance handled
-- The plant is yours after year 5
+- The plant transfers to you after year 5
 
 Energy · Solar + efficiency:~70% Less grid power
 
@@ -194,7 +207,28 @@ Not sure?:
 
 #### Start with your bills
 
-Answer four quick questions. We'll tell you which of these pays back first.
+Fill in a quick questionnaire. We'll tell you which of these pays back first.
+
+Savings calculator
+
+### See what you'll save, in ten seconds.
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
 
 Two ways to pay
 
@@ -225,9 +259,9 @@ Put in the capital yourself and we design, build and commission the system for y
 - Available for water, energy and air
 - Every saving measured, monitored and managed
 
-How every offer works
+How we deliver
 
-### Our capital or yours. Your savings either way.
+### Six stages. Your savings either way.
 
 Study your site → Design → Fund (ours or yours) → Build → Run & maintain → Measure every saving
 
@@ -253,7 +287,26 @@ Design, finance, build, run and maintain. One contract.
 #### Net Zero, step by step
 Water and energy plans built for your site, towards Net Zero.
 
-Not sure which comes first?Four quick questions. We'll rank the options by payback.
+The guarantee, in plain words
+
+### What “guaranteed” means.
+Four things you can take to your owner or CFO.
+
+Draft · confirm against contract terms
+
+#### Your numbers, verified
+We check your figures in the diagnostic, then confirm the baseline with six months of digital metering.
+
+#### You pay for what's delivered
+On subscription, every kilolitre is metered at delivery and logged each day, signed by both sides.
+
+#### Miss a day, we pay
+On any day we fall short, we cover that day's tanker cost. Not you.
+
+#### On capex, we hold back our fee
+Part of what you pay us is held back until the savings show up on your meters.
+
+Not sure which comes first?A quick questionnaire. We'll rank the options by payback.
 
 ---
 
@@ -269,8 +322,8 @@ Water · A2W Assured Water
 We fund, build, own and run your water system for five years, and take your site towards Net Zero Water. Then it's yours.
 
 - ₹0: Upfront capital
-- 5 yrs: BOOT contract, then the plant is yours
 - 3 yrs: Price locked at what you pay today
+- 5 yrs: BOOT contract, then the plant transfers to you
 
 The problem
 
@@ -290,7 +343,28 @@ A 10 lakh sq ft mall needs about 1.5 lakh litres a day just for its AC plant.
 #### Compliance is scattered
 Groundwater, pollution-control and drinking-water rules, all filed separately.
 
-Stop running a water company on the side.Hand us the plant, the people and the paperwork.
+Savings calculator
+
+### What will your water save?
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
+Using 50,000 litres a day or more?You qualify for A2W. Hand us the plant, the people and the paperwork.
 
 Our offer
 
@@ -298,7 +372,7 @@ Our offer
 One partner, one contract, one invoice. At the end of year five, the plant is yours.
 
 A BOOT contract: build, own, operate, transfer. You get water that meets the standard, with all water compliance handled.
-Design → Build → Operate → Maintain → Transfer to you
+Design → Build → Operate → Maintain → Transfer
 
 - Scope: Your whole water cycle: sourcing, treatment, storage, distribution, reuse, disposal
 
@@ -312,9 +386,9 @@ Design → Build → Operate → Maintain → Transfer to you
 
 - Term: 5 years, then transfer
 
-Build
+Day 0
 
-#### We fund it
+#### We fund and build it
 We design, fund and commission your water system.
 
 Years 1–5
@@ -327,10 +401,22 @@ End of year 5
 #### It becomes yours
 The plant transfers to you for a nominal price. Run it yourself, or renew our operations contract.
 
+Free, no obligation. Rough figures are fine. We reply within 3 working days.
+
 What we build in
 
 ### Every litre, used more than once.
 We match each source to its use, so you buy far less fresh water.
+
+- Collect Rain, borewell and supply water
+
+- Treat To the drinking-water standard
+
+- Use Kitchens, rooms, process
+
+- Recover Wastewater treated to tertiary grade
+
+- Reuse Flushing, gardens, chillers, then back to treat
 
 #### Reuse
 We treat all your wastewater to tertiary grade, then to health grade for reuse.
@@ -343,6 +429,8 @@ Safe drinking water from air, using about half the energy of an RO system.
 
 #### Chiller make-up water
 Treated water feeds your AC plant, and the softener plant and its rock salt go.
+
+A2W is for sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
 All water compliance, handled
 
@@ -361,6 +449,25 @@ Tested against IS 10500:2012 at an accredited lab, within acceptable limits.
 #### ESG reporting
 Water and energy data ready for BRSR, including kWh and CO₂ per kilolitre.
 
+The guarantee, in plain words
+
+### What “guaranteed” means.
+Four things you can take to your owner or CFO.
+
+Draft · confirm against contract terms
+
+#### Your numbers, verified
+We check your figures in the diagnostic, then confirm the baseline with six months of digital metering.
+
+#### You pay for what's delivered
+On subscription, every kilolitre is metered at delivery and logged each day, signed by both sides.
+
+#### Miss a day, we pay
+On any day we fall short, we cover that day's tanker cost. Not you.
+
+#### On capex, we hold back our fee
+Part of what you pay us is held back until the savings show up on your meters.
+
 Questions
 
 ### Straight answers.
@@ -370,7 +477,7 @@ The questions every facility head asks us first.
 What you pay for water today, locked for three years. There's no upfront capital: we fund the design, build and commissioning.
 
 **Q: Is my site big enough?**
-A2W is for facilities using more than 50,000 litres (50 KLD) of water a day: hotels, hospitals, temples, campuses, factories and farms.
+A2W is for sites using 50,000 litres (50 KLD) of water a day or more, with no upper limit: hotels, hospitals, temples, campuses, factories and farms. The bigger the use, the bigger the savings.
 
 **Q: What happens at the end of year five?**
 The plant transfers to you for a nominal price. Run it yourself, or renew our operations contract.
@@ -419,6 +526,27 @@ Panels on a wasteful building just power the waste.
 #### Coal you never see
 Much of your grid power still comes from imported coal.
 
+Savings calculator
+
+### What will your power bill save?
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
 What we do
 
 ### Efficiency first. Then generation.
@@ -451,6 +579,8 @@ Every day
 
 #### Run hybrid
 Together they cut your grid use by about 70%.
+
+Free, no obligation. Rough figures are fine. We reply within 3 working days.
 
 What you get
 
@@ -502,6 +632,27 @@ Without data, last year's fixes quietly undo themselves.
 #### Reports take weeks
 By the time you see a problem, you've paid for it.
 
+Savings calculator
+
+### What will your power bill save?
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
 What we do
 
 ### We get your assets to speak to you.
@@ -534,6 +685,8 @@ Every day
 
 #### Manage it
 Measure, monitor, manage. Savings stay saved.
+
+Free, no obligation. Rough figures are fine. We reply within 3 working days.
 
 What you get
 
@@ -585,6 +738,27 @@ Small losses from equipment side to low side, every hour it runs.
 #### Comfort can't slip
 Guests, patients and tenants notice the moment the AC does.
 
+Savings calculator
+
+### What will your AC save?
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
 What we do
 
 ### We tune it, feed it and run it.
@@ -618,6 +792,8 @@ Every day
 #### Keep it tuned
 Better maintenance protocols keep savings up and make your equipment last longer.
 
+Free, no obligation. Rough figures are fine. We reply within 3 working days.
+
 What you get
 
 ### Your bill. Your site. The planet.
@@ -648,7 +824,7 @@ Hotels, malls, tech parks, campuses and factories. Here's where each one loses w
 
 Zero Water imported Our target for a 5-star hotel: zero water import, only 30% energy import.
 
-#### Hotels & hospitals
+### Hotels & hospitals
 Luxury and Net Zero aren't opposites. We design for both.
 
 - Zero import of water
@@ -658,7 +834,7 @@ Luxury and Net Zero aren't opposites. We design for both.
 
 1–1.5 lakh Litres a day What a mall's chiller plants drink just to keep shoppers cool.
 
-#### Shopping malls
+### Shopping malls
 Shoppers never see the water bill behind the cool air. You pay it every day.
 
 - Chillers fed with your own treated water
@@ -667,7 +843,7 @@ Shoppers never see the water bill behind the cool air. You pay it every day.
 
 20–30% IRR on retrofits What our retrofit investments return on a tech park's running costs.
 
-#### Technology parks
+### Technology parks
 Every tenant wants lower service charges. Your building's running cost is where they come from.
 
 - Assured water and wastewater reuse
@@ -676,7 +852,7 @@ Every tenant wants lower service charges. Your building's running cost is where 
 
 1 lakh Litres of rain a year What every 1,000 sq ft of roof can catch in Bengaluru.
 
-#### Campuses
+### Campuses
 Big roofs, hot and cold water all day, and buildings that run from dawn to late. Savings with minimal investment, and students who learn by seeing it work.
 
 - Rainwater harvesting and reuse
@@ -685,20 +861,41 @@ Big roofs, hot and cold water all day, and buildings that run from dawn to late.
 
 3–6 months To a running system From signed plan to working savings, so payback starts fast.
 
-#### Industries & SMEs
+### Industries & SMEs
 Your savings are your earnings. We bring payback in quick time, across segments and locations.
 
 - Water and energy in one plan
 - NDAs that cover your whole MSME cluster
 - A greener face for your brand
 
+Savings calculator
+
+### See it for your building.
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+
 And many more
 
 ### If it uses a lot, we'll cut what it costs.
 
-Real estate, Pharma, Chemicals, FMCG, Automotive, Food & beverage, Temples, Farms, Civil engineering
+Real estate Pharma Chemicals FMCG Automotive Food & beverage Temples Farms Civil engineering
 
-See it for your building.Four quick questions, and we'll show you what you'll save.
+See it for your building.A quick questionnaire, and we'll show you where your building is losing money.
 
 ---
 
@@ -720,22 +917,43 @@ The steps
 1
 
 #### Tell us about your site
-Answer four quick questions. That is all we need to start.
+Fill in a quick questionnaire. That is all we need to start.
 
 2
 
-#### NDA and a first meeting
-We sign an NDA with your company, then meet to look at the investment.
+#### Your free solution framework
+Within 3 working days: where your building is losing money, and which solutions fit.
 
 3
 
-#### Your solution plan
-Solutions chosen for your site, with savings and payback spelt out.
+#### NDA, meeting and estimate
+We sign an NDA, meet, and prepare your detailed savings estimate and plan, with savings and payback spelt out. The estimate fee is credited against your contract.
 
 4
 
 #### We build, then measure
 Running within 3–6 months. Then every saving is measured, monitored and managed.
+
+Savings calculator
+
+### See what you'll save, in ten seconds.
+
+Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+
+Water you use a day litres
+Power you use a month kWh
+
+You could save, every year –
+
+Water saved –
+
+Power saved –
+
+Carbon avoided –
+
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
 
 Along the way
 
@@ -766,13 +984,16 @@ Questions
 What building owners ask us first.
 
 **Q: Which buildings qualify?**
-Buildings with high water or energy use: hotels, hospitals, malls, tech parks, campuses and factories.
+Sites using 50 KLD (50,000 litres a day) or more, with no upper limit: hotels, hospitals, malls, tech parks, campuses and factories. The bigger the use, the bigger the savings.
 
 **Q: Who pays for it?**
 You choose. On a BOOT subscription we fund it and you put up no capital: 5 years for water, a term set for your site for energy and air. Or invest yourself and get your money back in under 36 months.
 
 **Q: What happens after I send my data?**
-We sign an NDA with your company, then hold a pre-investment meeting. If you're an SME, the NDA can include your MSME cluster's stakeholders.
+Within 3 working days we send you a free 2-page solution framework: how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders.
+
+**Q: Is the estimate free?**
+The 2-page solution framework is free. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead.
 
 **Q: What should we prepare?**
 Your recent water and power bills and basic details of your site. We bring the solutions: using less and making your own water or energy, with smart controls where they help.
@@ -790,9 +1011,9 @@ Implementation never runs past 3 to 6 months. Then we measure, monitor and manag
 
 Step 1
 
-### Find out what you'll save.
+### Find out where you're losing money.
 
-Four quick questions today. We'll come back with where your building is losing money.
+A quick questionnaire today. Within 3 working days, a free solution framework for your building.
 
 ---
 
@@ -962,41 +1183,98 @@ Got a water, energy or air question?Ask the people behind these essays.
 
 ---
 
-# Get Your Water & Energy Savings Estimate
+# Water & Energy Savings Calculator
+URL: https://www.alttechconsortium.in/calculator.html
+
+Type in your building's daily water use and monthly power use. See the water, power, carbon and rupees you can save every year.
+
+Savings calculator
+
+## See what your building can save.
+
+Type in your water and power use. See the water, power, carbon and money your building can save every year.
+
+### Your site
+
+Water you use a day litres
+Power you use a month kWh
+
+### Your rates (change to yours)
+
+What you pay for water ₹ per kilolitre
+What you pay for power ₹ per unit
+We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+
+You could save, every year – Water – · Power –
+
+#### Water
+You use a year –
+You save (50%) –
+Energy in that water –
+Carbon avoided –
+
+#### Power
+You use a year –
+Efficiency measures (15%) –
+Renewables (20%) –
+You save –
+Carbon avoided –
+
+Total carbon avoided a year –
+
+Your free 2-page framework turns these into a plan for your site.
+
+How we calculate
+
+### Simple sums. Your numbers.
+An estimate to start the conversation. Your free solution framework works from your real bills and site.
+
+#### Water
+The calculator counts 300 working days a year and assumes we save half the water you use, by cutting waste and reusing what you already have. Every 1,000 litres not pumped, treated and moved saves about 30 kWh of energy, and every kWh avoids 0.8 kg of CO₂.
+
+#### Power
+The calculator assumes efficiency measures cut 15% of your power use, and on-site renewables replace another 20%. Carbon is counted at the power station: each unit saved there avoids four units of fuel energy, at 0.8 kg of CO₂ each.
+
+Want the real numbers?Fill in a quick questionnaire. In 3 working days, a free 2-page framework for your site.
+
+---
+
+# Free Water & Energy Solution Framework
 URL: https://www.alttechconsortium.in/contact.html
 
-Answer four quick questions and see what your building will save on water and energy. Call +91 98454 50543 or email the AltTech Consortium team.
+Fill in a quick questionnaire. Within 3 working days, get a free 2-page solution framework: your building's water, energy, carbon and cost, and how to save on all four.
 
 Contact
 
-## See what your building will save.
+## Start with a free solution framework.
 
-Answer four quick questions. We'll show you where your building is losing money, and the savings we'll guarantee.
+Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page note: the water, energy, carbon and cost picture of your building.
 
-#### What will your building save?
+### Where is your building losing money?
 
-Answer four quick questions. We'll show you where your building is losing money, and the savings we'll guarantee.
+Fill in a quick questionnaire about your site. Within 3 working days you get a free 2-page solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.
 
-- Your building type and location
-- Built-up area (sq ft) or number of rooms
-- What you spend on water each month
-- What you spend on power each month
+For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Or call +91 98454 50543
+Free, no obligation. Rough figures are fine. We reply within 3 working days.
+No email app? Write to rangarajan@alttech.foundation or call +91 98454 50543.
 
 What happens next
 
 ### We reply with a plan, not a pitch.
 
-1 We study your answers and come back with where you're losing money.
+1 Within 3 working days, we send your free 2-page framework: water, energy, carbon and cost, and how we save on all four.
 
-2 We sign an NDA and meet you to look at the investment.
+2 We sign an NDA, meet you, and prepare a detailed savings estimate. Its fee is credited against your contract.
 
 3 You get a solution plan with savings and payback.
 
-Reach us
+Prefer to talk?
 
-### AltTech Consortium
+### Call or write.
+
+#### Phone
++91 98454 50543
 
 #### Rangarajan VG · Partnerships
 rangarajan@alttech.foundation
@@ -1004,11 +1282,7 @@ rangarajan@alttech.foundation
 #### Surabhi Jha · Outreach and Service
 surabhi.jha@alttech.foundation
 
-#### Phone
-+91 98454 50543
-
-#### Office
-AltTech Consortium, 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka 560094
+AltTech Consortium, 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka 560094 · Open in Maps ↗
 
 ---
 
@@ -1023,23 +1297,24 @@ Essay
 
 Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.
 
+From the AltTech Consortium team · 6 min read
 There is a clear need in our cities for understanding why we use fresh water only once when technology has transformed to turn used water into pure drinking water.
 When you flush down the poop every day consider this. To each of us there’s no more than 130 grams we put out daily. We use 6 to 12 litres to flush down the stuff. What happens to the ‘dirty’ water after you are done with using it for washing your bodies, clothes, kitchenware, cars and floors? You need less than 20 percent for drinking and cooking. Why would you use good clean water just once and wrestle with sourcing water from tankers and from bore wells that are dying or drying up by the day? Until now as city dwellers we got away with governments getting us fresh water from pristine areas at long distances. Today, with river water supply to each of us at about half our daily need and the number of us doubling in the city in just the next ten years, we need disruptive thinking. The per head statistic in Bangalore of Kaveri water supply is about 75-80 litres with a lot lost (50 crore litres a day at ₹ 100 for every thousand litres of leakages and theft that are subsidised — every day). Bangalore gets 132 Cr litres of river waters, Pune gets 120 Cr litres, Mumbai about 260 Cr and Delhi gets a whopping 320 Cr litres. All of them planned for about 130 litres to a head in their cities but lose about 40 percent to leaks and thefts or what is called euphemistically ‘non-revenue’ water.
 We have relied for a century on the ‘modern technology’ of using piped supply for getting fresh water for consumption. This has been around from the Roman times and makes no sense at all into a future where we have no more long-distance water sources. Every city has stretched its limits on sources of water from rivers, or lakes last built and nurtured a century ago. Those urban planners of the past who rooted for supply side solutions are at a complete loss and find themselves professionally irrelevant.
 Solutions to make our buildings net zero on water with all fresh water, once used, being treated for drinking again, is where the new engineering challenge of the 2020s lies. Things are set to change. It was Singapore that first showed the way in 2008 when in October 8, their national day, the Prime Minister went on national television drinking what they called NuWater which was fresh water treated from out of waste water. China in the last 5 years has moved about 60 cities quietly without fanfare into treating their waste water into high grade, potable drinking water. No more than two litres to a person is used for drinking, with another 5 litres per person for cooking at a generous estimate. So much fresh water for all the rest of the use that don't need high hygiene, high-cost water. As someone said graphically, this is like using your new BMW to take chickens from a farm to the marketplace. What this last decade has seen in Singapore and China is a reinventing of the very basic idea — you cannot use fresh water only once. A composite water treatment system takes the tertiary STP treated water to a fourth level with a Health Grade Water treatment system that offers high quality water that the apartment can use. Aversion to drinking this water whose source is your own apartment’s waste water is the major behavioural hurdle. Bottled water that we pay up to Rs 20 has as source groundwater in farm zones where the chemical contamination is high, yet because it is packaged well, we accept it has water that is ‘safe’ to drink. Water that is supplied from tankers again comes from borewells in areas of the city’s periphery suffer the same risk of contamination.
-The water treatment business has changed dramatically thanks to advancement in human genomics and its impact on environment engineering. Water treatment systems now understand the structure and function of microbes in biological treatment systems. These are sequentially managed systems that essentially modify the operating conditions in a way that they infuse more powerful bacteria to cleanse water of organic content. These are technologies that are low on energy use. Apartments and other buildings can have these compact decentralised Health Grade Water systems with no more than the space of a garage needed. The conventional engineer of the past argued for long -- and he was right -- that the scale of economy offers better costs if centralised. That has changed over the last five years, both in terms of thinking and in the delivery of such treatment options.
-The organic portion in the waste water -- the under 1 per cent part of waste water -- contains more energy than you need to treat this used water, about 2 KW per cubic meter that can be captured from the organic matter once you get this to settle down. There are technologies that are already available to recover this energy, with digesters that produce a variety of gas you can use in your kitchens. If the quantities of waste water and the organic matter are large -- over 300,000 litres a day in a building, it becomes viable to convert sludge to energy. In smaller quantities this organic matter becomes good rich compost that can help vegetation and gardens. The cost of installing these waste water to health grade drinking water systems is recovered in under three years if you assume cost of fresh water purchased by tankers to be about Rs 15 per kilo litre. About 20,000 units of power is saved every year at 300 kilolitres a day of water use. This major disruption in costs of such technology has been possible thanks to deep end research in human genomes. The commercialising of such products has already succeeded. Many companies in India have taken to such Health Grade Water treatment systems but have not brought themselves to drink it — they have used them for chiller plants for centrally air conditioned buildings: a challenge of behavioural acceptance and not of the water- grade itself.
+The water treatment business has changed dramatically thanks to advancement in human genomics and its impact on environment engineering. Water treatment systems now understand the structure and function of microbes in biological treatment systems. These are sequentially managed systems that essentially modify the operating conditions in a way that they infuse more powerful bacteria to cleanse water of organic content. These are technologies that are low on energy use. Apartments and other buildings can have these compact decentralised Health Grade Water systems with no more than the space of a garage needed. The conventional engineer of the past argued for long — and he was right — that the scale of economy offers better costs if centralised. That has changed over the last five years, both in terms of thinking and in the delivery of such treatment options.
+The organic portion in the waste water — the under 1 per cent part of waste water — contains more energy than you need to treat this used water, about 2 KW per cubic meter that can be captured from the organic matter once you get this to settle down. There are technologies that are already available to recover this energy, with digesters that produce a variety of gas you can use in your kitchens. If the quantities of waste water and the organic matter are large — over 300,000 litres a day in a building, it becomes viable to convert sludge to energy. In smaller quantities this organic matter becomes good rich compost that can help vegetation and gardens. The cost of installing these waste water to health grade drinking water systems is recovered in under three years if you assume cost of fresh water purchased by tankers to be about Rs 15 per kilo litre. About 20,000 units of power is saved every year at 300 kilolitres a day of water use. This major disruption in costs of such technology has been possible thanks to deep end research in human genomes. The commercialising of such products has already succeeded. Many companies in India have taken to such Health Grade Water treatment systems but have not brought themselves to drink it — they have used them for chiller plants for centrally air conditioned buildings: a challenge of behavioural acceptance and not of the water- grade itself.
 There are apartments in Bangalore who have swung into action. Some pioneering builders have shown the way ten years ago. It’s only a matter of a couple more years before more such solutions hit the marketplace with used water becoming drinking water with the loop closed right at the point of use. Produce-consume as Alvin Toffler said ‘prosume’ is now going to be the norm. The burdensome legacy of the past, of water from rivers at a long distance will reduce dramatically as our need for water from pristine sources falls by 90 per cent.
 If there’s a certainty in this scenario playing out over the next half decade it is because it doesn’t need the government to step. The compelling logic of price and the proven quality of water will alone be enough to make our cities sustainable water if all stakeholders and users simply helped in educating the end water user to see good sense in this financially viable approach that will sustain the future of our cities.
 
 Like what you read? Talk to us about your building, or call +91 98454 50543.
 
-#### More essays
+### More essays
 
 - What water fix do you have at your office?
 - Water woes of India's cities
 
-Turn the idea into savings.Four quick questions, and we'll show you what your building will save.
+Turn the idea into savings.A quick questionnaire, and we'll show you what your building will save.
 
 ---
 
@@ -1054,6 +1329,7 @@ Essay
 
 When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?
 
+From the AltTech Consortium team · 5 min read
 When a company says 100,000 litres is their daily demand, how much of it is owing to inefficiency and fixes they need? How much is due to lifestyle choices? How much is due to conservation fixes? The efficiency fixes are easy to identify, track and disseminate information on (eg. Aerators on taps, low pressure shower heads, recycling of gray water, smart meters, and in the case of energy pumps, motors, lighting, and such). Most solution providers that you reach out to will have their stories to tell and case studies to present, both on energy and water savings. These will largely be centred on a technical fix. Some widget that they have designed and installed.
 But the conservation stories or the life style choices (doing with less, cutting down waste through individual action, raising thermostats to reduce cooling loads, etc) will be difficult to track. And these are based on consumer education, motivation and action. They are the most difficult, and most potent - much more than the efficiency fixes. I guess what I am trying to say is that .. Let’s get the data on how water/ energy has been saved so far in typical city settings. Armed with the results of such pilot investigations, make a strong, realistic pitch for a demand management strategy that works in the Bengaluru context. This is not going to happen by getting supply side chaps in the government for whom big spending is all that will be interesting. And they won’t, or can’t, solve your problem at your apartment or industry. If you want self-reliance and resilience for your own long-term sake, ‘demand side management’ is the best thing since sliced bread.
 In short, one needs data and a thorough understanding of how savings is being achieved among consumers today. AltTech Consortium provides for this… and there are, frankly few across India or the world who know how to blend the dynamic on cost efficiency and sharp solutioning.
@@ -1073,12 +1349,12 @@ It was an interesting (and a historic) moment of lack of gender balance when the
 
 Like what you read? Talk to us about your building, or call +91 98454 50543.
 
-#### More essays
+### More essays
 
 - Should water be used just once?
 - Water woes of India's cities
 
-Turn the idea into savings.Four quick questions, and we'll show you what your building will save.
+Turn the idea into savings.A quick questionnaire, and we'll show you what your building will save.
 
 ---
 
@@ -1093,6 +1369,7 @@ Essay
 
 A long look at how India's cities got here, and what has to change.
 
+From the AltTech Consortium team · 11 min read
 Zen masters usually tell us, ‘Go back to the beginning when you’ve a problem that defies solution.’ So I often go back to Gandhi and his amazing writings. In 1933 he writes, “God forbid that India should ever take to industrialism after the manner of the west... If [our nation] took to similar economic exploitation, it would strip the world bare like locusts.” We were 35 crore people then. Nehru in his Tryst with Destiny speech in 1947 said, “We are not 380 million people (38 crore) but 760 million hands that will build the nation.”
 In 1919, exactly a hundred years ago, there came to India an anthropologist turned urban planner, Patrick Geddes. He wrote in 1926 a monograph on how Industrial Cost should include the ecological cost of water and forest damage that a product causes. He was the city planner for Baroda, Benares, Tanjavur, and four more cities.
 In 1819, 200 years ago, Sir Richard Burton, the Archaeologist first found relics of what was called the Indus Valley. In the next 30 years of intense discovery it was clear that a 2500-year-old civilisation had vanished in just 60 years thanks to loss of forests, soil erosion, floods and extreme drought. Is there any reason why this can’t happen now? Look at the mess that our cities are even if they occupy less than 3 per cent of India’s landmass. They ravage and destroy the balance 97 pc in their greed for water from rivers and coal and uranium for energy and they put out mountains of waste into our oceans.
@@ -1132,9 +1409,9 @@ Recently I was with the minister for minor irrigation of Karnataka, a BJP worker
 
 Like what you read? Talk to us about your building, or call +91 98454 50543.
 
-#### More essays
+### More essays
 
 - Should water be used just once?
 - What water fix do you have at your office?
 
-Turn the idea into savings.Four quick questions, and we'll show you what your building will save.
+Turn the idea into savings.A quick questionnaire, and we'll show you what your building will save.

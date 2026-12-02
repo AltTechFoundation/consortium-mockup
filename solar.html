@@ -30,19 +30,20 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="mock-bar">Design mockup · not the live AltTech Consortium website</div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
-    <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
+    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
         <a class="dd-link" href="solutions.html" aria-current="page">Solutions</a><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
         <div class="dd-panel"><a href="water.html"><b>Water · A2W</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html" aria-current="page"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
-      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html">How it works</a><a href="give-back.html">We give back</a><a href="resources.html">Resources</a></nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
-    <a class="btn btn-sun" href="contact.html">Talk to us</a>
+      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html">How it works</a><a href="give-back.html">We give back</a><a href="resources.html">Resources</a><a href="contact.html">Contact us</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+    <a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A" aria-label="Get my free solution framework">Free solution framework</a>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 
 <section class="hero slim">
   <div class="wrap">
@@ -50,41 +51,65 @@
       <p class="eyebrow">Solar + efficiency</p>
       <h1>Use less.<br>Make your own.<br>Pay the grid less.</h1>
       <p>Solar pays off when you cut waste first. We get the mix right, so you produce much of what you consume, on the road to Net Zero Energy.</p>
-      <div class="hero-actions"><a class="btn btn-sun" href="contact.html">Talk to us</a><a class="btn btn-line" href="solutions.html">All solutions</a></div>
+      <div class="hero-actions"><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework</a><a class="btn btn-line" href="solutions.html">All solutions</a></div>
     </div>
-    <div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc" data-speed="0.32"></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>
+    <div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc art-icon" data-speed="0.32"><svg viewBox="0 0 100 100" aria-hidden="true"><circle fill="currentColor" cx="74" cy="22" r="14"/><path fill="currentColor" d="M10 52h62l18 40H28z"/><path d="M28 52l18 40M46 52l18 40M64 52l18 40M19 72h62" stroke="#16858c" stroke-width="3.5"/></svg></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>
   </div>
-</section><section class="stats" aria-label="Solar in three numbers"><div class="wrap"><div class="stat"><b>₹8–14</b><span>What you pay per unit today</span></div><div class="stat"><b>20–70%</b><span>Off your energy bill</span></div><div class="stat"><b>~70%</b><span>Less grid power in hybrid mode</span></div></div></section>
-<section>
+</section><section class="stats" aria-label="Solar in three numbers"><div class="wrap"><div class="stat"><b>₹8–14</b><span>What you pay per unit today</span></div><div class="stat"><b>20–70%</b><span>Off your energy bill</span></div><div class="stat"><b>~70%</b><span>Less grid power in hybrid mode</span></div></div></section><nav class="jump" aria-label="On this page"><div class="wrap"><div class="jump-links"><a href="#s-the-problem"><span>The problem</span></a><a href="#s-savings-calculator"><span>Savings calculator</span></a><a href="#s-what-we-do"><span>What we do</span></a><a href="#s-what-you-get"><span>What you get</span></a></div></div></nav>
+<section id="s-the-problem">
   <div class="wrap">
     <div class=""><p class="eyebrow">The problem</p><h2>Every unit costs more.</h2></div>
     <div class="problem-grid">
       <div class="big-number"><b>₹8–14</b><span>Per unit of power</span><p>And you still carry the risk of shutdowns when the grid fails.</p></div>
       <div class="pains"><div class="pain"><span class="num">01</span><h3>Tariffs keep rising</h3><p>Every year the same building costs more to run.</p></div><div class="pain"><span class="num">02</span><h3>Shutdowns cost more</h3><p>Lost hours when the grid goes down, plus diesel to cover them.</p></div><div class="pain"><span class="num">03</span><h3>Solar alone isn't enough</h3><p>Panels on a wasteful building just power the waste.</p></div><div class="pain"><span class="num">04</span><h3>Coal you never see</h3><p>Much of your grid power still comes from imported coal.</p></div></div>
     </div>
-    <p class="cta-row"><a class="btn btn-ink" href="contact.html">See what you'll save →</a><span>Four quick questions. We'll show you what this costs your site.</span></p>
+    <p class="cta-row"><a class="btn btn-ink" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a><span>A quick questionnaire. We'll show you what this costs your site.</span></p>
   </div>
 </section>
-<section class="bg-white">
+<section class="calc-band" data-calc id="s-savings-calculator">
   <div class="wrap">
-    <div class=""><p class="eyebrow">What we do</p><h2>Efficiency first. Then generation.</h2><p class="lead">The trick is the right combination. That's what we design.</p></div>
-    <div class="offer-card">
-      <div class="offer-left"><p>We cut what your building wastes, then size solar to what's left, so you become a prosumer: you produce what you consume.</p><div class="flow"><span class="pill">Cut waste</span> <span class="arrow">→</span> <span class="pill">Size solar</span> <span class="arrow">→</span> <span class="pill">Install</span> <span class="arrow">→</span> <span class="pill">Run hybrid</span> <span class="arrow">→</span> <span class="pill end">Measure</span></div><dl class="specs"><div class="spec"><dt>Scope</dt><dd>Efficiency upgrades plus on-site solar</dd></div><div class="spec"><dt>Your investment</dt><dd>₹0 on BOOT, or capex paid back in under 36 months</dd></div><div class="spec"><dt>Contract</dt><dd>BOOT, with a term set for your site</dd></div><div class="spec"><dt>You cut</dt><dd>20–70% off your energy bill</dd></div><div class="spec"><dt>Model</dt><dd>Hybrid: efficiency plus generation</dd></div></dl><p style="margin:32px 0 0"><a class="btn btn-ink" href="contact.html">Get this for your site →</a></p></div>
-      <div class="offer-right"><div class="stage"><small>First</small><h3>Use less</h3><p>Lighting, motors, pumps and AC tuned to need less power.</p></div><div class="stage"><small>Then</small><h3>Make your own</h3><p>Solar sized to your real load, not your wasteful one.</p></div><div class="stage"><small>Every day</small><h3>Run hybrid</h3><p>Together they cut your grid use by about 70%.</p></div><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Savings%20estimate%20request%20-%20AltTech%20Consortium&body=1.%20Building%20type%20and%20location%3A%0A2.%20Built-up%20area%20%28sq%20ft%29%20or%20rooms%3A%0A3.%20Monthly%20water%20spend%3A%0A4.%20Monthly%20power%20bill%3A%0A" style="align-self:flex-start">Get my savings estimate →</a></div>
+    <div class="calc-copy">
+      <p class="eyebrow">Savings calculator</p>
+      <h2>What will your power bill save?</h2>
+      <p class="calc-lead">Type in your daily water use and monthly power use. Your yearly savings appear as you type.</p>
+    </div>
+    <div class="calc-box">
+      <div class="calc-inputs">
+        <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 100000"><em>litres</em></label>
+        <label><span>Power you use a month</span><input data-in="e" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 50000"><em>kWh</em></label>
+      </div>
+      <div class="calc-results" aria-live="polite">
+        <div class="calc-big"><span>You could save, every year</span><b data-out="money">–</b></div>
+        <div><span>Water saved</span><b data-out="waterSaved">–</b></div>
+        <div><span>Power saved</span><b data-out="powerSaved">–</b></div>
+        <div><span>Carbon avoided</span><b data-out="co2">–</b></div>
+      </div>
+      <p class="calc-note" data-note hidden>We work with sites using 50,000 litres a day or more. The more you use, the more you save.</p>
+      <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework</a></div>
+      <small>Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.</small>
     </div>
   </div>
 </section>
-<section class="band">
+<section class="bg-white" id="s-what-we-do">
+  <div class="wrap">
+    <div class=""><p class="eyebrow">What we do</p><h2>Efficiency first. Then generation.</h2><p class="lead">The trick is the right combination. That's what we design.</p></div>
+    <div class="offer-card">
+      <div class="offer-left"><p>We cut what your building wastes, then size solar to what's left, so you become a prosumer: you produce what you consume.</p><div class="flow"><span class="pill">Cut waste</span> <span class="arrow">→</span> <span class="pill">Size solar</span> <span class="arrow">→</span> <span class="pill">Install</span> <span class="arrow">→</span> <span class="pill">Run hybrid</span> <span class="arrow">→</span> <span class="pill end">Measure</span></div><dl class="specs"><div class="spec"><dt>Scope</dt><dd>Efficiency upgrades plus on-site solar</dd></div><div class="spec"><dt>Your investment</dt><dd>₹0 on BOOT, or capex paid back in under 36 months</dd></div><div class="spec"><dt>Contract</dt><dd>BOOT, with a term set for your site</dd></div><div class="spec"><dt>You cut</dt><dd>20–70% off your energy bill</dd></div><div class="spec"><dt>Model</dt><dd>Hybrid: efficiency plus generation</dd></div></dl></div>
+      <div class="offer-right"><div class="stage"><small>First</small><h3>Use less</h3><p>Lighting, motors, pumps and AC tuned to need less power.</p></div><div class="stage"><small>Then</small><h3>Make your own</h3><p>Solar sized to your real load, not your wasteful one.</p></div><div class="stage"><small>Every day</small><h3>Run hybrid</h3><p>Together they cut your grid use by about 70%.</p></div><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A" style="align-self:flex-start">Get my free solution framework →</a><small class="cta-note">Free, no obligation. Rough figures are fine. We reply within 3 working days.</small></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="s-what-you-get">
   <div class="wrap">
     <div class=""><p class="eyebrow">What you get</p><h2>Your bill. Your site. The planet.</h2></div>
     <div class="grid-3"><div class="card"><span class="num">01</span><h3>You save</h3><p>20–70% off your energy bill, depending on your site.</p></div><div class="card"><span class="num">02</span><h3>Your site gets</h3><p>Less exposure to tariff rises and grid shutdowns.</p></div><div class="card"><span class="num">03</span><h3>The planet gets</h3><p>Less coal burnt and less land mined for it.</p></div></div>
-    <p class="cta-row"><a class="btn btn-sun" href="contact.html">See what you'll save →</a><span>Zero capital on BOOT. Savings measured every day.</span></p>
+    <p class="cta-row"><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a><span>Zero capital on BOOT. Savings measured every day.</span></p>
   </div>
 </section>
 <section class="strip strip-sun">
   <div class="wrap">
     <p class="strip-line">Stop paying for power you waste.<span class="strip-sub">Send us your power bills. We'll show you the right mix.</span></p>
-    <a class="btn btn-ink" href="contact.html">See what you'll save →</a>
+    <a class="btn btn-ink" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a>
   </div>
 </section>
 </main>
@@ -99,7 +124,7 @@
       <div><h4>Solutions</h4><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
       <div><h4>Company</h4><ul>
-        <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
+        <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="calculator.html">Savings calculator</a></li><li><a href="contact.html">Contact us</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
       <div><h4>Contact</h4>
         <p><a href="mailto:rangarajan@alttech.foundation">rangarajan@alttech.foundation</a></p><p><a href="mailto:surabhi.jha@alttech.foundation">surabhi.jha@alttech.foundation</a></p>
         <p><a href="tel:+919845450543">+91 98454 50543</a></p>
@@ -108,7 +133,8 @@
     <div class="foot-bottom"><span>© 2026 AltTech Consortium. All rights reserved.</span><span>Design mockup for review</span></div>
   </div>
 </footer>
-<a class="float-cta" href="contact.html">See what you'll save →</a>
+<a class="float-cta" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a>
 <script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
 </body>
 </html>

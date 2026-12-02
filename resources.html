@@ -30,19 +30,20 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
-    <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
+    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
         <a class="dd-link" href="solutions.html">Solutions</a><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
         <div class="dd-panel"><a href="water.html"><b>Water · A2W</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
-      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html">How it works</a><a href="give-back.html">We give back</a><a href="resources.html" aria-current="page">Resources</a></nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
-    <a class="btn btn-sun" href="contact.html">Talk to us</a>
+      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html">How it works</a><a href="give-back.html">We give back</a><a href="resources.html" aria-current="page">Resources</a><a href="contact.html">Contact us</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+    <a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A" aria-label="Get my free solution framework">Free solution framework</a>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 
 <section class="hero slim">
   <div class="wrap">
@@ -50,12 +51,12 @@
       <p class="eyebrow">Resources</p>
       <h1>Straight talk on<br>water, energy and air.</h1>
       <p>Essays and ideas from our team on Net Zero Water, Net Zero Energy and watergy: how buildings and cities use water, energy and air, and how to use all three better.</p>
-      <div class="hero-actions"><a class="btn btn-sun" href="contact.html">Talk to us</a></div>
+      <div class="hero-actions"><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework</a><a class="btn btn-line" href="contact.html">Talk to us</a></div>
     </div>
     <div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc" data-speed="0.32"></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>
   </div>
 </section>
-<section>
+<section id="s-essays">
   <div class="wrap">
     <div class=""><p class="eyebrow">Essays</p><h2>Read, then ask us.</h2></div>
     <div class="grid-3"><a class="post" href="essay-water-used-once.html"><div class="art"><i></i><i></i></div><div class="body"><h3>Should water be used just once?</h3><p>Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.</p><span class="more">Read the essay →</span></div></a><a class="post" href="essay-office-water-fix.html"><div class="art"><i></i><i></i></div><div class="body"><h3>What water fix do you have at your office?</h3><p>When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?</p><span class="more">Read the essay →</span></div></a><a class="post" href="essay-water-woes-india-cities.html"><div class="art"><i></i><i></i></div><div class="body"><h3>Water woes of India's cities</h3><p>A long look at how India's cities got here, and what has to change.</p><span class="more">Read the essay →</span></div></a></div>
@@ -64,7 +65,7 @@
 <section class="strip strip-teal">
   <div class="wrap">
     <p class="strip-line">Got a water, energy or air question?<span class="strip-sub">Ask the people behind these essays.</span></p>
-    <a class="btn btn-sun" href="contact.html">Ask us →</a>
+    <a class="btn btn-sun" href="contact.html">Talk to us →</a>
   </div>
 </section>
 </main>
@@ -79,7 +80,7 @@
       <div><h4>Solutions</h4><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
       <div><h4>Company</h4><ul>
-        <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
+        <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="calculator.html">Savings calculator</a></li><li><a href="contact.html">Contact us</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
       <div><h4>Contact</h4>
         <p><a href="mailto:rangarajan@alttech.foundation">rangarajan@alttech.foundation</a></p><p><a href="mailto:surabhi.jha@alttech.foundation">surabhi.jha@alttech.foundation</a></p>
         <p><a href="tel:+919845450543">+91 98454 50543</a></p>
@@ -88,7 +89,8 @@
     <div class="foot-bottom"><span>© 2026 AltTech Consortium. All rights reserved.</span></div>
   </div>
 </footer>
-<a class="float-cta" href="contact.html">See what you'll save →</a>
+<a class="float-cta" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a>
 <script src="assets/site.js"></script>
+
 </body>
 </html>

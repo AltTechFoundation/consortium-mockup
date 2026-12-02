@@ -64,10 +64,11 @@ Savings calculator
 
 ### See what you'll save, in ten seconds.
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -77,11 +78,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
-
-Stop running a water company on the side.Hand us the plant, the people and the paperwork.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 What we do
 
@@ -125,39 +124,27 @@ Green technologies, explained
 ### Net Zero Water. Net Zero Energy. Watergy.
 Three ideas behind everything we build.
 
-#### Net Zero Water
-Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.
+- Net Zero Water: Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.
 
-#### Net Zero Energy
-Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.
+- Net Zero Energy: Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.
 
-#### Watergy
-Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.
-
-Five commitments come with everything we build.Zero capital or fast payback. Running in 3–6 months. Savings guaranteed. One partner. Net Zero, step by step.
+- Watergy: Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.
 
 Who we work with
 
 ### Built for buildings that use a lot.
 Sites using 50 KLD (50,000 litres a day) or more, on borewells, tankers or a big AC plant. The bigger the use, the bigger the savings. We guarantee them.
 
-How we start
-
-### Four steps to lower bills.
-
-1 Fill in a quick questionnaire about your site.
-
-2 Within 3 working days, a free 2-page framework: your water, energy, carbon and cost, and how we save on all four.
-
-3 We meet under NDA and prepare your detailed savings estimate. Its fee comes off your contract.
-
-4 We build in 3–6 months, then measure every litre and unit saved.
-
-AltTech Consortium
+Get started
 
 ### Your water. Our capital. Your bottom line.
 
 Hand us the plant room. We fund it, run it and answer for every litre and every unit saved.
+
+- Fill in a quick questionnaire about your site.
+- Within 3 working days, get your free 2-page solution framework.
+- We meet under NDA and prepare your detailed estimate. Its fee comes off your contract.
+- We build in 3–6 months, then measure every litre and unit saved.
 
 ---
 
@@ -213,10 +200,11 @@ Savings calculator
 
 ### See what you'll save, in ten seconds.
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -226,9 +214,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 Two ways to pay
 
@@ -272,17 +260,27 @@ What you can hold us to
 ### Five commitments.
 Whatever we build for you, these come with it.
 
+-
+
 #### Zero capital, or fast payback
 We fund it on a BOOT subscription, or you invest and earn it back in under 36 months.
+
+-
 
 #### Running in 3–6 months
 From signed plan to working system, never longer.
 
+-
+
 #### Savings, guaranteed
 We guarantee the savings, then measure, monitor and manage every one.
 
+-
+
 #### One partner
 Design, finance, build, run and maintain. One contract.
+
+-
 
 #### Net Zero, step by step
 Water and energy plans built for your site, towards Net Zero.
@@ -347,10 +345,11 @@ Savings calculator
 
 ### What will your water save?
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -360,9 +359,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 Using 50,000 litres a day or more?You qualify for A2W. Hand us the plant, the people and the paperwork.
 
@@ -530,10 +529,11 @@ Savings calculator
 
 ### What will your power bill save?
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -543,9 +543,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 What we do
 
@@ -636,10 +636,11 @@ Savings calculator
 
 ### What will your power bill save?
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -649,9 +650,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 What we do
 
@@ -742,10 +743,11 @@ Savings calculator
 
 ### What will your AC save?
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -755,9 +757,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 What we do
 
@@ -872,10 +874,11 @@ Savings calculator
 
 ### See it for your building.
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -885,9 +888,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 And many more
 
@@ -938,10 +941,11 @@ Savings calculator
 
 ### See what you'll save, in ten seconds.
 
-Type in your daily water use and monthly power use. Your yearly savings appear as you type.
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+
+Your power bill a month ₹The total on your monthly power bill
 
 You could save, every year –
 
@@ -951,9 +955,9 @@ Power saved –
 
 Carbon avoided –
 
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.
+Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
 
 Along the way
 
@@ -1192,37 +1196,38 @@ Savings calculator
 
 ## See what your building can save.
 
-Type in your water and power use. See the water, power, carbon and money your building can save every year.
+Type in your daily water use and your monthly power bill. See the water, power, carbon and money your building can save every year.
 
 ### Your site
 
-Water you use a day litres
-Power you use a month kWh
+Water you use a day KLD1 KLD = 1,000 litres a day
+Your power bill a month ₹The total on your monthly power bill
 
 ### Your rates (change to yours)
 
-What you pay for water ₹ per kilolitre
-What you pay for power ₹ per unit
-We work with sites using 50,000 litres a day or more. The more you use, the more you save.
+What you pay for water ₹ per kilolitreTanker or municipal rate
+What you pay per unit of power ₹ per unitTurns your bill into units, for the carbon figure
+We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
 You could save, every year – Water – · Power –
 
 #### Water
 You use a year –
-You save (50%) –
+You save (40%) –
 Energy in that water –
 Carbon avoided –
 
 #### Power
-You use a year –
+Your power bill a year –
 Efficiency measures (15%) –
-Renewables (20%) –
+Rooftop solar (up to 20% more) –
 You save –
+Units saved –
 Carbon avoided –
 
 Total carbon avoided a year –
 
-Your free 2-page framework turns these into a plan for your site.
+Your free solution framework turns these into a plan for your site.
 
 How we calculate
 
@@ -1230,12 +1235,12 @@ How we calculate
 An estimate to start the conversation. Your free solution framework works from your real bills and site.
 
 #### Water
-The calculator counts 300 working days a year and assumes we save half the water you use, by cutting waste and reusing what you already have. Every 1,000 litres not pumped, treated and moved saves about 30 kWh of energy, and every kWh avoids 0.8 kg of CO₂.
+The calculator counts 360 days a year and assumes we save 40% of the water you use, by cutting waste and reusing what you already have. Every 1,000 litres you don't have to pump and treat saves about 3 kWh of energy (with pumps running at 60–70% efficiency), and every kWh avoids 0.8 kg of CO₂.
 
 #### Power
-The calculator assumes efficiency measures cut 15% of your power use, and on-site renewables replace another 20%. Carbon is counted at the power station: each unit saved there avoids four units of fuel energy, at 0.8 kg of CO₂ each.
+Energy savings run from 15% of your power bill, through efficiency measures, to 35% when rooftop solar is added. Anything above 15% needs rooftop solar. Carbon is counted at the power station: each unit saved avoids four units of fuel energy, at 0.8 kg of CO₂ each. Your rate per unit turns the bill into units.
 
-Want the real numbers?Fill in a quick questionnaire. In 3 working days, a free 2-page framework for your site.
+Want the real numbers?Fill in a quick questionnaire. In 3 working days, a free 2-page solution framework for your site.
 
 ---
 
@@ -1248,7 +1253,7 @@ Contact
 
 ## Start with a free solution framework.
 
-Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page note: the water, energy, carbon and cost picture of your building.
+Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page solution framework: the water, energy, carbon and cost picture of your building.
 
 ### Where is your building losing money?
 
@@ -1257,13 +1262,13 @@ Fill in a quick questionnaire about your site. Within 3 working days you get a f
 For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
 Free, no obligation. Rough figures are fine. We reply within 3 working days.
-No email app? Write to rangarajan@alttech.foundation or call +91 98454 50543.
+Prefer to talk first? Write to rangarajan@alttech.foundation or call +91 98454 50543.
 
 What happens next
 
 ### We reply with a plan, not a pitch.
 
-1 Within 3 working days, we send your free 2-page framework: water, energy, carbon and cost, and how we save on all four.
+1 Within 3 working days, we send your free 2-page solution framework: water, energy, carbon and cost, and how we save on all four.
 
 2 We sign an NDA, meet you, and prepare a detailed savings estimate. Its fee is credited against your contract.
 
@@ -1289,7 +1294,7 @@ AltTech Consortium, 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka
 # Should water be used just once?
 URL: https://www.alttechconsortium.in/essay-water-used-once.html
 
-Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists. An essay from AltTech Consortium on water in India.
+Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists. An essay by Dr Hariharan Chandrashekar on water in India.
 
 Essay
 
@@ -1297,7 +1302,7 @@ Essay
 
 Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.
 
-From the AltTech Consortium team · 6 min read
+By Dr Hariharan Chandrashekar · 6 min read
 There is a clear need in our cities for understanding why we use fresh water only once when technology has transformed to turn used water into pure drinking water.
 When you flush down the poop every day consider this. To each of us there’s no more than 130 grams we put out daily. We use 6 to 12 litres to flush down the stuff. What happens to the ‘dirty’ water after you are done with using it for washing your bodies, clothes, kitchenware, cars and floors? You need less than 20 percent for drinking and cooking. Why would you use good clean water just once and wrestle with sourcing water from tankers and from bore wells that are dying or drying up by the day? Until now as city dwellers we got away with governments getting us fresh water from pristine areas at long distances. Today, with river water supply to each of us at about half our daily need and the number of us doubling in the city in just the next ten years, we need disruptive thinking. The per head statistic in Bangalore of Kaveri water supply is about 75-80 litres with a lot lost (50 crore litres a day at ₹ 100 for every thousand litres of leakages and theft that are subsidised — every day). Bangalore gets 132 Cr litres of river waters, Pune gets 120 Cr litres, Mumbai about 260 Cr and Delhi gets a whopping 320 Cr litres. All of them planned for about 130 litres to a head in their cities but lose about 40 percent to leaks and thefts or what is called euphemistically ‘non-revenue’ water.
 We have relied for a century on the ‘modern technology’ of using piped supply for getting fresh water for consumption. This has been around from the Roman times and makes no sense at all into a future where we have no more long-distance water sources. Every city has stretched its limits on sources of water from rivers, or lakes last built and nurtured a century ago. Those urban planners of the past who rooted for supply side solutions are at a complete loss and find themselves professionally irrelevant.
@@ -1321,7 +1326,7 @@ Turn the idea into savings.A quick questionnaire, and we'll show you what your b
 # What water fix do you have at your office?
 URL: https://www.alttechconsortium.in/essay-office-water-fix.html
 
-When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed? An essay from AltTech Consortium on water in India.
+When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed? An essay by Dr Hariharan Chandrashekar on water in India.
 
 Essay
 
@@ -1329,7 +1334,7 @@ Essay
 
 When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?
 
-From the AltTech Consortium team · 5 min read
+By Dr Hariharan Chandrashekar · 5 min read
 When a company says 100,000 litres is their daily demand, how much of it is owing to inefficiency and fixes they need? How much is due to lifestyle choices? How much is due to conservation fixes? The efficiency fixes are easy to identify, track and disseminate information on (eg. Aerators on taps, low pressure shower heads, recycling of gray water, smart meters, and in the case of energy pumps, motors, lighting, and such). Most solution providers that you reach out to will have their stories to tell and case studies to present, both on energy and water savings. These will largely be centred on a technical fix. Some widget that they have designed and installed.
 But the conservation stories or the life style choices (doing with less, cutting down waste through individual action, raising thermostats to reduce cooling loads, etc) will be difficult to track. And these are based on consumer education, motivation and action. They are the most difficult, and most potent - much more than the efficiency fixes. I guess what I am trying to say is that .. Let’s get the data on how water/ energy has been saved so far in typical city settings. Armed with the results of such pilot investigations, make a strong, realistic pitch for a demand management strategy that works in the Bengaluru context. This is not going to happen by getting supply side chaps in the government for whom big spending is all that will be interesting. And they won’t, or can’t, solve your problem at your apartment or industry. If you want self-reliance and resilience for your own long-term sake, ‘demand side management’ is the best thing since sliced bread.
 In short, one needs data and a thorough understanding of how savings is being achieved among consumers today. AltTech Consortium provides for this… and there are, frankly few across India or the world who know how to blend the dynamic on cost efficiency and sharp solutioning.
@@ -1361,7 +1366,7 @@ Turn the idea into savings.A quick questionnaire, and we'll show you what your b
 # Water woes of India's cities
 URL: https://www.alttechconsortium.in/essay-water-woes-india-cities.html
 
-A long look at how India's cities got here, and what has to change. An essay from AltTech Consortium on water in India.
+A long look at how India's cities got here, and what has to change. An essay by Dr Hariharan Chandrashekar on water in India.
 
 Essay
 
@@ -1369,7 +1374,7 @@ Essay
 
 A long look at how India's cities got here, and what has to change.
 
-From the AltTech Consortium team · 11 min read
+By Dr Hariharan Chandrashekar · 11 min read
 Zen masters usually tell us, ‘Go back to the beginning when you’ve a problem that defies solution.’ So I often go back to Gandhi and his amazing writings. In 1933 he writes, “God forbid that India should ever take to industrialism after the manner of the west... If [our nation] took to similar economic exploitation, it would strip the world bare like locusts.” We were 35 crore people then. Nehru in his Tryst with Destiny speech in 1947 said, “We are not 380 million people (38 crore) but 760 million hands that will build the nation.”
 In 1919, exactly a hundred years ago, there came to India an anthropologist turned urban planner, Patrick Geddes. He wrote in 1926 a monograph on how Industrial Cost should include the ecological cost of water and forest damage that a product causes. He was the city planner for Baroda, Benares, Tanjavur, and four more cities.
 In 1819, 200 years ago, Sir Richard Burton, the Archaeologist first found relics of what was called the Indus Valley. In the next 30 years of intense discovery it was clear that a 2500-year-old civilisation had vanished in just 60 years thanks to loss of forests, soil erosion, floods and extreme drought. Is there any reason why this can’t happen now? Look at the mess that our cities are even if they occupy less than 3 per cent of India’s landmass. They ravage and destroy the balance 97 pc in their greed for water from rivers and coal and uranium for energy and they put out mountains of waste into our oceans.

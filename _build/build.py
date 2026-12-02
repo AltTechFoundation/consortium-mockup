@@ -27,8 +27,8 @@ MAILTO = "mailto:%s?subject=%s&body=%s" % (
 
 # The site's one primary action. Every "Get my savings estimate" button points here.
 # Swap this for the Google Form link when it exists; nothing else needs to change.
-ESTIMATE = MAILTO
-ESTIMATE_LABEL = "Get my free solution framework"
+ESTIMATE = "https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform"  # questionnaire (Google Form)
+ESTIMATE_LABEL = "Get your free solution framework"
 ESTIMATE_NOTE = "Free, no obligation. Rough figures are fine. We reply within 3 working days."
 
 SOLUTION_MENU = [
@@ -89,7 +89,7 @@ SEO = {
                    "Fill in a quick questionnaire. Within 3 working days, get a free 2-page solution framework: your building's water, energy, carbon and cost, and how to save on all four.", "contact"),
 }
 for _e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json"))):
-    SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " An essay from AltTech Consortium on water in India.", "article")
+    SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " An essay by Dr Hariharan Chandrashekar on water in India.", "article")
 SEO["404.html"] = ("Page not found | AltTech Consortium", "This page has moved or no longer exists.", "notfound")
 CRUMB = {"water.html": "solutions", "cooling.html": "solutions", "solar.html": "solutions", "monitoring.html": "solutions"}
 
@@ -134,7 +134,8 @@ def hero(eyebrow, h1, p, buttons, slim=False, film=False, side=None):
     else:
         key = ART_FOR.get(eyebrow)
         mark = f'<i class="disc art-icon" data-speed="0.32">{ART[key]}</i>' if key else '<i class="disc" data-speed="0.32"></i>'
-        art = f'<div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal">{mark}</div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>'
+        stream = {"water": " stream-water", "solar": " stream-energy", "monitoring": " stream-energy", "cooling": " stream-air"}.get(key, "")
+        art = f'<div class="hero-art{stream}" aria-hidden="true" data-speed="0.18"><div class="blk-teal">{mark}</div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>'
     return f"""
 <section class="hero{' slim' if slim else ''}{' has-film' if film else ''}{' has-side' if side else ''}">{art if film else ''}
   <div class="wrap">
@@ -169,19 +170,20 @@ def head(eyebrow, h2, lead=None, center=False):
     return f'<div class="{"center" if center else ""}"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{l}</div>'
 
 
-def cards(items, grid="grid-4", numbered=True, feature_last=False):
+def cards(items, grid="grid-4", numbered=False, feature_last=False, style="card"):
+    """style="card": boxed. style="open": no box, a rule above each item (easier to read, less template-like)."""
     out = []
     for i, (h, p) in enumerate(items, 1):
-        cls = "card feature" if feature_last and i == len(items) else "card"
+        cls = "card feature" if feature_last and i == len(items) else ("item" if style == "open" else "card")
         n = f'<span class="num">{"+" if feature_last and i == len(items) else f"{i:02d}"}</span>' if numbered else ""
         out.append(f'<div class="{cls}">{n}<h3>{h}</h3><p>{p}</p></div>')
-    return f'<div class="{grid}">{"".join(out)}</div>'
+    return f'<div class="{grid}{" open-grid" if style == "open" else ""}">{"".join(out)}</div>'
 
 
 def problem(eyebrow, h2, big, big_label, big_p, pains):
     pain_html = "".join(
-        f'<div class="pain"><span class="num">{i:02d}</span><h3>{h}</h3><p>{p}</p></div>'
-        for i, (h, p) in enumerate(pains, 1)
+        f'<li class="pain-row"><h3>{h}</h3><p>{p}</p></li>'
+        for h, p in pains
     )
     return f"""
 <section>
@@ -189,9 +191,9 @@ def problem(eyebrow, h2, big, big_label, big_p, pains):
     {head(eyebrow, h2)}
     <div class="problem-grid">
       <div class="big-number"><b>{big}</b><span>{big_label}</span><p>{big_p}</p></div>
-      <div class="pains">{pain_html}</div>
+      <ul class="pain-list">{pain_html}</ul>
     </div>
-    <p class="cta-row"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>A quick questionnaire. We'll show you what this costs your site.</span></p>
+    <p class="cta-row"><a class="btn btn-line" href="calculator.html">Work out what this costs you →</a><span>Two numbers, ten seconds.</span></p>
   </div>
 </section>"""
 
@@ -208,7 +210,7 @@ def offer(eyebrow, h2, lead, left_p, flow, specs, stages, bg="bg-white"):
     {head(eyebrow, h2, lead)}
     <div class="offer-card">
       <div class="offer-left"><p>{left_p}</p><div class="flow">{pills}</div><dl class="specs">{spec_html}</dl></div>
-      <div class="offer-right">{stage_html}<a class="btn btn-sun" href="{ESTIMATE}" style="align-self:flex-start">{ESTIMATE_LABEL} →</a><small class="cta-note">{ESTIMATE_NOTE}</small></div>
+      <div class="offer-right">{stage_html}<a class="btn btn-sun offer-cta" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><small class="cta-note">{ESTIMATE_NOTE}</small></div>
     </div>
   </div>
 </section>"""
@@ -220,13 +222,14 @@ def faq(eyebrow, h2, lead, qas):
 <section>
   <div class="wrap faq-wrap">
     <div><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p class="lead">{lead}</p>
-      <p style="margin-top:28px"><a class="btn btn-line" href="contact.html">Talk to us →</a></p></div>
+      <p class="faq-cta"><a class="btn btn-line" href="contact.html">Talk to us →</a></p></div>
     <div class="faq-list">{items}</div>
   </div>
 </section>"""
 
 
-def closing(eyebrow, h2, lead, primary, secondary):
+def closing(eyebrow, h2, lead, primary, secondary, steps=None):
+    step_html = ("<ol class=\"closing-steps\">" + "".join(f"<li>{t}</li>" for t in steps) + "</ol>") if steps else ""
     return f"""
 <section class="closing" id="contact">
   <i class="orb orb-a" data-speed="-0.12" aria-hidden="true"></i><i class="orb orb-b" data-speed="0.14" aria-hidden="true"></i>
@@ -235,6 +238,7 @@ def closing(eyebrow, h2, lead, primary, secondary):
       <p class="eyebrow">{eyebrow}</p>
       <h2>{h2}</h2>
       <p class="closing-lead">{lead}</p>
+      {step_html}
       <div class="closing-actions"><a class="btn btn-line" href="{secondary[1]}">{secondary[0]}</a></div>
     </div>
     {ask_card()}
@@ -249,7 +253,7 @@ def ask_card(level=3):
       <p class="ask-min">For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
       <a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
       <small>{ESTIMATE_NOTE}</small>
-      <small class="ask-alt">No email app? Write to <a href="mailto:{EMAILS[0][2]}">{EMAILS[0][2]}</a> or call <a href="tel:{PHONE_HREF}">{PHONE}</a>.</small>
+      <small class="ask-alt">Prefer to talk first? Write to <a href="mailto:{EMAILS[0][2]}">{EMAILS[0][2]}</a> or call <a href="tel:{PHONE_HREF}">{PHONE}</a>.</small>
     </div>"""
 
 
@@ -298,7 +302,7 @@ def seo_head(key, filename, title, description, body):
                       "serviceType": "Green building technology", "category": "Net Zero water and energy"})
     if kind == "article":
         graph.append({"@type": "Article", "headline": _text(title.split(" | ")[0]), "description": description, "url": url,
-                      "inLanguage": "en-IN", "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
+                      "inLanguage": "en-IN", "author": {"@type": "Person", "name": "Dr Hariharan Chandrashekar", "jobTitle": "Mentor, AltTech Consortium"}, "publisher": {"@id": SITE + "#org"},
                       "image": SITE + "assets/hero-poster.jpg", "mainEntityOfPage": url})
     if kind == "notfound":
         graph = []
@@ -346,6 +350,19 @@ def seo_head(key, filename, title, description, body):
 
 # ----------------------------------------------------------- page frame
 BUILT = {}
+
+
+def new_tab_form(html):
+    """Every link to the questionnaire opens in a new tab, and says so to screen readers."""
+    def fix(m):
+        attrs, inner = m.group(1), m.group(2)
+        if "target=" not in attrs:
+            attrs += ' target="_blank" rel="noopener"'
+        attrs = re.sub(r'aria-label="([^"]*)"', r'aria-label="\1 (opens in a new tab)"', attrs)
+        if "aria-label" not in attrs:
+            inner += '<span class="sr-only"> (opens in a new tab)</span>'
+        return f"<a{attrs}>{inner}</a>"
+    return re.sub(r'<a((?:[^>](?!href=))*?[^>]*href="' + re.escape(ESTIMATE) + r'"[^>]*)>(.*?)</a>', fix, html, flags=re.S)
 
 JUMP_LABELS = {"AltTech Consortium": "Get started", "Step 1": "Get started", "Water · A2W": "Get started",
                "What you can hold us to": "Commitments", "The guarantee, in plain words": "The guarantee",
@@ -417,8 +434,8 @@ def page(key, filename, title, description, body, base=None):
                 '<a href="%s"%s><b>%s</b><span>%s</span></a>' % (sh, ' aria-current="page"' if sh == filename else "", st, sd)
                 for sh, st, sd in SOLUTION_MENU)
             parts.append(f'''<div class="dd">
-        <a class="dd-link" href="{h}"{cur}>{t}</a><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
-        <div class="dd-panel">{subs}<a class="dd-all" href="{h}"{' aria-current="page"' if filename == h else ""}>All solutions →</a></div>
+        <a class="dd-link" href="{h}"{cur}>{t}</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-solutions" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
+        <div class="dd-panel" id="dd-solutions">{subs}<a class="dd-all" href="{h}"{' aria-current="page"' if filename == h else ""}>All solutions →</a></div>
       </div>''')
         else:
             parts.append('<a href="%s"%s>%s</a>' % (h, cur, t))
@@ -441,8 +458,8 @@ def page(key, filename, title, description, body, base=None):
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
-    <nav class="nav-links" id="nav-links" aria-label="Main">{links}</nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">{links}</nav>
     <a class="btn btn-sun" href="{ESTIMATE}" aria-label="{ESTIMATE_LABEL}">Free solution framework</a>
   </div>
 </header>
@@ -455,7 +472,7 @@ def page(key, filename, title, description, body, base=None):
       <div>
         <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium">
         <p>AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air.</p>
-        <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" style="text-decoration:underline">AltTech Foundation ↗</a></p>
+        <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" class="u">AltTech Foundation ↗</a></p>
       </div>
       <div><h4>Solutions</h4><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
@@ -475,6 +492,7 @@ def page(key, filename, title, description, body, base=None):
 </body>
 </html>
 """
+    html = new_tab_form(html)
     os.makedirs(os.path.dirname(os.path.join(OUT, filename)), exist_ok=True)
     with open(os.path.join(OUT, filename), "w") as f:
         f.write(html)
@@ -500,10 +518,10 @@ def tiles(extra=True):
       <span class="tag">{tag}</span><b>{big}</b><span class="unit">{unit}</span>
       <h3>{h3}</h3><p>{p}</p>{ticks(["₹0 upfront capital", "Price locked for 3 years", "Volume and quality guaranteed", "All water compliance handled", "The plant transfers to you after year 5"]) if flag else ""}<span class="more">See how it works →</span></a>""")
     if extra:
-        out.append(f"""<div class="offer-tile" style="background:var(--sky);border-color:var(--sky)">
-      <span class="tag">Not sure?</span><h3 style="margin-top:26px">Start with your bills</h3>
+        out.append(f"""<div class="offer-tile prompt">
+      <span class="tag">Not sure?</span><h3>Start with your bills</h3>
       <p>Fill in a quick questionnaire. We'll tell you which of these pays back first.</p>
-      <a class="btn btn-ink" href="{ESTIMATE}" style="margin-top:auto;align-self:flex-start">{ESTIMATE_LABEL} →</a></div>""")
+      <a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a></div>""")
     return '<div class="grid-3">' + "".join(out) + "</div>"
 
 
@@ -521,9 +539,8 @@ def commitments(bg=""):
 <section class="{bg}" id="commitments">
   <div class="wrap">
     {head("What you can hold us to", "Five commitments.", "Whatever we build for you, these come with it.")}
-    {cards(COMMITMENTS[:4], "grid-4")}
-    <div class="grid-2" style="margin-top:20px;grid-template-columns:1fr"><div class="card feature"><span class="num">05</span><h3>{COMMITMENTS[4][0]}</h3><p>{COMMITMENTS[4][1]}</p></div></div>
-    <p class="cta-row"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Five commitments. One contract. Your choice of capital.</span></p>
+    <ol class="commit-list">{"".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in COMMITMENTS)}</ol>
+    <p class="cta-row"><a class="btn btn-line" href="#guarantee">How the guarantee works →</a><span>Five commitments. One contract. Your choice of capital.</span></p>
   </div>
 </section>"""
 
@@ -569,22 +586,23 @@ def calc_band(title="See what you'll save, in ten seconds."):
     <div class="calc-copy">
       <p class="eyebrow">Savings calculator</p>
       <h2>{title}</h2>
-      <p class="calc-lead">Type in your daily water use and monthly power use. Your yearly savings appear as you type.</p>
+      <p class="calc-lead">Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.</p>
     </div>
     <div class="calc-box">
       <div class="calc-inputs">
-        <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 100000"><em>litres</em></label>
-        <label><span>Power you use a month</span><input data-in="e" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 50000"><em>kWh</em></label>
+        <div><label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small></div>
+        <div><label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small></div>
       </div>
-      <div class="calc-results" aria-live="polite">
+      <div class="calc-results">
         <div class="calc-big"><span>You could save, every year</span><b data-out="money">–</b></div>
         <div><span>Water saved</span><b data-out="waterSaved">–</b></div>
-        <div><span>Power saved</span><b data-out="powerSaved">–</b></div>
+        <div><span>Power saved</span><b data-out="powerMoney">–</b></div>
         <div><span>Carbon avoided</span><b data-out="co2">–</b></div>
       </div>
-      <p class="calc-note" data-note hidden>We work with sites using 50,000 litres a day or more. The more you use, the more you save.</p>
+      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <p class="sr-only" aria-live="polite" data-say></p>
       <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="{ESTIMATE}">{ESTIMATE_LABEL}</a></div>
-      <small>Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.</small>
+      <small>Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.</small>
     </div>
   </div>
 </section>"""
@@ -595,8 +613,8 @@ def outcomes(items):
 <section class="band">
   <div class="wrap">
     {head("What you get", "Your bill. Your site. The planet.")}
-    {cards(items, "grid-3")}
-    <p class="cta-row"><a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Zero capital on BOOT. Savings measured every day.</span></p>
+    {cards(items, "grid-3", style="open")}
+    <p class="cta-row"><span>Zero capital on BOOT. Savings measured every day.</span></p>
   </div>
 </section>"""
 
@@ -621,7 +639,6 @@ def build():
                     ("Power keeps getting dearer", "You pay ₹8–14 a unit, and the central AC alone takes nearly 60% of the bill."),
                     ("Air costs more than it should", "Chillers drink lakhs of litres and burn power to keep your air cool and clean.")])
          + calc_band()
-         + strip("strip-sun", "Stop running a water company on the side.", "Hand us the plant, the people and the paperwork.", "See the water offer →", "water.html")
          + f"""
 <section class="bg-white">
   <div class="wrap">
@@ -632,36 +649,32 @@ def build():
 <section class="band">
   <div class="wrap">
     {head("Green technologies, explained", "Net Zero Water. Net Zero Energy. Watergy.", "Three ideas behind everything we build.")}
-    {cards([("Net Zero Water", "Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain."),
-            ("Net Zero Energy", "Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar."),
-            ("Watergy", "Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.")], "grid-3")}
-    <p class="cta-row"><a class="btn btn-sun" href="solutions.html">See the four offers →</a><span>Built for Indian buildings. Funded by us, or paid back in under 36 months.</span></p>
+    <dl class="defs">
+      <div><dt>Net Zero Water</dt><dd>Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.</dd></div>
+      <div><dt>Net Zero Energy</dt><dd>Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.</dd></div>
+      <div><dt>Watergy</dt><dd>Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.</dd></div>
+    </dl>
+    <p class="cta-row"><a class="btn btn-sun" href="solutions.html">See the four offers →</a><span>Built for India. Funded by us, or paid back in under 36 months.</span></p>
+    <p class="cta-row"><a class="text-link" href="solutions.html#commitments">The five commitments that come with every offer →</a></p>
   </div>
 </section>"""
-         + strip("strip-teal", "Five commitments come with everything we build.", "Zero capital or fast payback. Running in 3–6 months. Savings guaranteed. One partner. Net Zero, step by step.", "See the five commitments →", "solutions.html#commitments")
          + f"""
 <section class="bg-sky">
-  <div class="wrap">
+  <div class="wrap split">
     {head("Who we work with", "Built for buildings that use a lot.", "Sites using 50 KLD (50,000 litres a day) or more, on borewells, tankers or a big AC plant. The bigger the use, the bigger the savings. We guarantee them.")}
+    <div>
     <div class="sectors"><a href="sectors.html#hotels">Hotels</a><a href="sectors.html#hotels">Hospitals</a><a href="sectors.html#malls">Malls</a><a href="sectors.html#tech-parks">Tech parks</a><a href="sectors.html#campuses">Campuses</a><a href="sectors.html#more">Real estate</a><a href="sectors.html#industries">Pharma</a><a href="sectors.html#industries">Chemicals</a><a href="sectors.html#industries">FMCG</a><a href="sectors.html#industries">Automotive</a><a href="sectors.html#industries">Food &amp; beverage</a></div>
-    <p style="margin-top:32px"><a class="btn btn-ink" href="sectors.html">See it sector by sector →</a></p>
-  </div>
-</section>
-<section class="bg-white">
-  <div class="wrap">
-    {head("How we start", "Four steps to lower bills.")}
-    <div class="steps">
-      <div class="step"><b>1</b><p>Fill in a quick questionnaire about your site.</p></div>
-      <div class="step"><b>2</b><p>Within 3 working days, a free 2-page framework: your water, energy, carbon and cost, and how we save on all four.</p></div>
-      <div class="step"><b>3</b><p>We meet under NDA and prepare your detailed savings estimate. Its fee comes off your contract.</p></div>
-      <div class="step"><b>4</b><p>We build in 3–6 months, then measure every litre and unit saved.</p></div>
+    <p class="split-cta"><a class="btn btn-ink" href="sectors.html">See it sector by sector →</a></p>
     </div>
-    <p style="margin-top:32px"><a class="btn btn-line" href="how-it-works.html">How it works, in detail →</a></p>
   </div>
 </section>"""
-         + closing("AltTech Consortium", "Your water.<br>Our capital.<br>Your bottom line.",
+         + closing("Get started", "Your water.<br>Our capital.<br>Your bottom line.",
                    "Hand us the plant room. We fund it, run it and answer for every litre and every unit saved.",
-                   "Get my savings estimate", ("See our solutions", "solutions.html")))
+                   "Get my savings estimate", ("How it works, in detail", "how-it-works.html"),
+                   steps=["Fill in a quick questionnaire about your site.",
+                          "Within 3 working days, get your free 2-page solution framework.",
+                          "We meet under NDA and prepare your detailed estimate. Its fee comes off your contract.",
+                          "We build in 3–6 months, then measure every litre and unit saved."]))
 
     # ---------------------------------------------------------- SOLUTIONS
     page("solutions", "solutions.html", "Solutions · AltTech Consortium",
@@ -703,7 +716,7 @@ def build():
 <section class="band">
   <div class="wrap">
     {head("How we deliver", "Six stages. Your savings either way.")}
-    <div class="flow" style="margin-top:40px">
+    <div class="flow flow-band">
       <span class="pill">Study your site</span> <span class="arrow">→</span> <span class="pill">Design</span> <span class="arrow">→</span> <span class="pill">Fund (ours or yours)</span> <span class="arrow">→</span> <span class="pill">Build</span> <span class="arrow">→</span> <span class="pill">Run &amp; maintain</span> <span class="arrow">→</span> <span class="pill end">Measure every saving</span>
     </div>
     <p class="lead">Existing building? Retrofit it. New project? Do it right the first time.</p>
@@ -728,7 +741,7 @@ def build():
                     ("Chillers drink it", "A 10 lakh sq ft mall needs about 1.5 lakh litres a day just for its AC plant."),
                     ("Compliance is scattered", "Groundwater, pollution-control and drinking-water rules, all filed separately.")])
          + calc_band("What will your water save?")
-         + strip("strip-sun", "Using 50,000 litres a day or more?", "You qualify for A2W. Hand us the plant, the people and the paperwork.", ESTIMATE_LABEL + " →", ESTIMATE)
+         + strip("strip-sun", "Using 50,000 litres a day or more?", "You qualify for A2W. Hand us the plant, the people and the paperwork.", "See the offer ↓", "#offer")
          + '<div id="offer"></div>'
          + offer("Our offer", "We own the plant. You pay what you pay today.",
                  "One partner, one contract, one invoice. At the end of year five, the plant is yours.",
@@ -764,8 +777,8 @@ def build():
     {cards([("Groundwater", "NOC applications and renewals, flow meters, extraction reports."),
             ("Pollution control", "Consent to establish and operate your STP or ETP, within your limits."),
             ("Drinking water", "Tested against IS 10500:2012 at an accredited lab, within acceptable limits."),
-            ("ESG reporting", "Water and energy data ready for BRSR, including kWh and CO₂ per kilolitre.")])}
-    <p class="cta-row"><a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Groundwater, pollution control, drinking water, BRSR.</span></p>
+            ("ESG reporting", "Water and energy data ready for BRSR, including kWh and CO₂ per kilolitre.")], style="open")}
+    <p class="cta-row"><span>Groundwater, pollution control, drinking water, BRSR.</span></p>
   </div>
 </section>"""
          + guarantee()
@@ -867,7 +880,7 @@ def build():
     def sector(name, big, big_label, big_p, copy, items, anchor=""):
         return f"""<div class="sector" id="{anchor}">
       <div class="big-number"><b>{big}</b><span>{big_label}</span><p>{big_p}</p></div>
-      <div class="sector-copy"><h2 class="sector-name">{name}</h2><p>{copy}</p>{ticks(items)}<p style="margin-top:26px"><a class="btn btn-line" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a></p></div>
+      <div class="sector-copy"><h2 class="sector-name">{name}</h2><p>{copy}</p>{ticks(items)}</div>
     </div>"""
 
     page("sectors", "sectors.html", "Who we work with · AltTech Consortium",
@@ -931,7 +944,7 @@ def build():
             ("R&amp;D and testing", "We test and commission every system before handover."),
             ("Stakeholder communication", "Material that helps you explain the change to your people."),
             ("Training", "Your team learns to run it, with capacity building on site."),
-            ("Investor demonstrations", "At the end of the build, we show results to investors and stakeholders.")], "grid-3")}
+            ("Investor demonstrations", "At the end of the build, we show results to investors and stakeholders.")], "grid-3", style="open")}
     <p class="cta-row"><a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>A quick questionnaire. No obligation.</span></p>
   </div>
 </section>
@@ -971,7 +984,7 @@ def build():
     {head("Why AltTech", "We fund it. We build it. We prove it.", "Business growth, profit and sustainability can't exist in isolation. So we make them pay for each other.")}
     {cards([("We fund it", "Green financing that keeps the equipment off your balance sheet."),
             ("We build and run it", "We study your property, design the fix, install it and maintain it."),
-            ("We prove it", "Every saving is measured against a defined payback period.")], "grid-3")}
+            ("We prove it", "Every saving is measured against a defined payback period.")], "grid-3", style="open")}
     <p class="cta-row"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>A quick questionnaire. We'll show you the payback.</span></p>
     <div class="sister"><b>Sister organisation</b><p>AltTech Foundation is a non-government, not-for-profit, industry-led and industry-managed trust. It works on sustainability education and action. See what it does on our <a href="give-back.html">We give back</a> page, or visit <a href="https://alttech.foundation/" target="_blank" rel="noopener">alttech.foundation ↗</a></p></div>
   </div>
@@ -1034,7 +1047,7 @@ def build():
     </div>
     <div class="foundation-actions">
       <a class="btn btn-sun" href="{FOUNDATION}" target="_blank" rel="noopener">Visit alttech.foundation ↗</a>
-      <a class="btn btn-line" style="color:var(--white)" href="https://alttech.foundation/donate/" target="_blank" rel="noopener">Support the Foundation ↗</a>
+      <a class="btn btn-line" href="https://alttech.foundation/donate/" target="_blank" rel="noopener">Support the Foundation ↗</a>
     </div>
   </div>
 </section>
@@ -1076,7 +1089,7 @@ def build():
              + f"""
 <section class="bg-white">
   <div class="wrap">
-    <article class="essay"><p class="byline">From the AltTech Consortium team · {minutes} min read</p>{paras}
+    <article class="essay"><p class="byline">By Dr Hariharan Chandrashekar · {minutes} min read</p>{paras}
       <p class="essay-end">Like what you read? <a href="contact.html">Talk to us</a> about your building, or call <a href="tel:{PHONE_HREF}">{PHONE}</a>.</p>
       <h2 class="more-h">More essays</h2><ul>{others}</ul>
     </article>
@@ -1097,28 +1110,29 @@ def build():
         return f'<div class="calc-row{cls}"><span>{label}</span><b data-out="{key}">–</b></div>'
     page("calculator", "calculator.html", "Savings calculator", "",
          hero("Savings calculator", "See what your<br>building can save.",
-              "Type in your water and power use. See the water, power, carbon and money your building can save every year.",
+              "Type in your daily water use and your monthly power bill. See the water, power, carbon and money your building can save every year.",
               [("Start calculating", "#calc", "btn-sun"), ("How we calculate", "#method", "btn-line")], slim=True)
          + f"""
 <section class="calc-page" id="calc" data-calc>
   <div class="wrap calc-grid">
     <div class="calc-form">
       <h2 class="calc-h">Your site</h2>
-      <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 100000"><em>litres</em></label>
-      <label><span>Power you use a month</span><input data-in="e" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 50000"><em>kWh</em></label>
+      <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small>
+      <label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small>
       <h2 class="calc-h">Your rates <small>(change to yours)</small></h2>
-      <label><span>What you pay for water</span><input data-in="wr" type="number" inputmode="decimal" min="0" step="1" value="100"><em>₹ per kilolitre</em></label>
-      <label><span>What you pay for power</span><input data-in="pr" type="number" inputmode="decimal" min="0" step="0.5" value="10"><em>₹ per unit</em></label>
-      <p class="calc-note" data-note hidden>We work with sites using 50,000 litres a day or more. The more you use, the more you save.</p>
+      <label><span>What you pay for water</span><input data-in="wr" type="number" inputmode="decimal" min="0" step="any" value="100" aria-describedby="hint-wr"><em>₹ per kilolitre</em></label><small class="calc-hint" id="hint-wr" data-hint="wr">Tanker or municipal rate</small>
+      <label><span>What you pay per unit of power</span><input data-in="pr" type="number" inputmode="decimal" min="0" step="any" value="10" aria-describedby="hint-pr"><em>₹ per unit</em></label><small class="calc-hint" id="hint-pr" data-hint="pr">Turns your bill into units, for the carbon figure</small>
+      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <p class="sr-only" aria-live="polite" data-say></p>
     </div>
-    <div class="calc-out" aria-live="polite">
+    <div class="calc-out">
       <div class="calc-total"><span>You could save, every year</span><b data-out="money">–</b><small>Water <i data-out="waterMoney">–</i> · Power <i data-out="powerMoney">–</i></small></div>
       <div class="calc-cols">
-        <div><h3>Water</h3>{row("You use a year", "waterYear")}{row("You save (50%)", "waterSaved", " key")}{row("Energy in that water", "waterKwh")}{row("Carbon avoided", "waterCo2")}</div>
-        <div><h3>Power</h3>{row("You use a year", "powerYear")}{row("Efficiency measures (15%)", "ecm")}{row("Renewables (20%)", "ren")}{row("You save", "powerSaved", " key")}{row("Carbon avoided", "powerCo2")}</div>
+        <div><h3>Water</h3>{row("You use a year", "waterYear")}{row("You save (40%)", "waterSaved", " key")}{row("Energy in that water", "waterKwh")}{row("Carbon avoided", "waterCo2")}</div>
+        <div><h3>Power</h3>{row("Your power bill a year", "powerYear")}{row("Efficiency measures (15%)", "ecm")}{row("Rooftop solar (up to 20% more)", "ren")}{row("You save", "powerMoney", " key")}{row("Units saved", "powerSaved")}{row("Carbon avoided", "powerCo2")}</div>
       </div>
       <div class="calc-co2"><span>Total carbon avoided a year</span><b data-out="co2">–</b></div>
-      <div class="calc-actions"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Your free 2-page framework turns these into a plan for your site.</span></div>
+      <div class="calc-actions"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Your free solution framework turns these into a plan for your site.</span></div>
     </div>
   </div>
 </section>
@@ -1126,18 +1140,18 @@ def build():
   <div class="wrap">
     {head("How we calculate", "Simple sums. Your numbers.", "An estimate to start the conversation. Your free solution framework works from your real bills and site.")}
     <div class="grid-2">
-      <div class="card"><h3>Water</h3><p>The calculator counts 300 working days a year and assumes we save half the water you use, by cutting waste and reusing what you already have. Every 1,000 litres not pumped, treated and moved saves about 30 kWh of energy, and every kWh avoids 0.8 kg of CO₂.</p></div>
-      <div class="card"><h3>Power</h3><p>The calculator assumes efficiency measures cut 15% of your power use, and on-site renewables replace another 20%. Carbon is counted at the power station: each unit saved there avoids four units of fuel energy, at 0.8 kg of CO₂ each.</p></div>
+      <div class="card"><h3>Water</h3><p>The calculator counts 360 days a year and assumes we save 40% of the water you use, by cutting waste and reusing what you already have. Every 1,000 litres you don't have to pump and treat saves about 3 kWh of energy (with pumps running at 60–70% efficiency), and every kWh avoids 0.8 kg of CO₂.</p></div>
+      <div class="card"><h3>Power</h3><p>Energy savings run from 15% of your power bill, through efficiency measures, to 35% when rooftop solar is added. Anything above 15% needs rooftop solar. Carbon is counted at the power station: each unit saved avoids four units of fuel energy, at 0.8 kg of CO₂ each. Your rate per unit turns the bill into units.</p></div>
     </div>
   </div>
 </section>"""
-         + strip("strip-teal", "Want the real numbers?", "Fill in a quick questionnaire. In 3 working days, a free 2-page framework for your site.", ESTIMATE_LABEL + " →", ESTIMATE))
+         + strip("strip-teal", "Want the real numbers?", "Fill in a quick questionnaire. In 3 working days, a free 2-page solution framework for your site.", ESTIMATE_LABEL + " →", ESTIMATE))
 
     # ---------------------------------------------------------- CONTACT
     page("contact", "contact.html", "Contact · AltTech Consortium",
          "Get a free 2-page solution framework for your building within 3 working days.",
          hero("Contact", "Start with a free<br>solution framework.",
-              "Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page note: the water, energy, carbon and cost picture of your building.",
+              "Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page solution framework: the water, energy, carbon and cost picture of your building.",
               [("Call " + PHONE, "tel:" + PHONE_HREF, "btn-line")], slim=True, side=ask_card(2))
          + f"""
 <section>
@@ -1145,7 +1159,7 @@ def build():
     <div>
       {head("What happens next", "We reply with a plan, not a pitch.")}
       <div class="steps steps-3">
-        <div class="step"><b>1</b><p>Within 3 working days, we send your free 2-page framework: water, energy, carbon and cost, and how we save on all four.</p></div>
+        <div class="step"><b>1</b><p>Within 3 working days, we send your free 2-page solution framework: water, energy, carbon and cost, and how we save on all four.</p></div>
         <div class="step"><b>2</b><p>We sign an NDA, meet you, and prepare a detailed savings estimate. Its fee is credited against your contract.</p></div>
         <div class="step"><b>3</b><p>You get a solution plan with savings and payback.</p></div>
       </div>
@@ -1228,9 +1242,9 @@ Key facts:
 - [How it works]({url_for("how-it-works.html")}): four steps, FAQs
 - [About us]({url_for("about.html")}): team and mentors
 - [We give back]({url_for("give-back.html")}): AltTech Foundation programmes
-- [Resources]({url_for("resources.html")}): essays on water in India's cities
+- [Resources]({url_for("resources.html")}): essays by Dr Hariharan Chandrashekar on water in India's cities
 """ + "".join(f"  - [{e['title']}]({url_for(e['file'])}): {e['summary']}\n" for e in ESSAYS) + f"""
-- [Savings calculator]({url_for("calculator.html")}): yearly water, power, carbon and rupee savings from daily water use and monthly power use (300 days a year; 50% water saved; 30 kWh per KL; power cut 15% by efficiency plus 20% by renewables; 0.8 kg CO2 per kWh)
+- [Savings calculator]({url_for("calculator.html")}): yearly water, power, carbon and rupee savings from daily water use and monthly power use (water: 360 days a year, 40% saved, 3 kWh of pumping and treatment energy per KL; power: the monthly bill in rupees, 15% saved by efficiency measures and up to 35% with rooftop solar; 0.8 kg CO2 per kWh)
 - [Contact]({url_for("contact.html")}): get a free 2-page solution framework
 
 ## Optional

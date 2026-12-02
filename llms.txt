@@ -27,12 +27,12 @@ Key facts:
 - [How it works](https://www.alttechconsortium.in/how-it-works.html): four steps, FAQs
 - [About us](https://www.alttechconsortium.in/about.html): team and mentors
 - [We give back](https://www.alttechconsortium.in/give-back.html): AltTech Foundation programmes
-- [Resources](https://www.alttechconsortium.in/resources.html): essays on water in India's cities
+- [Resources](https://www.alttechconsortium.in/resources.html): essays by Dr Hariharan Chandrashekar on water in India's cities
   - [Should water be used just once?](https://www.alttechconsortium.in/essay-water-used-once.html): Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists.
   - [What water fix do you have at your office?](https://www.alttechconsortium.in/essay-office-water-fix.html): When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed?
   - [Water woes of India's cities](https://www.alttechconsortium.in/essay-water-woes-india-cities.html): A long look at how India's cities got here, and what has to change.
 
-- [Savings calculator](https://www.alttechconsortium.in/calculator.html): yearly water, power, carbon and rupee savings from daily water use and monthly power use (300 days a year; 50% water saved; 30 kWh per KL; power cut 15% by efficiency plus 20% by renewables; 0.8 kg CO2 per kWh)
+- [Savings calculator](https://www.alttechconsortium.in/calculator.html): yearly water, power, carbon and rupee savings from daily water use and monthly power use (water: 360 days a year, 40% saved, 3 kWh of pumping and treatment energy per KL; power: the monthly bill in rupees, 15% saved by efficiency measures and up to 35% with rooftop solar; 0.8 kg CO2 per kWh)
 - [Contact](https://www.alttechconsortium.in/contact.html): get a free 2-page solution framework
 
 ## Optional

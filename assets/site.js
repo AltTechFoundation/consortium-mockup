@@ -18,6 +18,11 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); btn.focus(); }
     });
+    // close the menu when keyboard focus leaves the button and the menu
+    var header = btn.closest(".nav");
+    header.addEventListener("focusout", function (e) {
+      if (links.classList.contains("open") && e.relatedTarget && e.relatedTarget !== btn && !links.contains(e.relatedTarget)) setMenu(false);
+    });
   }
 
   // Solutions drop-down: click/tap toggles, Escape or outside click closes
@@ -37,7 +42,15 @@
   });
   function closeAll() { document.querySelectorAll(".dd.open").forEach(function (d) { d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); }); }
   document.addEventListener("click", function (e) { if (!e.target.closest(".dd")) closeAll(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeAll();
+    // also dismiss a panel opened by hovering, until the pointer leaves it
+    document.querySelectorAll(".dd:hover").forEach(function (d) {
+      d.classList.add("dismissed");
+      d.addEventListener("mouseleave", function () { d.classList.remove("dismissed"); }, { once: true });
+    });
+  });
 
   var reduce = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || /[?&]static/.test(location.search);
   // home film: no autoplay for reduce-motion visitors (poster frame stays)
@@ -88,7 +101,7 @@
   }
 
   // Reveal on scroll
-  var items = document.querySelectorAll(".card, .pain, .step, .offer-tile, .sector, .big-number, .person, .post, .stage, .ask-card, .cta-row, .offer-card");
+  var items = document.querySelectorAll(".card, .step, .offer-tile, .sector, .big-number, .person, .post, .stage, .ask-card, .cta-row, .offer-card");
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -118,7 +131,10 @@
     if (floatCta && hero) {
       var past = hero.getBoundingClientRect().bottom < 0;
       var nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 500;
-      floatCta.classList.toggle("show", past && !nearEnd && !/contact\.html$/.test(location.pathname));
+      var showIt = past && !nearEnd && !/contact\.html$/.test(location.pathname);
+      floatCta.classList.toggle("show", showIt);
+      if (showIt) floatCta.removeAttribute("tabindex"); else floatCta.setAttribute("tabindex", "-1");
+      floatCta.setAttribute("aria-hidden", showIt ? "false" : "true");
     }
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }

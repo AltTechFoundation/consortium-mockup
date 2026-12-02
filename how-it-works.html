@@ -35,12 +35,12 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
-    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
-        <a class="dd-link" href="solutions.html">Solutions</a><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
-        <div class="dd-panel"><a href="water.html"><b>Water · A2W</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
-      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="give-back.html">We give back</a><a href="resources.html">Resources</a><a href="contact.html">Contact us</a></nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
-    <a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A" aria-label="Get my free solution framework">Free solution framework</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
+        <a class="dd-link" href="solutions.html">Solutions</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-solutions" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
+        <div class="dd-panel" id="dd-solutions"><a href="water.html"><b>Water · A2W</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
+      </div><a href="sectors.html">Who we work with</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="give-back.html">We give back</a><a href="resources.html">Resources</a><a href="contact.html">Contact us</a></nav>
+    <a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" aria-label="Get your free solution framework (opens in a new tab)" target="_blank" rel="noopener">Free solution framework</a>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -51,7 +51,7 @@
       <p class="eyebrow">How it works</p>
       <h1>Four steps.<br>Three to six months.<br>Savings, guaranteed.</h1>
       <p>Here's exactly what happens from your first email to a running system.</p>
-      <div class="hero-actions"><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework</a><a class="btn btn-line" href="#faq">Questions</a></div>
+      <div class="hero-actions"><a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn-line" href="#faq">Questions</a></div>
     </div>
     <div class="hero-art" aria-hidden="true" data-speed="0.18"><div class="blk-teal"><i class="disc art-icon" data-speed="0.32"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 78C26 30 40 30 50 52S74 74 86 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g fill="currentColor"><circle cx="14" cy="78" r="9"/><circle cx="38" cy="38" r="9"/><circle cx="62" cy="64" r="9"/><circle cx="86" cy="22" r="9"/></g></svg></i></div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>
   </div>
@@ -73,37 +73,38 @@
     <div class="calc-copy">
       <p class="eyebrow">Savings calculator</p>
       <h2>See what you'll save, in ten seconds.</h2>
-      <p class="calc-lead">Type in your daily water use and monthly power use. Your yearly savings appear as you type.</p>
+      <p class="calc-lead">Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.</p>
     </div>
     <div class="calc-box">
       <div class="calc-inputs">
-        <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 100000"><em>litres</em></label>
-        <label><span>Power you use a month</span><input data-in="e" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 50000"><em>kWh</em></label>
+        <div><label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small></div>
+        <div><label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small></div>
       </div>
-      <div class="calc-results" aria-live="polite">
+      <div class="calc-results">
         <div class="calc-big"><span>You could save, every year</span><b data-out="money">–</b></div>
         <div><span>Water saved</span><b data-out="waterSaved">–</b></div>
-        <div><span>Power saved</span><b data-out="powerSaved">–</b></div>
+        <div><span>Power saved</span><b data-out="powerMoney">–</b></div>
         <div><span>Carbon avoided</span><b data-out="co2">–</b></div>
       </div>
-      <p class="calc-note" data-note hidden>We work with sites using 50,000 litres a day or more. The more you use, the more you save.</p>
-      <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework</a></div>
-      <small>Estimate at ₹100 per kilolitre of water and ₹10 per unit of power. Change the rates in the full calculator.</small>
+      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <p class="sr-only" aria-live="polite" data-say></p>
+      <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework<span class="sr-only"> (opens in a new tab)</span></a></div>
+      <small>Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.</small>
     </div>
   </div>
 </section>
 <section class="band" id="s-along-the-way">
   <div class="wrap">
     <div class=""><p class="eyebrow">Along the way</p><h2>You get the whole team, not just the kit.</h2><p class="lead">Our engineers and green leaders stay with you after the build.</p></div>
-    <div class="grid-3"><div class="card"><span class="num">01</span><h3>Operations mentoring</h3><p>On running and maintaining what we build.</p></div><div class="card"><span class="num">02</span><h3>Strategic planning</h3><p>One joined-up plan, not a pile of separate fixes.</p></div><div class="card"><span class="num">03</span><h3>R&amp;D and testing</h3><p>We test and commission every system before handover.</p></div><div class="card"><span class="num">04</span><h3>Stakeholder communication</h3><p>Material that helps you explain the change to your people.</p></div><div class="card"><span class="num">05</span><h3>Training</h3><p>Your team learns to run it, with capacity building on site.</p></div><div class="card"><span class="num">06</span><h3>Investor demonstrations</h3><p>At the end of the build, we show results to investors and stakeholders.</p></div></div>
-    <p class="cta-row"><a class="btn btn-sun" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a><span>A quick questionnaire. No obligation.</span></p>
+    <div class="grid-3 open-grid"><div class="item"><h3>Operations mentoring</h3><p>On running and maintaining what we build.</p></div><div class="item"><h3>Strategic planning</h3><p>One joined-up plan, not a pile of separate fixes.</p></div><div class="item"><h3>R&amp;D and testing</h3><p>We test and commission every system before handover.</p></div><div class="item"><h3>Stakeholder communication</h3><p>Material that helps you explain the change to your people.</p></div><div class="item"><h3>Training</h3><p>Your team learns to run it, with capacity building on site.</p></div><div class="item"><h3>Investor demonstrations</h3><p>At the end of the build, we show results to investors and stakeholders.</p></div></div>
+    <p class="cta-row"><a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a><span>A quick questionnaire. No obligation.</span></p>
   </div>
 </section>
 <div id="faq"></div>
 <section id="s-questions">
   <div class="wrap faq-wrap">
     <div><p class="eyebrow">Questions</p><h2>Straight answers.</h2><p class="lead">What building owners ask us first.</p>
-      <p style="margin-top:28px"><a class="btn btn-line" href="contact.html">Talk to us →</a></p></div>
+      <p class="faq-cta"><a class="btn btn-line" href="contact.html">Talk to us →</a></p></div>
     <div class="faq-list"><details><summary>Which buildings qualify?</summary><p>Sites using 50 KLD (50,000 litres a day) or more, with no upper limit: hotels, hospitals, malls, tech parks, campuses and factories. The bigger the use, the bigger the savings.</p></details><details><summary>Who pays for it?</summary><p>You choose. On a BOOT subscription we fund it and you put up no capital: 5 years for water, a term set for your site for energy and air. Or invest yourself and get your money back in under 36 months.</p></details><details><summary>What happens after I send my data?</summary><p>Within 3 working days we send you a free 2-page solution framework: how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders.</p></details><details><summary>Is the estimate free?</summary><p>The 2-page solution framework is free. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead.</p></details><details><summary>What should we prepare?</summary><p>Your recent water and power bills and basic details of your site. We bring the solutions: using less and making your own water or energy, with smart controls where they help.</p></details><details><summary>How long does it take?</summary><p>Implementation never runs past 3 to 6 months. Then we measure, monitor and manage the savings.</p></details><details><summary>What support do we get?</summary><ul><li>Mentoring on operations and maintenance</li><li>Strategic planning of solutions</li><li>R&amp;D, testing and commissioning</li><li>Communication material for your stakeholders</li><li>Training and capacity building for your team</li></ul></details></div>
   </div>
 </section>
@@ -114,15 +115,16 @@
       <p class="eyebrow">Step 1</p>
       <h2>Find out where<br>you're losing money.</h2>
       <p class="closing-lead">A quick questionnaire today. Within 3 working days, a free solution framework for your building.</p>
+      
       <div class="closing-actions"><a class="btn btn-line" href="solutions.html">See our solutions</a></div>
     </div>
     <div class="ask-card">
       <h3 class="ask-title">Where is your building losing money?</h3>
       <p>Fill in a quick questionnaire about your site. Within 3 working days you get a free 2-page solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.</p>
       <p class="ask-min">For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
-      <a class="btn btn-ink" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a>
+      <a class="btn btn-ink" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a>
       <small>Free, no obligation. Rough figures are fine. We reply within 3 working days.</small>
-      <small class="ask-alt">No email app? Write to <a href="mailto:rangarajan@alttech.foundation">rangarajan@alttech.foundation</a> or call <a href="tel:+919845450543">+91 98454 50543</a>.</small>
+      <small class="ask-alt">Prefer to talk first? Write to <a href="mailto:rangarajan@alttech.foundation">rangarajan@alttech.foundation</a> or call <a href="tel:+919845450543">+91 98454 50543</a>.</small>
     </div>
   </div>
 </section>
@@ -133,7 +135,7 @@
       <div>
         <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium">
         <p>AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air.</p>
-        <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" style="text-decoration:underline">AltTech Foundation ↗</a></p>
+        <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" class="u">AltTech Foundation ↗</a></p>
       </div>
       <div><h4>Solutions</h4><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
@@ -147,7 +149,7 @@
     <div class="foot-bottom"><span>© 2026 AltTech Consortium. All rights reserved.</span></div>
   </div>
 </footer>
-<a class="float-cta" href="mailto:rangarajan@alttech.foundation,surabhi.jha@alttech.foundation?subject=Solution%20framework%20request%20-%20AltTech%20Consortium&body=Please%20send%20me%20the%20questionnaire%20for%20a%20free%20solution%20framework.%0A%0AName%3A%0ASite%20and%20city%3A%0A">Get my free solution framework →</a>
+<a class="float-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a>
 <script src="assets/site.js"></script>
 <script src="assets/calc.js"></script>
 </body>

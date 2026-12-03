@@ -25,14 +25,14 @@ MAILTO = "mailto:%s?subject=%s&body=%s" % (
     quote("Please send me the questionnaire for a free solution framework.\n\nName:\nSite and city:\n"),
 )
 
-# The site's one primary action. Every "Get my savings estimate" button points here.
+# The site's one primary action. Every ESTIMATE_LABEL button points here.
 # Swap this for the Google Form link when it exists; nothing else needs to change.
 ESTIMATE = "https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform"  # questionnaire (Google Form)
 ESTIMATE_LABEL = "Get your free solution framework"
-ESTIMATE_NOTE = "Free, no obligation. Rough figures are fine. We reply within 3 working days."
+ESTIMATE_NOTE = "Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days."
 
 SOLUTION_MENU = [
-    ("water.html", "Water · A2W", "Zero-capital water, yours in 5 years"),
+    ("water.html", "Water · A2W Assured Water", "Zero-capital water, yours in 5 years"),
     ("solar.html", "Energy · Solar + efficiency", "Use less, make your own"),
     ("monitoring.html", "Energy · Power &amp; monitoring", "Fix losses, meter every asset"),
     ("cooling.html", "Air · Cooling &amp; air", "Cleaner air, 15–30% less AC energy"),
@@ -68,15 +68,15 @@ SEO = {
     "water.html": ("Net Zero Water for Buildings in India: A2W | AltTech Consortium",
                    "A2W Assured Water: we fund, build and run your water system for 5 years on BOOT, then it's yours. Reuse, rainwater and compliance, towards Net Zero Water.", "service"),
     "cooling.html": ("Chiller & HVAC Efficiency, Cleaner Air | AltTech Consortium",
-                   "Your central AC takes nearly 60% of your power bill. We re-engineer chillers and AHUs to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.", "service"),
+                   "Your central AC takes nearly 60% of your power bill. We re-engineer chillers and air-handling units (AHUs) to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.", "service"),
     "solar.html": ("Net Zero Energy: Solar + Efficiency | AltTech Consortium",
                    "Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy, with 20–70% off the energy bill. Zero capital on BOOT.", "service"),
     "monitoring.html": ("Power Quality & Energy Monitoring | AltTech Consortium",
-                   "Fix power quality at the transformer and meter every high-value asset. Save 8–12% on your local grid and about 25% with full monitoring, so savings stay saved.", "service"),
+                   "Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network and about 25% with full monitoring, so savings stay saved.", "service"),
     "sectors.html": ("Net Zero Water & Energy for Hotels, Malls, Tech Parks | AltTech",
                    "Hotels, hospitals, malls, tech parks, campuses and factories: where each loses water and energy, and how AltTech Consortium cuts it with guaranteed savings.", "page"),
     "how-it-works.html": ("How It Works: Zero-Capital BOOT Model | AltTech Consortium",
-                   "Four steps from your first email to a running water or energy system in 3–6 months. Zero capital on BOOT, or capex paid back in under 36 months.", "page"),
+                   "Four steps from your questionnaire to a running water or energy system in 3–6 months. Zero capital on BOOT, or capex paid back in under 36 months.", "page"),
     "about.html": ("About Us: Net Zero Water & Energy Team | AltTech Consortium",
                    "Engineers and economists with 30+ years on zero-energy buildings, 3,000+ energy audits and 200M+ sq ft of sustainability consulting across India.", "about"),
     "give-back.html": ("We Give Back: AltTech Foundation | AltTech Consortium",
@@ -86,7 +86,7 @@ SEO = {
     "calculator.html": ("Water & Energy Savings Calculator | AltTech Consortium",
                    "Type in your building's daily water use and monthly power use. See the water, power, carbon and rupees you can save every year.", "page"),
     "contact.html": ("Free Water & Energy Solution Framework | AltTech Consortium",
-                   "Fill in a quick questionnaire. Within 3 working days, get a free 2-page solution framework: your building's water, energy, carbon and cost, and how to save on all four.", "contact"),
+                   "Fill in a quick questionnaire. Within 3 working days of your answers, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.", "contact"),
 }
 for _e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json"))):
     SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " An essay by Dr Hariharan Chandrashekar on water in India.", "article")
@@ -94,13 +94,10 @@ SEO["404.html"] = ("Page not found | AltTech Consortium", "This page has moved o
 CRUMB = {"water.html": "solutions", "cooling.html": "solutions", "solar.html": "solutions", "monitoring.html": "solutions"}
 
 NAV = [
-    ("home", "index.html", "Home"),
     ("about", "about.html", "About us"),
     ("solutions", "solutions.html", "Solutions"),
     ("sectors", "sectors.html", "Who we work with"),
     ("how", "how-it-works.html", "How it works"),
-    ("giveback", "give-back.html", "We give back"),
-    ("resources", "resources.html", "Resources"),
     ("contact", "contact.html", "Contact us"),
 ]
 
@@ -121,14 +118,18 @@ ART_FOR = {"Savings calculator": "calc", "Solutions": "solutions", "Essay": "ess
            "Power &amp; monitoring": "monitoring", "Who we work with": "sectors", "How it works": "how"}
 
 
-def hero(eyebrow, h1, p, buttons, slim=False, film=False, side=None):
+def hero(eyebrow, h1, p, buttons, slim=False, film=False, side=None, plain=False, note=""):
     btns = "".join('<a class="btn %s" href="%s">%s</a>' % (c, h, t) for t, h, c in buttons)
     if film:
         # No autoplay attribute: site.js starts it on desktop only, so phones never download it
         art = ('<div class="hero-film"><video class="film" muted loop playsinline preload="none" '
                'poster="assets/hero-poster.jpg" aria-label="Animation: a building\'s water system, from failing plant to a managed, monitored network">'
-               '<source src="assets/hero.mp4" type="video/mp4"><source src="assets/hero.webm" type="video/webm"></video>'
-               '<button class="film-toggle" type="button" hidden>Pause film</button></div>')
+               '<source src="assets/hero.mp4" type="video/mp4"><source src="assets/hero.webm" type="video/webm"></video></div>')
+        film_btn = ('<button class="film-toggle" type="button" data-state="playing" aria-label="Pause film" hidden>'
+               '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+               '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>')
+    elif plain:
+        art = ""
     elif side:
         art = f'<div class="hero-side">{side}</div>'
     else:
@@ -137,16 +138,16 @@ def hero(eyebrow, h1, p, buttons, slim=False, film=False, side=None):
         stream = {"water": " stream-water", "solar": " stream-energy", "monitoring": " stream-energy", "cooling": " stream-air"}.get(key, "")
         art = f'<div class="hero-art{stream}" aria-hidden="true" data-speed="0.18"><div class="blk-teal">{mark}</div><div class="blk-sky"></div><div class="blk-coral"></div><div class="blk-earth"></div></div>'
     return f"""
-<section class="hero{' slim' if slim else ''}{' has-film' if film else ''}{' has-side' if side else ''}">{art if film else ''}
+<section class="hero{' slim' if slim else ''}{' plain' if plain else ''}{' has-film' if film else ''}{' has-side' if side else ''}">{art if film else ''}
   <div class="wrap">
     <div class="hero-copy" data-speed="-0.08">
-      <p class="eyebrow">{eyebrow}</p>
+      {"" if (plain or not eyebrow) else f'<p class="eyebrow">{eyebrow}</p>'}
       <h1>{h1}</h1>
       <p>{p}</p>
-      <div class="hero-actions">{btns}</div>
+      {f'<div class="hero-actions">{btns}</div>' if btns else ''}{f'<p class="hero-note">{note}</p>' if note else ''}
     </div>
     {'' if film else art}
-  </div>
+  </div>{film_btn if film else ''}
 </section>"""
 
 
@@ -167,7 +168,8 @@ def strip(cls, line, sub, btn, href):
 
 def head(eyebrow, h2, lead=None, center=False):
     l = f'<p class="lead">{lead}</p>' if lead else ""
-    return f'<div class="{"center" if center else ""}"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{l}</div>'
+    cls = ' class="center"' if center else ""
+    return f'<div{cls} data-label="{eyebrow}"><h2>{h2}</h2>{l}</div>'
 
 
 def cards(items, grid="grid-4", numbered=False, feature_last=False, style="card"):
@@ -193,7 +195,6 @@ def problem(eyebrow, h2, big, big_label, big_p, pains):
       <div class="big-number"><b>{big}</b><span>{big_label}</span><p>{big_p}</p></div>
       <ul class="pain-list">{pain_html}</ul>
     </div>
-    <p class="cta-row"><a class="btn btn-line" href="calculator.html">Work out what this costs you →</a><span>Two numbers, ten seconds.</span></p>
   </div>
 </section>"""
 
@@ -221,7 +222,7 @@ def faq(eyebrow, h2, lead, qas):
     return f"""
 <section>
   <div class="wrap faq-wrap">
-    <div><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p class="lead">{lead}</p>
+    <div data-label="{eyebrow}"><h2>{h2}</h2><p class="lead">{lead}</p>
       <p class="faq-cta"><a class="btn btn-line" href="contact.html">Talk to us →</a></p></div>
     <div class="faq-list">{items}</div>
   </div>
@@ -229,13 +230,11 @@ def faq(eyebrow, h2, lead, qas):
 
 
 def closing(eyebrow, h2, lead, primary, secondary, steps=None):
-    step_html = ("<ol class=\"closing-steps\">" + "".join(f"<li>{t}</li>" for t in steps) + "</ol>") if steps else ""
+    step_html = ("<ol class=\"closing-steps\">" + "".join(f"<li><span>{t}</span></li>" for t in steps) + "</ol>") if steps else ""
     return f"""
 <section class="closing" id="contact">
-  <i class="orb orb-a" data-speed="-0.12" aria-hidden="true"></i><i class="orb orb-b" data-speed="0.14" aria-hidden="true"></i>
   <div class="wrap">
-    <div>
-      <p class="eyebrow">{eyebrow}</p>
+    <div class="closing-copy" data-label="{eyebrow}">
       <h2>{h2}</h2>
       <p class="closing-lead">{lead}</p>
       {step_html}
@@ -249,11 +248,11 @@ def closing(eyebrow, h2, lead, primary, secondary, steps=None):
 def ask_card(level=3):
     return f"""<div class="ask-card">
       <h{level} class="ask-title">Where is your building losing money?</h{level}>
-      <p>Fill in a quick questionnaire about your site. Within 3 working days you get a free 2-page solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.</p>
+      <p>A free solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.</p>
       <p class="ask-min">For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
-      <a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
+      <a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
       <small>{ESTIMATE_NOTE}</small>
-      <small class="ask-alt">Prefer to talk first? Write to <a href="mailto:{EMAILS[0][2]}">{EMAILS[0][2]}</a> or call <a href="tel:{PHONE_HREF}">{PHONE}</a>.</small>
+      <div class="ask-alt"><span>Prefer to talk first?</span><span>Email <a href="mailto:{EMAILS[0][2]}">{EMAILS[0][2]}</a></span><span>Call <a href="tel:{PHONE_HREF}">{PHONE}</a></span></div>
     </div>"""
 
 
@@ -352,6 +351,16 @@ def seo_head(key, filename, title, description, body):
 BUILT = {}
 
 
+def link_questionnaire(body):
+    """Make every mention of the questionnaire in running text a link to the form (not inside existing links)."""
+    parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", body, flags=re.S)
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            continue
+        parts[i] = re.sub(r"\b(quick questionnaire)\b", lambda m: f'<a class="inline-link" href="{ESTIMATE}">{m.group(1)}</a>', part)
+    return "".join(parts)
+
+
 def new_tab_form(html):
     """Every link to the questionnaire opens in a new tab, and says so to screen readers."""
     def fix(m):
@@ -364,9 +373,10 @@ def new_tab_form(html):
         return f"<a{attrs}>{inner}</a>"
     return re.sub(r'<a((?:[^>](?!href=))*?[^>]*href="' + re.escape(ESTIMATE) + r'"[^>]*)>(.*?)</a>', fix, html, flags=re.S)
 
-JUMP_LABELS = {"AltTech Consortium": "Get started", "Step 1": "Get started", "Water · A2W": "Get started",
+JUMP_LABELS = {"Savings calculator": "Calculator", "What we do": "Offers", "Green technologies, explained": "Net Zero, explained",
+               "Who we work with": "Sectors", "AltTech Consortium": "Get started", "Step 1": "Get started", "Water · A2W": "Get started",
                "What you can hold us to": "Commitments", "The guarantee, in plain words": "The guarantee",
-               "All water compliance, handled": "Compliance", "Green technologies, explained": "Net Zero, explained"}
+               "All water compliance, handled": "Compliance"}
 
 
 def _slug(t):
@@ -382,7 +392,7 @@ def jump_nav(body):
         tag, inner = parts[i], parts[i + 1]
         if 'class="hero' in tag:
             continue
-        m = re.search(r'<p class="eyebrow">([^<]+)</p>\s*<h2', inner)
+        m = re.search(r'data-label="([^"]+)">\s*<h2', inner) or re.search(r'<p class="eyebrow">([^<]+)</p>\s*<h2', inner)
         if not m:
             continue
         label = "Get started" if 'class="closing"' in tag else JUMP_LABELS.get(htmllib.unescape(m.group(1)), htmllib.unescape(m.group(1)))
@@ -403,7 +413,7 @@ def jump_nav(body):
             links.append(("more", "And many more"))
     # essays: subheadings inside the article
     heads = re.findall(r"<h2>([^<]+)</h2>", body)
-    if "<article" in body and len(heads) >= 3:
+    if '<article class="essay"' in body and len(heads) >= 3:
         links = []
         for h in heads:
             sid = "s-" + _slug(h)[:40]
@@ -425,6 +435,7 @@ def page(key, filename, title, description, body, base=None):
     if filename in SEO:
         title, description = SEO[filename][0], SEO[filename][1]
     BUILT[filename] = (title, description, body)
+    body = link_questionnaire(body)
     body = jump_nav(body)
     parts = []
     for k, h, t in NAV:
@@ -457,9 +468,9 @@ def page(key, filename, title, description, body, base=None):
 {"" if LAUNCH else '<div class="mock-bar">Design mockup · not the live AltTech Consortium website</div>'}
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
+    <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium" width="489" height="155"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
-    <nav class="nav-links" id="nav-links" aria-label="Main">{links}</nav>
+    <nav class="nav-links" id="nav-links" aria-label="Main">{links}<a class="btn btn-sun nav-drawer-cta" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a></nav>
     <a class="btn btn-sun" href="{ESTIMATE}" aria-label="{ESTIMATE_LABEL}">Free solution framework</a>
   </div>
 </header>
@@ -470,15 +481,15 @@ def page(key, filename, title, description, body, base=None):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium">
+        <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium" width="489" height="155" loading="lazy">
         <p>AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air.</p>
         <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" class="u">AltTech Foundation ↗</a></p>
       </div>
-      <div><h4>Solutions</h4><ul>
+      <div><h2 class="foot-h">Solutions</h2><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
-      <div><h4>Company</h4><ul>
+      <div><h2 class="foot-h">Company</h2><ul>
         <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="calculator.html">Savings calculator</a></li><li><a href="contact.html">Contact us</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
-      <div><h4>Contact</h4>
+      <div><h2 class="foot-h">Contact</h2>
         {"".join(f'<p><a href="mailto:{e}">{e}</a></p>' for _, _, e in EMAILS)}
         <p><a href="tel:{PHONE_HREF}">{PHONE}</a></p>
         <p>{ADDRESS}</p></div>
@@ -493,6 +504,7 @@ def page(key, filename, title, description, body, base=None):
 </html>
 """
     html = new_tab_form(html)
+    html = re.sub(r' data-label="[^"]*"', "", html)
     os.makedirs(os.path.dirname(os.path.join(OUT, filename)), exist_ok=True)
     with open(os.path.join(OUT, filename), "w") as f:
         f.write(html)
@@ -500,13 +512,13 @@ def page(key, filename, title, description, body, base=None):
 
 # ------------------------------------------------------- offer tiles
 TILES = [
-    ("water.html", "Water · A2W Assured Water", "₹0", "Capital · 5-year BOOT", "Water",
-     "We fund, build, own and run your water system for five years. Then the plant is yours.", True),
-    ("solar.html", "Energy · Solar + efficiency", "~70%", "Less grid power", "Solar + efficiency",
+    ("water.html", "Water", "₹0", "Upfront capital", "A2W Assured Water",
+     "On a 5-year BOOT contract (build, own, operate, transfer), we fund, build and run your water system. Then the plant is yours.", True),
+    ("solar.html", "Energy", "35–70%", "Less grid power", "Solar + efficiency",
      "Cut waste first, then make your own power. You produce what you consume.", False),
-    ("monitoring.html", "Energy · Power &amp; monitoring", "8–12%", "Saved on your local grid", "Power &amp; monitoring",
+    ("monitoring.html", "Energy", "8–12%", "Less power lost on your own network", "Power &amp; monitoring",
      "Fix power quality at the transformer and meter every asset, so savings stay saved.", False),
-    ("cooling.html", "Air · Cooling &amp; air", "15–30%", "Off your AC energy", "Cooling &amp; air",
+    ("cooling.html", "Air", "15–30%", "Off your AC energy", "Cooling &amp; air",
      "We re-engineer central AC and chiller plants, and feed them treated water instead of fresh.", False),
 ]
 
@@ -516,13 +528,13 @@ def tiles(extra=True):
     for href, tag, big, unit, h3, p, flag in TILES:
         out.append(f"""<a class="offer-tile{' flag' if flag else ''}" href="{href}">
       <span class="tag">{tag}</span><b>{big}</b><span class="unit">{unit}</span>
-      <h3>{h3}</h3><p>{p}</p>{ticks(["₹0 upfront capital", "Price locked for 3 years", "Volume and quality guaranteed", "All water compliance handled", "The plant transfers to you after year 5"]) if flag else ""}<span class="more">See how it works →</span></a>""")
+      <h3>{h3}</h3><p>{p}</p>{(ticks(["Volume and quality guaranteed", "All water compliance handled"]) + '<ol class="flag-path"><li><b>Day 1</b><span>₹0 capital. We build and run it.</span></li><li><b>Years 1–3</b><span>Your water price stays at what you pay today.</span></li><li><b>Year 5</b><span>The plant transfers to you.</span></li></ol>') if flag else ''}<span class="more">See how it works →</span></a>""")
     if extra:
         out.append(f"""<div class="offer-tile prompt">
-      <span class="tag">Not sure?</span><h3>Start with your bills</h3>
-      <p>Fill in a quick questionnaire. We'll tell you which of these pays back first.</p>
-      <a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a></div>""")
-    return '<div class="grid-3">' + "".join(out) + "</div>"
+      <h3>Start with your bills</h3>
+      <p>Put in your daily water use and monthly power bill. See what each could save.</p>
+      <a class="btn btn-ink" href="#s-calculator">Calculate my savings ↓</a></div>""")
+    return '<div class="grid-3">' + "".join(out) + '</div><p class="offers-pay">Energy and air: zero capital on BOOT, or invest and earn it back in under 36 months.</p>'
 
 
 COMMITMENTS = [
@@ -551,8 +563,7 @@ def guarantee():
     return f"""
 <section class="bg-white" id="guarantee">
   <div class="wrap">
-    {head("The guarantee, in plain words", "What “guaranteed” means.", "Four things you can take to your owner or CFO.")}
-    <span class="tbc">Draft · confirm against contract terms</span>
+    {head("The guarantee, in plain words", "What “guaranteed” means.")}
     <div class="grid-4 guarantee">
       <div class="card"><h3>Your numbers, verified</h3><p>We check your figures in the diagnostic, then confirm the baseline with six months of digital metering.</p></div>
       <div class="card"><h3>You pay for what's delivered</h3><p>On subscription, every kilolitre is metered at delivery and logged each day, signed by both sides.</p></div>
@@ -563,46 +574,101 @@ def guarantee():
 </section>"""
 
 
-def proof():
-    """Track record. Figures come from our own essay 'Water woes of India's cities'; update with current numbers."""
-    return """
-<section class="proof" aria-label="Our track record">
+CLIENTS = [  # from the AltTech NetZero deck, "Our clients" (Fluxgen left out on request)
+    ("indus.png", "Indus 555-D TMT"), ("bsh.png", "BSH"), ("saint-gobain.png", "Saint-Gobain"),
+    ("doyen.png", "Doyen"), ("iskcon.png", "ISKCON"), ("grape-county.png", "Grape County"),
+    ("prestige-augusta.png", "Prestige Augusta Club"), ("carlsberg.png", "Carlsberg"),
+    ("royal-calcutta-golf-club.png", "Royal Calcutta Golf Club"), ("lion-emblem.png", "Client logo: a lion emblem"),
+    ("sisters-good-shepherd.png", "Sisters of the Good Shepherd"),
+]
+
+CASES = [  # from the AltTech NetZero deck, "Case studies"; client names withheld on request
+    {"photo": "hotel-campus-chennai.jpg", "w": 800, "h": 712, "alt": "Aerial view of the hotel campus in Chennai", "fig": "5.1 crore litres", "fig_unit": "a year from low-carbon sources",
+     "where": "A hotel campus, Chennai",
+     "what": "4,200 tonnes of CO₂ avoided from 2023 to 2030."},
+    {"photo": "villa-enclave-pond.jpg", "w": 386, "h": 290, "alt": "A lined pond at the villa enclave in Bengaluru, storing harvested surface water", "fig": "₹1.6 crore", "fig_unit": "saved a year",
+     "where": "A 515-villa enclave, Bengaluru",
+     "what": "Every year we harvest 2.5 crore litres of surface water, draw 1.5 crore from shallow wells, and treat and reuse 7.5 crore."},
+    {"photo": "glass-unit-hyderabad.jpg", "alt": "A worker on the factory floor", "fig": "₹70 lakh", "fig_unit": "saved a year, on an ₹88 lakh water bill",
+     "where": "A glass manufacturing unit, Hyderabad",
+     "what": "We source and reuse 5 crore litres a year across the 32-acre campus."},
+    {"photo": "golf-club.jpg", "alt": "A lake beside the fairway at a golf club in Kolkata", "fig": "500 KLD", "fig_unit": "of water saved, every day",
+     "where": "A golf club, Kolkata",
+     "what": "Our drainage and lake plan catches the course's own rain and surface water, so it stops pumping groundwater."},
+]
+
+
+LOGO_DIMS = {'carlsberg.png': (227, 227), 'grape-county.png': (351, 139), 'saint-gobain.png': (278, 152), 'royal-calcutta-golf-club.png': (184, 184), 'doyen.png': (370, 140), 'indus.png': (292, 173), 'iskcon.png': (270, 240), 'bsh.png': (240, 225), 'lion-emblem.png': (240, 240), 'sisters-good-shepherd.png': (139, 141), 'prestige-augusta.png': (342, 183)}
+
+
+def clients():
+    logos = "".join(f'<li><img src="assets/clients/{f}" alt="{a}" width="{LOGO_DIMS[f][0]}" height="{LOGO_DIMS[f][1]}" loading="lazy"></li>' for f, a in CLIENTS)
+    echo = "".join(f'<li><img src="assets/clients/{f}" alt="" width="{LOGO_DIMS[f][0]}" height="{LOGO_DIMS[f][1]}" loading="lazy"></li>' for f, a in CLIENTS)
+    return f"""
+<section class="clients" aria-labelledby="clients-title">
   <div class="wrap">
-    <p class="proof-title">Already working <span class="tbc">Figures to update</span></p>
-    <div class="proof-grid">
-      <div><b>36 crore</b><span>Litres a year saved by 9 client companies</span></div>
-      <div><b>2</b><span>High-rise enclaves designed for zero water import</span></div>
-      <div><b>3,000+</b><span>Energy audits led by our team</span></div>
+    <div class="clients-head"><h2 class="clients-title" id="clients-title">Trusted by</h2><button class="logo-toggle" type="button" aria-pressed="false" aria-label="Pause the logos"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
+    <div class="logo-track"><ul class="logo-wall">{logos}</ul><ul class="logo-wall" aria-hidden="true">{echo}</ul></div>
+  </div>
+</section>"""
+
+
+def cases():
+    out = []
+    for c in CASES:
+        out.append(f'<article class="case"><img class="case-photo" src="assets/cases/{c["photo"]}" alt="{c["alt"]}" width="{c.get("w", 800)}" height="{c.get("h", 600)}" loading="lazy">'
+                   f'<div class="case-body"><p class="case-fig"><b>{c["fig"]}</b><span>{c["fig_unit"]}</span></p><h3>{c["where"]}</h3><p>{c["what"]}</p>'
+                   + ('<dl class="case-pay">' + "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in c["pay"]) + '</dl>' if c.get("pay") else '')
+                   + '</div></article>')
+    return f"""
+<section id="cases">
+  <div class="wrap">
+    {head("Results", "Sites already saving.", "Four of the sites we've worked on, from a hotel campus to a golf course.")}
+    <div class="case-grid" role="region" aria-label="Four client sites">{"".join(out)}</div>
+    <p class="case-hint" aria-hidden="true">Swipe to see all four sites →</p>
+    <div class="promise">
+      <h3>What “guaranteed” means</h3>
+      <ul><li>Your baseline is set by six months of digital metering.</li><li>Every kilolitre is metered and logged daily, signed by both sides.</li><li>On any day we fall short, we pay that day's tanker cost.</li><li>On capex, part of our fee waits until the savings show on your meters.</li></ul>
+      <a class="btn btn-ink" href="solutions.html#guarantee">Read the full guarantee →</a>
     </div>
   </div>
 </section>"""
 
 
-def calc_band(title="See what you'll save, in ten seconds."):
+def calc_band(title="See what your site could save."):
     """Bold inline savings calculator (formulas in assets/calc.js). Rates default to ₹100/KL and ₹10/unit."""
     return f"""
 <section class="calc-band" data-calc>
   <div class="wrap">
-    <div class="calc-copy">
-      <p class="eyebrow">Savings calculator</p>
+    <div class="calc-copy" data-label="Savings calculator">
       <h2>{title}</h2>
       <p class="calc-lead">Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.</p>
     </div>
     <div class="calc-box">
       <div class="calc-inputs">
-        <div><label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small></div>
-        <div><label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small></div>
+        <div class="calc-field">
+          <label for="band-w">Water you use a day</label>
+          <div class="calc-input"><input id="band-w" data-in="w" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100" aria-describedby="hint-w note-w"><em>KLD</em></div>
+          <small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small>
+        </div>
+        <div class="calc-field">
+          <label for="band-e">Your power bill a month</label>
+          <div class="calc-input has-pre"><em class="pre">₹</em><input id="band-e" data-in="e" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5,00,000" aria-describedby="hint-e"></div>
+          <small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small>
+        </div>
       </div>
+      <p class="calc-live" aria-hidden="true">You could save <b data-out="money">–</b> a year</p>
+      <p class="calc-note" id="note-w" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.</p>
       <div class="calc-results">
         <div class="calc-big"><span>You could save, every year</span><b data-out="money">–</b></div>
         <div><span>Water saved</span><b data-out="waterSaved">–</b></div>
-        <div><span>Power saved</span><b data-out="powerMoney">–</b></div>
-        <div><span>Carbon avoided</span><b data-out="co2">–</b></div>
+        <div><span>Power saved (efficiency + some solar)</span><b data-out="powerMoney">–</b></div>
+        <div><span>CO₂ avoided a year</span><b data-out="co2">–</b></div>
       </div>
-      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <p class="calc-why">Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.</p>
       <p class="sr-only" aria-live="polite" data-say></p>
-      <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="{ESTIMATE}">{ESTIMATE_LABEL}</a></div>
-      <small>Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.</small>
+      <div class="calc-actions"><a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><a class="text-link" data-more href="calculator.html#calc">Open the full calculator</a></div>
+      <small>We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see <a href="solar.html">Solar</a>. Change the rates in the full calculator.</small>
     </div>
   </div>
 </section>"""
@@ -614,7 +680,6 @@ def outcomes(items):
   <div class="wrap">
     {head("What you get", "Your bill. Your site. The planet.")}
     {cards(items, "grid-3", style="open")}
-    <p class="cta-row"><span>Zero capital on BOOT. Savings measured every day.</span></p>
   </div>
 </section>"""
 
@@ -626,55 +691,57 @@ def build():
     # ---------------------------------------------------------- HOME
     page("home", "index.html", "AltTech Consortium · Assured water. Zero capital.",
          "AltTech Consortium funds, builds and runs the water, energy and air systems in your building.",
-         hero("For hotels, hospitals, malls and tech parks in India", "Assured water.<br>Zero capital.<br>Lower bills.",
+         hero("", "Assured water.<br>Zero capital.<br>Lower bills.",
               "We fund, build and run the systems behind your building's water, energy and air. You keep your capital. We guarantee the savings.",
-              [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("Calculate my savings", "calculator.html", "btn-line")], film=True)
-         + stats([("₹0", "Capital for your water plant"), ("3 yrs", "Water price locked at what you pay today"), ("5 yrs", "Then the plant transfers to you")],
+              [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("Calculate my savings", "#s-calculator", "btn-line")], film=True,
+              note="Your free solution framework arrives within 3 working days of your answers.")
+         + stats([("₹0", "Capital for your water plant"), ("5 yrs", "A 5-year subscription; then the plant transfers to you"), ("3 yrs", "Water price held at today's rate for years 1–3")],
                  "The water offer in three numbers")
-         + proof()
          + problem("The problem", "Your focus is business. We'll take care of water.", "₹40–60", "Lakhs a year",
-                   "What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.",
+                   "What a site using 1 lakh litres a day spends on water at tanker rates of ₹110–170 a kilolitre.",
                    [("Water arrives by tanker", "Each tanker costs ₹1,000–3,000, and the borewell goes deeper every year."),
                     ("Water compliance piles up", "Groundwater, pollution-control and drinking-water rules, each filed separately."),
                     ("Power keeps getting dearer", "You pay ₹8–14 a unit, and the central AC alone takes nearly 60% of the bill."),
                     ("Air costs more than it should", "Chillers drink lakhs of litres and burn power to keep your air cool and clean.")])
-         + calc_band()
          + f"""
+<section class="band">
+  <div class="wrap">
+    {head("Green technologies, explained", "Three ideas behind everything we build.", "Net Zero Water, Net Zero Energy and Watergy, in plain words.")}
+    <dl class="defs">
+      <div><dt>Net Zero Water</dt><dd>Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.</dd></div>
+      <div><dt>Net Zero Energy</dt><dd>Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.</dd></div>
+      <div><dt>Watergy</dt><dd>Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.</dd></div>
+    </dl>
+    <p class="cta-row"><a class="text-link" href="solutions.html#commitments">The five commitments that come with every offer →</a></p>
+  </div>
+</section>
 <section class="bg-white">
   <div class="wrap">
     {head("What we do", "Water. Energy. Air.", "Four offers across the three things every building runs on. Each one funded by us, built by us and measured every day.")}
     {tiles()}
   </div>
 </section>
-<section class="band">
-  <div class="wrap">
-    {head("Green technologies, explained", "Net Zero Water. Net Zero Energy. Watergy.", "Three ideas behind everything we build.")}
-    <dl class="defs">
-      <div><dt>Net Zero Water</dt><dd>Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.</dd></div>
-      <div><dt>Net Zero Energy</dt><dd>Your building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.</dd></div>
-      <div><dt>Watergy</dt><dd>Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.</dd></div>
-    </dl>
-    <p class="cta-row"><a class="btn btn-sun" href="solutions.html">See the four offers →</a><span>Built for India. Funded by us, or paid back in under 36 months.</span></p>
-    <p class="cta-row"><a class="text-link" href="solutions.html#commitments">The five commitments that come with every offer →</a></p>
-  </div>
-</section>"""
+{calc_band()}
+{clients()}
+{cases()}
+"""
          + f"""
 <section class="bg-sky">
   <div class="wrap split">
     {head("Who we work with", "Built for buildings that use a lot.", "Sites using 50 KLD (50,000 litres a day) or more, on borewells, tankers or a big AC plant. The bigger the use, the bigger the savings. We guarantee them.")}
     <div>
-    <div class="sectors"><a href="sectors.html#hotels">Hotels</a><a href="sectors.html#hotels">Hospitals</a><a href="sectors.html#malls">Malls</a><a href="sectors.html#tech-parks">Tech parks</a><a href="sectors.html#campuses">Campuses</a><a href="sectors.html#more">Real estate</a><a href="sectors.html#industries">Pharma</a><a href="sectors.html#industries">Chemicals</a><a href="sectors.html#industries">FMCG</a><a href="sectors.html#industries">Automotive</a><a href="sectors.html#industries">Food &amp; beverage</a></div>
+    <div class="sectors"><a href="sectors.html#hotels">Hotels &amp; hospitals</a><a href="sectors.html#malls">Malls</a><a href="sectors.html#tech-parks">Tech parks</a><a href="sectors.html#campuses">Campuses</a><a href="sectors.html#more">Real estate</a><a href="sectors.html#industries">Industries</a></div>
     <p class="split-cta"><a class="btn btn-ink" href="sectors.html">See it sector by sector →</a></p>
     </div>
   </div>
 </section>"""
-         + closing("Get started", "Your water.<br>Our capital.<br>Your bottom line.",
-                   "Hand us the plant room. We fund it, run it and answer for every litre and every unit saved.",
-                   "Get my savings estimate", ("How it works, in detail", "how-it-works.html"),
+         + closing("Get started", "Hand us the plant room.",
+                   "We fund it, run it and answer for every litre and every unit saved.",
+                   ESTIMATE_LABEL, ("How it works, in detail", "how-it-works.html"),
                    steps=["Fill in a quick questionnaire about your site.",
-                          "Within 3 working days, get your free 2-page solution framework.",
-                          "We meet under NDA and prepare your detailed estimate. Its fee comes off your contract.",
-                          "We build in 3–6 months, then measure every litre and unit saved."]))
+                          "Within 3 working days of your answers, you get your free solution framework.",
+                          "We meet under NDA and prepare a detailed savings estimate. Its fee comes off your contract.",
+                          "We invest, design and build the solutions. You pay on measured savings. Prefer to fund it yourself? You earn it back in under 36 months."]))
 
     # ---------------------------------------------------------- SOLUTIONS
     page("solutions", "solutions.html", "Solutions · AltTech Consortium",
@@ -699,8 +766,7 @@ def build():
         <b>₹0</b><span class="unit">Upfront capital</span>
         <h3>We fund it. You subscribe.</h3>
         <p>We design, fund, build, own and run the system on a BOOT contract: build, own, operate, transfer. You pay a single fee.</p>
-        {ticks(["Water: a 5-year BOOT, then the plant is yours", "Water: you pay what you pay today, locked for 3 years", "Energy and air: the same BOOT model, with a contract term set for your site", "Spares, repairs and maintenance are ours"])}
-        <a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
+        {ticks(["Water: a 5-year BOOT, then the plant is yours", "Water: your price is held at today's rate for years 1–3", "Energy and air: the same BOOT model, with a contract term set for your site", "Spares, repairs and maintenance are ours"])}
       </div>
       <div class="pay pay-capex">
         <span class="tag">Option 2 · Capex</span>
@@ -708,7 +774,6 @@ def build():
         <h3>You invest. You own it from day one.</h3>
         <p>Put in the capital yourself and we design, build and commission the system for you. Your savings pay it back in under 36 months.</p>
         {ticks(["Your money back in under 36 months", "The asset is on your books from day one", "Available for water, energy and air", "Every saving measured, monitored and managed"])}
-        <a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
       </div>
     </div>
   </div>
@@ -732,23 +797,23 @@ def build():
          hero("Water · A2W Assured Water", "Better water.<br>Zero capital.<br>No headache.",
               "We fund, build, own and run your water system for five years, and take your site towards Net Zero Water. Then it's yours.",
               [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("See how it works", "#offer", "btn-line")], slim=True)
-         + stats([("₹0", "Upfront capital"), ("3 yrs", "Price locked at what you pay today"), ("5 yrs", "BOOT contract, then the plant transfers to you")],
+         + stats([("₹0", "Upfront capital"), ("5 yrs", "BOOT contract, then the plant transfers to you"), ("3 yrs", "Water price held at today's rate for years 1–3")],
                  "A2W in three numbers")
          + problem("The problem", "Managing water. Simplifying operations.", "₹40–60", "Lakhs a year",
-                   "What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.",
+                   "What a site using 1 lakh litres a day spends on water at tanker rates of ₹110–170 a kilolitre.",
                    [("Tankers and deeper borewells", "Each tanker costs ₹1,000–3,000. The source gets worse every year."),
                     ("Fresh water, used once", "Bengaluru uses about 180 crore litres a day, Mumbai 300 crore, Delhi 350 crore."),
                     ("Chillers drink it", "A 10 lakh sq ft mall needs about 1.5 lakh litres a day just for its AC plant."),
                     ("Compliance is scattered", "Groundwater, pollution-control and drinking-water rules, all filed separately.")])
          + calc_band("What will your water save?")
-         + strip("strip-sun", "Using 50,000 litres a day or more?", "You qualify for A2W. Hand us the plant, the people and the paperwork.", "See the offer ↓", "#offer")
+         + ""
          + '<div id="offer"></div>'
          + offer("Our offer", "We own the plant. You pay what you pay today.",
                  "One partner, one contract, one invoice. At the end of year five, the plant is yours.",
                  "A BOOT contract: build, own, operate, transfer. You get water that meets the standard, with all water compliance handled.",
                  ["Design", "Build", "Operate", "Maintain", "Transfer"],
                  [("Scope", "Your whole water cycle: sourcing, treatment, storage, distribution, reuse, disposal"),
-                  ("Your investment", "₹0 on the 5-year BOOT"), ("Prefer to own it now?", "Capex option, paid back in under 36 months"), ("You pay", "What you pay today, locked for 3 years"),
+                  ("Your investment", "₹0 on the 5-year BOOT"), ("Prefer to own it now?", "Capex option, paid back in under 36 months"), ("You pay", "Today's rate, held for years 1–3"),
                   ("We guarantee", "Volume and quality, every day"), ("Term", "5 years, then transfer")],
                  [("Day 0", "We fund and build it", "We design, fund and commission your water system."),
                   ("Years 1–5", "We own and run it", "Spares, consumables, membranes and repairs are ours. You get one fee."),
@@ -761,7 +826,7 @@ def build():
       <li><b>Collect</b><span>Rain, borewell and supply water</span></li>
       <li><b>Treat</b><span>To the drinking-water standard</span></li>
       <li><b>Use</b><span>Kitchens, rooms, process</span></li>
-      <li><b>Recover</b><span>Wastewater treated to tertiary grade</span></li>
+      <li><b>Recover</b><span>Wastewater treated to tertiary grade (safe for flushing and gardens)</span></li>
       <li><b>Reuse</b><span>Flushing, gardens, chillers, then back to treat</span></li>
     </ol>
     {cards([("Reuse", "We treat all your wastewater to tertiary grade, then to health grade for reuse."),
@@ -778,18 +843,17 @@ def build():
             ("Pollution control", "Consent to establish and operate your STP or ETP, within your limits."),
             ("Drinking water", "Tested against IS 10500:2012 at an accredited lab, within acceptable limits."),
             ("ESG reporting", "Water and energy data ready for BRSR, including kWh and CO₂ per kilolitre.")], style="open")}
-    <p class="cta-row"><span>Groundwater, pollution control, drinking water, BRSR.</span></p>
   </div>
 </section>"""
          + guarantee()
          + faq("Questions", "Straight answers.", "The questions every facility head asks us first.",
-               [("What do I pay?", "What you pay for water today, locked for three years. There's no upfront capital: we fund the design, build and commissioning."),
+               [("What do I pay?", "What you pay for water today, held at that rate for years 1–3. There's no upfront capital: we fund the design, build and commissioning."),
                 ("Is my site big enough?", "A2W is for sites using 50,000 litres (50 KLD) of water a day or more, with no upper limit: hotels, hospitals, temples, campuses, factories and farms. The bigger the use, the bigger the savings."),
                 ("What happens at the end of year five?", "The plant transfers to you for a nominal price. Run it yourself, or renew our operations contract."),
                 ("Whose name are the permits in?", "Yours, as the occupier. We prepare, file, monitor and renew them, and keep you audit-ready.")])
          + closing("Water · A2W", "Your water.<br>Our capital.<br>Your plant in five years.",
                    "Stop carrying your water system. Hand it to a partner who funds it, runs it and answers for it every day.",
-                   "Get my savings estimate", ("All solutions", "solutions.html")))
+                   ESTIMATE_LABEL, ("All solutions", "solutions.html")))
 
     # ---------------------------------------------------------- COOLING
     page("solutions", "cooling.html", "Cooling & air · AltTech Consortium",
@@ -803,22 +867,22 @@ def build():
                    "That's what a central AC plant takes in a centrally air-conditioned building.",
                    [("Chillers drink water", "A large mall uses 1–1.5 lakh litres a day just to keep its chillers running."),
                     ("Softeners wear pipes out", "Rock salt, scaling and shorter pipe life add up to constant maintenance."),
-                    ("Plants drift out of tune", "Small losses from equipment side to low side, every hour it runs."),
+                    ("Plants drift out of tune", "Small losses from the chillers to the air outlets, every hour it runs."),
                     ("Comfort can't slip", "Guests, patients and tenants notice the moment the AC does.")])
          + calc_band("What will your AC save?")
          + offer("What we do", "We tune it, feed it and run it.", "No compromise on comfort. Zero capital on BOOT.",
-                 "We study the whole plant, from equipment side to low side, and fix what wastes the most first.",
+                 "We study the whole plant, from the chillers to the air outlets, and fix what wastes the most first.",
                  ["Audit the plant", "Re-engineer", "Switch to treated water", "Run &amp; maintain"],
-                 [("Scope", "Chillers, cooling towers, AHUs and the water that feeds them"),
+                 [("Scope", "Chillers, cooling towers, air-handling units and the water that feeds them"),
                   ("Your investment", "₹0 on BOOT, or capex paid back in under 36 months"), ("Contract", "BOOT, with a term set for your site"), ("We guarantee", "Measured savings, with comfort unchanged"),
                   ("Bonus", "Air quality that meets the best global norms")],
-                 [("Step 1", "Fix the plant", "Smart tweaks from equipment side to low side cut AC energy by 15–30%."),
+                 [("Step 1", "Fix the plant", "Smart tweaks from the chillers to the air outlets cut AC energy by 15–30%."),
                   ("Step 2", "Feed it treated water", "Your own treated wastewater feeds the chillers. The softener plant goes."),
                   ("Every day", "Keep it tuned", "Better maintenance protocols keep savings up and make your equipment last longer.")])
          + outcomes([("You save", "15–20% of your electricity use, and 30%+ on chiller water."),
                      ("Your site gets", "Longer-lasting equipment and no more softener maintenance."),
                      ("The planet gets", "Less coal burnt for power, and less groundwater pumped.")])
-         + strip("strip-teal", "Same comfort. Smaller bill.", "Send us last year's power bills. We'll show you the AC's share.", ESTIMATE_LABEL + " →", ESTIMATE))
+         + strip("strip-teal", "Same comfort. Smaller bill.", "Fill in the questionnaire. We'll show you the AC's share of your bill.", ESTIMATE_LABEL + " →", ESTIMATE))
 
     # ---------------------------------------------------------- SOLAR
     page("solutions", "solar.html", "Solar + efficiency · AltTech Consortium",
@@ -826,7 +890,7 @@ def build():
          hero("Solar + efficiency", "Use less.<br>Make your own.<br>Pay the grid less.",
               "Solar pays off when you cut waste first. We get the mix right, so you produce much of what you consume, on the road to Net Zero Energy.",
               [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("All solutions", "solutions.html", "btn-line")], slim=True)
-         + stats([("₹8–14", "What you pay per unit today"), ("20–70%", "Off your energy bill"), ("~70%", "Less grid power in hybrid mode")],
+         + stats([("₹8–14", "What you pay per unit today"), ("20–70%", "Off your energy bill"), ("35–70%", "Less grid power in hybrid mode")],
                  "Solar in three numbers")
          + problem("The problem", "Every unit costs more.", "₹8–14", "Per unit of power",
                    "And you still carry the risk of shutdowns when the grid fails.",
@@ -842,11 +906,11 @@ def build():
                   ("You cut", "20–70% off your energy bill"), ("Model", "Hybrid: efficiency plus generation")],
                  [("First", "Use less", "Lighting, motors, pumps and AC tuned to need less power."),
                   ("Then", "Make your own", "Solar sized to your real load, not your wasteful one."),
-                  ("Every day", "Run hybrid", "Together they cut your grid use by about 70%.")])
+                  ("Every day", "Run hybrid", "Together they cut your grid use by 35–70%.")])
          + outcomes([("You save", "20–70% off your energy bill, depending on your site."),
                      ("Your site gets", "Less exposure to tariff rises and grid shutdowns."),
                      ("The planet gets", "Less coal burnt and less land mined for it.")])
-         + strip("strip-sun", "Stop paying for power you waste.", "Send us your power bills. We'll show you the right mix.", ESTIMATE_LABEL + " →", ESTIMATE))
+         + strip("strip-sun", "Stop paying for power you waste.", "Fill in the questionnaire. We'll show you the right mix.", ESTIMATE_LABEL + " →", ESTIMATE))
 
     # ---------------------------------------------------------- MONITORING
     page("solutions", "monitoring.html", "Power & monitoring · AltTech Consortium",
@@ -854,7 +918,7 @@ def build():
          hero("Power &amp; monitoring", "Measure it.<br>Monitor it.<br>Manage it.",
               "Fix power quality at your transformer, and connect every high-value asset so savings stay saved.",
               [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("All solutions", "solutions.html", "btn-line")], slim=True)
-         + stats([("10–12%", "Energy a campus transformer can lose"), ("8–12%", "Saved on your local grid"), ("~25%", "Saved by measuring and managing")],
+         + stats([("10–12%", "Energy a campus transformer can lose"), ("8–12%", "Less power lost on your own network"), ("~25%", "Saved by measuring and managing")],
                  "Power in three numbers")
          + problem("The problem", "You can't fix what you can't see.", "10–12%", "Lost at the transformer",
                    "What the transformer on an office campus can lose to poor power quality.",
@@ -867,14 +931,14 @@ def build():
                  "We install power-quality monitoring and connect your high-value assets, so your team can see, decide and act.",
                  ["Monitor power quality", "Connect assets", "Dashboard", "Act on the data"],
                  [("Scope", "Transformer, distribution and high-value assets"), ("Your investment", "₹0 on BOOT, or capex paid back in under 36 months"), ("Contract", "BOOT, with a term set for your site"),
-                  ("You save", "8–12% on the local grid, ~25% with full monitoring"), ("Bonus", "Longer asset life through better maintenance")],
+                  ("You save", "8–12% on your own network, ~25% with full monitoring"), ("Bonus", "Longer asset life through better maintenance")],
                  [("Step 1", "Fix the power", "Power-quality monitors govern the flow from the grid to every distribution board."),
                   ("Step 2", "Connect everything", "Hard and soft cabling gets your assets talking to your team."),
                   ("Every day", "Manage it", "Measure, monitor, manage. Savings stay saved.")])
-         + outcomes([("You save", "8–12% on your local grid, and about 25% with full monitoring."),
+         + outcomes([("You save", "8–12% on your own network, and about 25% with full monitoring."),
                      ("Your site gets", "Longer-lasting assets and problems caught early."),
                      ("The planet gets", "Less power generated for losses nobody used.")])
-         + strip("strip-sun", "What you measure, you manage.", "Send us your power bills. We'll find the hidden losses.", ESTIMATE_LABEL + " →", ESTIMATE))
+         + strip("strip-sun", "What you measure, you manage.", "Fill in the questionnaire. We'll find the hidden losses.", ESTIMATE_LABEL + " →", ESTIMATE))
 
     # ---------------------------------------------------------- SECTORS
     def sector(name, big, big_label, big_p, copy, items, anchor=""):
@@ -915,13 +979,13 @@ def build():
     <div class="sectors plain" id="more"><span>Real estate</span><span>Pharma</span><span>Chemicals</span><span>FMCG</span><span>Automotive</span><span>Food &amp; beverage</span><span>Temples</span><span>Farms</span><span>Civil engineering</span></div>
   </div>
 </section>"""
-         + strip("strip-teal", "See it for your building.", "A quick questionnaire, and we'll show you where your building is losing money.", ESTIMATE_LABEL + " →", ESTIMATE))
+         + strip("strip-teal", "Your building, your numbers.", "A quick questionnaire, and we'll show you where your building is losing money.", ESTIMATE_LABEL + " →", ESTIMATE))
 
     # ---------------------------------------------------------- HOW IT WORKS
     page("how", "how-it-works.html", "How it works · AltTech Consortium",
-         "Four steps from your first email to a running system, in three to six months.",
+         "Four steps from your questionnaire to a running system, in three to six months.",
          hero("How it works", "Four steps.<br>Three to six months.<br>Savings, guaranteed.",
-              "Here's exactly what happens from your first email to a running system.",
+              "Here's exactly what happens from your questionnaire to a running system.",
               [(ESTIMATE_LABEL, ESTIMATE, "btn-sun"), ("Questions", "#faq", "btn-line")], slim=True)
          + f"""
 <section class="bg-white">
@@ -929,8 +993,8 @@ def build():
     {head("The steps", "From your bills to your savings.")}
     <div class="steps">
       <div class="step"><b>1</b><h3>Tell us about your site</h3><p>Fill in a quick questionnaire. That is all we need to start.</p></div>
-      <div class="step"><b>2</b><h3>Your free solution framework</h3><p>Within 3 working days: where your building is losing money, and which solutions fit.</p></div>
-      <div class="step"><b>3</b><h3>NDA, meeting and estimate</h3><p>We sign an NDA, meet, and prepare your detailed savings estimate and plan, with savings and payback spelt out. The estimate fee is credited against your contract.</p></div>
+      <div class="step"><b>2</b><h3>Your free solution framework</h3><p>Within 3 working days of your answers: where your building is losing money, and which solutions fit.</p></div>
+      <div class="step"><b>3</b><h3>NDA, meeting and estimate</h3><p>We sign an NDA, meet, and prepare a detailed savings estimate, with savings and payback spelt out. The estimate fee is credited against your contract.</p></div>
       <div class="step"><b>4</b><h3>We build, then measure</h3><p>Running within 3–6 months. Then every saving is measured, monitored and managed.</p></div>
     </div>
   </div>
@@ -952,14 +1016,14 @@ def build():
          + faq("Questions", "Straight answers.", "What building owners ask us first.",
                [("Which buildings qualify?", "Sites using 50 KLD (50,000 litres a day) or more, with no upper limit: hotels, hospitals, malls, tech parks, campuses and factories. The bigger the use, the bigger the savings."),
                 ("Who pays for it?", "You choose. On a BOOT subscription we fund it and you put up no capital: 5 years for water, a term set for your site for energy and air. Or invest yourself and get your money back in under 36 months."),
-                ("What happens after I send my data?", "Within 3 working days we send you a free 2-page solution framework: how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders."),
-                ("Is the estimate free?", "The 2-page solution framework is free. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead."),
+                ("What happens after I send my data?", "Within 3 working days of your answers, we send you a free solution framework on how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders."),
+                ("Is it free?", "Yes. The free solution framework costs you nothing. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead."),
                 ("What should we prepare?", "Your recent water and power bills and basic details of your site. We bring the solutions: using less and making your own water or energy, with smart controls where they help."),
                 ("How long does it take?", "Implementation never runs past 3 to 6 months. Then we measure, monitor and manage the savings."),
                 ("What support do we get?", "<ul><li>Mentoring on operations and maintenance</li><li>Strategic planning of solutions</li><li>R&amp;D, testing and commissioning</li><li>Communication material for your stakeholders</li><li>Training and capacity building for your team</li></ul>")])
          + closing("Step 1", "Find out where<br>you're losing money.",
-                   "A quick questionnaire today. Within 3 working days, a free solution framework for your building.",
-                   "Get my savings estimate", ("See our solutions", "solutions.html")))
+                   "A quick questionnaire today. Your free solution framework within 3 working days.",
+                   ESTIMATE_LABEL, ("See our solutions", "solutions.html")))
 
     # ---------------------------------------------------------- ABOUT
     def person(initials, name, role, short, fact, full):
@@ -994,10 +1058,10 @@ def build():
     {head("Meet the team", "The people who answer for your savings.")}
     <h3 class="team-sub">Mentors</h3>
     <div class="team-grid lead-grid">
-      {person("HC", "Dr. Hariharan Chandrashekar", "Mentor",
+      {person("HC", "Dr Hariharan Chandrashekar", "Mentor",
               "Thirty years on zero-energy buildings, free from the grid for energy, water and waste.",
               "Founder, BCIL AltTech Foundation",
-              "Dr. Hariharan is an environmental economist, entrepreneur, sustainability professional, mentor, writer, policy advocate and urban analyst. He is founder of BCIL AltTech Foundation, a non-government, not-for-profit, industry-led and industry-managed trust. His work over thirty years has focused on zero-energy development strategies for buildings, with freedom from the grid for energy, water and waste.")}
+              "Dr Hariharan is an environmental economist, entrepreneur, sustainability professional, mentor, writer, policy advocate and urban analyst. He is founder of BCIL AltTech Foundation, a non-government, not-for-profit, industry-led and industry-managed trust. His work over thirty years has focused on zero-energy development strategies for buildings, with freedom from the grid for energy, water and waste.")}
       {person("UV", "U V Krishna Mohan Rao", "Mentor",
               "Nearly four decades of energy efficiency for marquee companies in India and 20 other countries.",
               "3,000+ energy audits · 200M+ sq ft",
@@ -1040,9 +1104,8 @@ def build():
 </section>
 <section class="band">
   <div class="wrap foundation-band">
-    <div>
-      <p class="eyebrow">Our sister organisation</p>
-      <h2>AltTech Foundation</h2>
+    <div data-label="Our sister organisation">
+      <h2>AltTech Foundation, our sister organisation</h2>
       <p class="lead">A non-government, not-for-profit, industry-led and industry-managed trust. It runs our education and action programmes, from schools to city halls.</p>
     </div>
     <div class="foundation-actions">
@@ -1051,12 +1114,8 @@ def build():
     </div>
   </div>
 </section>
-<section>
-  <div class="wrap">
-    {head("Why we do it", "We have to mend, like there's no tomorrow.", "The last hundred years did real damage. Business can undo it, and make money doing it.")}
-  </div>
-</section>"""
-         + strip("strip-sun", "Work with us.", "We better your bottom line, while we do our bit to heal the planet.", "Talk to us →", "contact.html"))
+"""
+         + strip("strip-sun", "We have to mend, like there's no tomorrow.", "The last hundred years did real damage. Business can undo it, and make money doing it. Work with us.", "Talk to us →", "contact.html"))
 
     # ---------------------------------------------------------- RESOURCES
     posts = [(e["file"], e["title"], e["summary"]) for e in ESSAYS]
@@ -1109,49 +1168,58 @@ def build():
     def row(label, key, cls=""):
         return f'<div class="calc-row{cls}"><span>{label}</span><b data-out="{key}">–</b></div>'
     page("calculator", "calculator.html", "Savings calculator", "",
-         hero("Savings calculator", "See what your<br>building can save.",
-              "Type in your daily water use and your monthly power bill. See the water, power, carbon and money your building can save every year.",
-              [("Start calculating", "#calc", "btn-sun"), ("How we calculate", "#method", "btn-line")], slim=True)
+         hero("Savings calculator", "See what your building can save.",
+              "Two numbers: the water you use a day and your monthly power bill. You get the yearly savings in water, power, carbon and rupees.",
+              [], slim=True, plain=True)
          + f"""
 <section class="calc-page" id="calc" data-calc>
   <div class="wrap calc-grid">
     <div class="calc-form">
-      <h2 class="calc-h">Your site</h2>
-      <label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small>
-      <label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small>
-      <h2 class="calc-h">Your rates <small>(change to yours)</small></h2>
-      <label><span>What you pay for water</span><input data-in="wr" type="number" inputmode="decimal" min="0" step="any" value="100" aria-describedby="hint-wr"><em>₹ per kilolitre</em></label><small class="calc-hint" id="hint-wr" data-hint="wr">Tanker or municipal rate</small>
-      <label><span>What you pay per unit of power</span><input data-in="pr" type="number" inputmode="decimal" min="0" step="any" value="10" aria-describedby="hint-pr"><em>₹ per unit</em></label><small class="calc-hint" id="hint-pr" data-hint="pr">Turns your bill into units, for the carbon figure</small>
-      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <div class="calc-field">
+        <label for="in-w">Water you use a day</label>
+        <div class="calc-input"><input id="in-w" data-in="w" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100" aria-describedby="hint-w note-w"><em>KLD</em></div>
+        <small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small>
+        <p class="calc-note" id="note-w" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.</p>
+      </div>
+      <div class="calc-field">
+        <label for="in-e">Your power bill a month</label>
+        <div class="calc-input has-pre"><em class="pre">₹</em><input id="in-e" data-in="e" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5,00,000" aria-describedby="hint-e"></div>
+        <small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small>
+      </div>
+      <details class="calc-rates">
+        <summary>Change the rates <span data-rates>₹100 per kilolitre · ₹10 per unit</span></summary>
+        <div class="calc-field">
+          <label for="in-wr">What you pay for water</label>
+          <div class="calc-input"><input id="in-wr" data-in="wr" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="hint-wr"><em>₹ per KL</em></div>
+          <small class="calc-hint" id="hint-wr" data-hint="wr">Tanker or municipal rate</small>
+        </div>
+        <div class="calc-field">
+          <label for="in-pr">What you pay per unit of power</label>
+          <div class="calc-input"><input id="in-pr" data-in="pr" type="text" inputmode="decimal" autocomplete="off" value="10" aria-describedby="hint-pr"><em>₹ per unit</em></div>
+          <small class="calc-hint" id="hint-pr" data-hint="pr">Turns your bill into units, for the carbon figure</small>
+        </div>
+      </details>
       <p class="sr-only" aria-live="polite" data-say></p>
     </div>
     <div class="calc-out">
-      <div class="calc-total"><span>You could save, every year</span><b data-out="money">–</b><small>Water <i data-out="waterMoney">–</i> · Power <i data-out="powerMoney">–</i></small></div>
-      <div class="calc-cols">
-        <div><h3>Water</h3>{row("You use a year", "waterYear")}{row("You save (40%)", "waterSaved", " key")}{row("Energy in that water", "waterKwh")}{row("Carbon avoided", "waterCo2")}</div>
-        <div><h3>Power</h3>{row("Your power bill a year", "powerYear")}{row("Efficiency measures (15%)", "ecm")}{row("Rooftop solar (up to 20% more)", "ren")}{row("You save", "powerMoney", " key")}{row("Units saved", "powerSaved")}{row("Carbon avoided", "powerCo2")}</div>
+      <div class="calc-total"><span>You could save, every year</span><b data-out="money">–</b>
+        <dl class="calc-split"><div><dt>Water</dt><dd data-out="waterMoney">–</dd></div><div><dt>Power</dt><dd data-out="powerMoney">–</dd></div><div><dt>CO₂ avoided a year</dt><dd data-out="co2">–</dd></div></dl>
+        <a class="btn btn-sun" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a>
+        <p class="calc-after">Free. We check these figures against your real bills and reply within 3 working days. These figures do not count a full solar build, which will increase your savings.</p>
       </div>
-      <div class="calc-co2"><span>Total carbon avoided a year</span><b data-out="co2">–</b></div>
-      <div class="calc-actions"><a class="btn btn-ink" href="{ESTIMATE}">{ESTIMATE_LABEL} →</a><span>Your free solution framework turns these into a plan for your site.</span></div>
+      <div class="calc-cols">
+        <div><h2 class="calc-col-h">Water</h2>{row("You use a year", "waterYear")}{row("You save (40%)", "waterSaved", " key")}{row("Energy in that water", "waterKwh")}{row("CO₂ avoided", "waterCo2")}</div>
+        <div><h2 class="calc-col-h">Power</h2>{row("Your power bill a year", "powerYear")}{row("Efficiency measures (15%)", "ecm")}{row("Rooftop solar (up to 20% more)", "ren")}{row("You save", "powerMoney", " key")}{row("Units saved", "powerSaved")}{row("CO₂ avoided a year", "powerCo2")}</div>
+      </div>
     </div>
   </div>
-</section>
-<section class="bg-white" id="method">
-  <div class="wrap">
-    {head("How we calculate", "Simple sums. Your numbers.", "An estimate to start the conversation. Your free solution framework works from your real bills and site.")}
-    <div class="grid-2">
-      <div class="card"><h3>Water</h3><p>The calculator counts 360 days a year and assumes we save 40% of the water you use, by cutting waste and reusing what you already have. Every 1,000 litres you don't have to pump and treat saves about 3 kWh of energy (with pumps running at 60–70% efficiency), and every kWh avoids 0.8 kg of CO₂.</p></div>
-      <div class="card"><h3>Power</h3><p>Energy savings run from 15% of your power bill, through efficiency measures, to 35% when rooftop solar is added. Anything above 15% needs rooftop solar. Carbon is counted at the power station: each unit saved avoids four units of fuel energy, at 0.8 kg of CO₂ each. Your rate per unit turns the bill into units.</p></div>
-    </div>
-  </div>
-</section>"""
-         + strip("strip-teal", "Want the real numbers?", "Fill in a quick questionnaire. In 3 working days, a free 2-page solution framework for your site.", ESTIMATE_LABEL + " →", ESTIMATE))
+</section>""")
 
     # ---------------------------------------------------------- CONTACT
     page("contact", "contact.html", "Contact · AltTech Consortium",
-         "Get a free 2-page solution framework for your building within 3 working days.",
-         hero("Contact", "Start with a free<br>solution framework.",
-              "Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page solution framework: the water, energy, carbon and cost picture of your building.",
+         "Get a free solution framework for your building within 3 working days of your answers.",
+         hero("Contact", "Start with a free solution framework.",
+              "Rangarajan or Surabhi reads every questionnaire and writes your free solution framework themselves.",
               [("Call " + PHONE, "tel:" + PHONE_HREF, "btn-line")], slim=True, side=ask_card(2))
          + f"""
 <section>
@@ -1159,9 +1227,9 @@ def build():
     <div>
       {head("What happens next", "We reply with a plan, not a pitch.")}
       <div class="steps steps-3">
-        <div class="step"><b>1</b><p>Within 3 working days, we send your free 2-page solution framework: water, energy, carbon and cost, and how we save on all four.</p></div>
+        <div class="step"><b>1</b><p>Within 3 working days of your answers, we send your free solution framework on water, energy, carbon and cost, and how we save on all four.</p></div>
         <div class="step"><b>2</b><p>We sign an NDA, meet you, and prepare a detailed savings estimate. Its fee is credited against your contract.</p></div>
-        <div class="step"><b>3</b><p>You get a solution plan with savings and payback.</p></div>
+        <div class="step"><b>3</b><p>We invest, design and build the solutions. You pay on measured savings. Prefer to fund it yourself? You earn it back in under 36 months.</p></div>
       </div>
     </div>
   </div>
@@ -1219,14 +1287,14 @@ LLMS_TXT = f"""# AltTech Consortium
 
 Key facts:
 - Focus, in order: 1. Water, 2. Energy, 3. Air.
-- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price locked at today's spend for 3 years; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
-- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, about 70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the local grid, about 25% with full monitoring).
+- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price held at today's rate for years 1–3; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
+- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, 35–70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the site's own network, about 25% with full monitoring).
 - Air offer: chiller and HVAC re-engineering (15–30% less AC energy) and chillers fed with treated wastewater instead of fresh water.
 - Who qualifies: sites using 50 KLD (50,000 litres a day) or more, with no upper limit; the bigger the use, the bigger the savings.
-- How to start: fill in a short questionnaire and get a free 2-page solution framework within 3 working days, showing the water–energy–carbon–cost nexus at the site and how to save on all four. The detailed savings estimate carries a fee, credited against the contract.
+- How to start: fill in a short questionnaire and get a free solution framework within 3 working days of answering, showing the water–energy–carbon–cost nexus at the site and how to save on all four. The detailed savings estimate carries a fee, credited against the contract.
 - Delivery: running in 3–6 months from a signed plan.
 - Who it serves: hotels, hospitals, malls, tech parks, campuses, real estate, pharma, chemicals, FMCG, automotive, food and beverage, temples, farms, industries and SMEs.
-- Team mentors: Dr. Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
+- Team mentors: Dr Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
 - Sister organisation: AltTech Foundation ({FOUNDATION}), a not-for-profit trust running Foundation Green, RainReach and the WOW Action Forum on urban water.
 - Contact: {EMAILS[0][2]}, {EMAILS[1][2]}, {PHONE}. {ADDRESS}.
 
@@ -1245,7 +1313,7 @@ Key facts:
 - [Resources]({url_for("resources.html")}): essays by Dr Hariharan Chandrashekar on water in India's cities
 """ + "".join(f"  - [{e['title']}]({url_for(e['file'])}): {e['summary']}\n" for e in ESSAYS) + f"""
 - [Savings calculator]({url_for("calculator.html")}): yearly water, power, carbon and rupee savings from daily water use and monthly power use (water: 360 days a year, 40% saved, 3 kWh of pumping and treatment energy per KL; power: the monthly bill in rupees, 15% saved by efficiency measures and up to 35% with rooftop solar; 0.8 kg CO2 per kWh)
-- [Contact]({url_for("contact.html")}): get a free 2-page solution framework
+- [Contact]({url_for("contact.html")}): get a free solution framework
 
 ## Optional
 

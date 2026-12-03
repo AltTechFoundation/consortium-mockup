@@ -34,12 +34,12 @@
 <div class="mock-bar">Design mockup · not the live AltTech Consortium website</div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium"></a>
+    <a class="brand" href="index.html" aria-label="AltTech Consortium, home"><img src="assets/logo-white.png" alt="AltTech Consortium" width="489" height="155"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
-    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><div class="dd">
+    <nav class="nav-links" id="nav-links" aria-label="Main"><a href="about.html">About us</a><div class="dd">
         <a class="dd-link" href="solutions.html">Solutions</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-solutions" aria-label="Show the four solutions"><i aria-hidden="true"></i></button>
-        <div class="dd-panel" id="dd-solutions"><a href="water.html"><b>Water · A2W</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
-      </div><a href="sectors.html" aria-current="page">Who we work with</a><a href="how-it-works.html">How it works</a><a href="give-back.html">We give back</a><a href="resources.html">Resources</a><a href="contact.html">Contact us</a></nav>
+        <div class="dd-panel" id="dd-solutions"><a href="water.html"><b>Water · A2W Assured Water</b><span>Zero-capital water, yours in 5 years</span></a><a href="solar.html"><b>Energy · Solar + efficiency</b><span>Use less, make your own</span></a><a href="monitoring.html"><b>Energy · Power &amp; monitoring</b><span>Fix losses, meter every asset</span></a><a href="cooling.html"><b>Air · Cooling &amp; air</b><span>Cleaner air, 15–30% less AC energy</span></a><a class="dd-all" href="solutions.html">All solutions →</a></div>
+      </div><a href="sectors.html" aria-current="page">Who we work with</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact us</a><a class="btn btn-sun nav-drawer-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a></nav>
     <a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" aria-label="Get your free solution framework (opens in a new tab)" target="_blank" rel="noopener">Free solution framework</a>
   </div>
 </header>
@@ -81,40 +81,49 @@
   </div>
 </section>
 
-<section class="calc-band" data-calc id="s-savings-calculator">
+<section class="calc-band" data-calc id="s-calculator">
   <div class="wrap">
     <div class="calc-copy">
-      <p class="eyebrow">Savings calculator</p>
       <h2>See it for your building.</h2>
       <p class="calc-lead">Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.</p>
     </div>
     <div class="calc-box">
       <div class="calc-inputs">
-        <div><label><span>Water you use a day</span><input data-in="w" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="e.g. 100" aria-describedby="hint-w"><em>KLD</em></label><small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small></div>
-        <div><label><span>Your power bill a month</span><input data-in="e" type="number" inputmode="decimal" min="0" max="500000000" step="any" placeholder="e.g. 500000" aria-describedby="hint-e"><em>₹</em></label><small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small></div>
+        <div class="calc-field">
+          <label for="band-w">Water you use a day</label>
+          <div class="calc-input"><input id="band-w" data-in="w" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100" aria-describedby="hint-w note-w"><em>KLD</em></div>
+          <small class="calc-hint" id="hint-w" data-hint="w">1 KLD = 1,000 litres a day</small>
+        </div>
+        <div class="calc-field">
+          <label for="band-e">Your power bill a month</label>
+          <div class="calc-input has-pre"><em class="pre">₹</em><input id="band-e" data-in="e" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5,00,000" aria-describedby="hint-e"></div>
+          <small class="calc-hint" id="hint-e" data-hint="e">The total on your monthly power bill</small>
+        </div>
       </div>
+      <p class="calc-live" aria-hidden="true">You could save <b data-out="money">–</b> a year</p>
+      <p class="calc-note" id="note-w" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.</p>
       <div class="calc-results">
         <div class="calc-big"><span>You could save, every year</span><b data-out="money">–</b></div>
         <div><span>Water saved</span><b data-out="waterSaved">–</b></div>
-        <div><span>Power saved</span><b data-out="powerMoney">–</b></div>
-        <div><span>Carbon avoided</span><b data-out="co2">–</b></div>
+        <div><span>Power saved (efficiency + some solar)</span><b data-out="powerMoney">–</b></div>
+        <div><span>CO₂ avoided a year</span><b data-out="co2">–</b></div>
       </div>
-      <p class="calc-note" data-note hidden>We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.</p>
+      <p class="calc-why">Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.</p>
       <p class="sr-only" aria-live="polite" data-say></p>
-      <div class="calc-actions"><a class="btn btn-ink" data-more href="calculator.html#calc">Open the full calculator →</a><a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework<span class="sr-only"> (opens in a new tab)</span></a></div>
-      <small>Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.</small>
+      <div class="calc-actions"><a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a><a class="text-link" data-more href="calculator.html#calc">Open the full calculator</a></div>
+      <small>We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see <a href="solar.html">Solar</a>. Change the rates in the full calculator.</small>
     </div>
   </div>
 </section>
 <section class="bg-sky" id="s-and-many-more">
   <div class="wrap">
-    <div class=""><p class="eyebrow">And many more</p><h2>If it uses a lot, we'll cut what it costs.</h2></div>
+    <div><h2>If it uses a lot, we'll cut what it costs.</h2></div>
     <div class="sectors plain" id="more"><span>Real estate</span><span>Pharma</span><span>Chemicals</span><span>FMCG</span><span>Automotive</span><span>Food &amp; beverage</span><span>Temples</span><span>Farms</span><span>Civil engineering</span></div>
   </div>
 </section>
 <section class="strip strip-teal">
   <div class="wrap">
-    <p class="strip-line">See it for your building.<span class="strip-sub">A quick questionnaire, and we'll show you where your building is losing money.</span></p>
+    <p class="strip-line">Your building, your numbers.<span class="strip-sub">A <a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">quick questionnaire<span class="sr-only"> (opens in a new tab)</span></a>, and we'll show you where your building is losing money.</span></p>
     <a class="btn btn-sun" href="https://docs.google.com/forms/d/e/1FAIpQLSen7A09bEcDXvHorxj-HUjFCj4w2Y9hyWFA2VwX17gultSYMg/viewform" target="_blank" rel="noopener">Get your free solution framework →<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </section>
@@ -123,15 +132,15 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium">
+        <img class="foot-logo" src="assets/logo-white.png" alt="AltTech Consortium" width="489" height="155" loading="lazy">
         <p>AltTech Consortium designs, funds, builds and runs green technologies for buildings in India: Net Zero Water, Net Zero Energy and cleaner air.</p>
         <p>Sister organisation of <a href="https://alttech.foundation/" target="_blank" rel="noopener" class="u">AltTech Foundation ↗</a></p>
       </div>
-      <div><h4>Solutions</h4><ul>
+      <div><h2 class="foot-h">Solutions</h2><ul>
         <li><a href="water.html">Water (A2W)</a></li><li><a href="solar.html">Solar + efficiency</a></li><li><a href="monitoring.html">Power &amp; monitoring</a></li><li><a href="cooling.html">Cooling &amp; air</a></li></ul></div>
-      <div><h4>Company</h4><ul>
+      <div><h2 class="foot-h">Company</h2><ul>
         <li><a href="about.html">About us</a></li><li><a href="sectors.html">Who we work with</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="give-back.html">We give back</a></li><li><a href="resources.html">Resources</a></li><li><a href="calculator.html">Savings calculator</a></li><li><a href="contact.html">Contact us</a></li><li><a href="https://alttech.foundation/" target="_blank" rel="noopener">AltTech Foundation ↗</a></li></ul></div>
-      <div><h4>Contact</h4>
+      <div><h2 class="foot-h">Contact</h2>
         <p><a href="mailto:rangarajan@alttech.foundation">rangarajan@alttech.foundation</a></p><p><a href="mailto:surabhi.jha@alttech.foundation">surabhi.jha@alttech.foundation</a></p>
         <p><a href="tel:+919845450543">+91 98454 50543</a></p>
         <p>252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka 560094</p></div>

@@ -51,6 +51,10 @@ INDEXABLE = False
 # site (no mockup labels, indexing on, redirects for the old site's addresses) to LAUNCH_OUT.
 LAUNCH = False
 LAUNCH_OUT = os.path.join(os.path.expanduser("~"), "Projects", "consortium-launch")
+# Launch preview: `python3 _build/build.py --preview` writes the launch copy, hidden from
+# search engines, for review at alttechfoundation.github.io/consortium-launch-preview/.
+PREVIEW = False
+PREVIEW_OUT = os.path.join(os.path.expanduser("~"), "Projects", "consortium-launch-preview")
 ESSAYS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json")))
 
 KEYWORDS = ["Net Zero Water", "Net Zero Water India", "Net Zero Energy", "Watergy",
@@ -1164,7 +1168,7 @@ def build():
               "The site has been rebuilt, so some old links no longer work. Everything is still here.",
               [("Go to the home page", "index.html", "btn-sun"), ("See our solutions", "solutions.html", "btn-line")], slim=True)
          + strip("strip-sun", "Looking for something specific?", "Ask us and we'll point you to it.", "Talk to us →", "contact.html"),
-         base="/" if LAUNCH else "/consortium-mockup/")
+         base="/consortium-launch-preview/" if PREVIEW else "/" if LAUNCH else "/consortium-mockup/")
 
     # ---------------------------------------------------------- CALCULATOR
     def row(label, key, cls=""):
@@ -1412,7 +1416,7 @@ def write_crawler_files():
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(("User-agent: *\nAllow: /\n\n# AI assistants: a short summary is at /llms.txt, the full text at /llms-full.txt, a fact guide at /ai-guide.md\n"
-                 if INDEXABLE else "# Design mockup: not for search engines. The real site will allow crawling.\nUser-agent: *\nDisallow: /\n")
+                 if INDEXABLE else ("# Launch preview" if PREVIEW else "# Design mockup") + ": not for search engines. The real site will allow crawling.\nUser-agent: *\nDisallow: /\n")
                 + f"\nSitemap: {SITE}sitemap.xml\n")
 
 
@@ -1501,9 +1505,24 @@ if __name__ == "__main__":
     import sys
     if "--launch" in sys.argv:
         LAUNCH, INDEXABLE, OUT = True, True, LAUNCH_OUT
+    if "--preview" in sys.argv:
+        LAUNCH, PREVIEW, INDEXABLE, OUT = True, True, False, PREVIEW_OUT
+        os.makedirs(OUT, exist_ok=True)
     build()
     write_crawler_files()
     if LAUNCH:
         write_ai_guide()
+    if PREVIEW:  # site files only: no deploy script, and no redirects to the old live site
+        import shutil
+        shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "favicon.ico"), OUT)
+        for junk in ("cases/villa-enclave-plant.jpg", "cases/villa-enclave-water.jpg"):
+            if os.path.exists(os.path.join(OUT, "assets", junk)):
+                os.remove(os.path.join(OUT, "assets", junk))
+        with open(os.path.join(OUT, "README.md"), "w") as f:
+            f.write("# AltTech Consortium: launch preview\n\nThe launch-ready site, for review before it goes live at www.alttechconsortium.in. Hidden from search engines.\nDo not edit by hand: it is built from consortium-mockup with `python3 _build/build.py --preview`.\n")
+        with open(os.path.join(OUT, "_config.yml"), "w") as f:
+            f.write("# GitHub Pages: publish the site files only\nexclude:\n  - README.md\n")
+    elif LAUNCH:
         write_launch_extras()
     print("Built", sorted(f for f in os.listdir(OUT) if f.endswith(".html")))

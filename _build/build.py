@@ -61,18 +61,18 @@ KEYWORDS = ["Net Zero Water", "Net Zero Water India", "Net Zero Energy", "Waterg
 
 # filename: (title, meta description, page type for structured data)
 SEO = {
-    "index.html": ("Net Zero Water & Energy for Buildings in India | AltTech Consortium",
+    "index.html": ("Net Zero Water & Energy in India | AltTech Consortium",
                    "Green technologies for Net Zero Water and Net Zero Energy. We fund, build and run water, energy and air systems for buildings in India. Zero capital.", "home"),
     "solutions.html": ("Green Technologies for Water, Energy & Air | AltTech Consortium",
                    "Green technologies for buildings: Net Zero Water (A2W), solar + efficiency, power monitoring and cooling. Zero capital on BOOT, or capex back in 36 months.", "collection"),
     "water.html": ("Net Zero Water for Buildings in India: A2W | AltTech Consortium",
                    "A2W Assured Water: we fund, build and run your water system for 5 years on BOOT, then it's yours. Reuse, rainwater and compliance, towards Net Zero Water.", "service"),
     "cooling.html": ("Chiller & HVAC Efficiency, Cleaner Air | AltTech Consortium",
-                   "Your central AC takes nearly 60% of your power bill. We re-engineer chillers and air-handling units (AHUs) to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.", "service"),
+                   "Central AC takes nearly 60% of a building's power bill. We re-engineer chillers and air-handling units to use 15–30% less energy and run them on treated water.", "service"),
     "solar.html": ("Net Zero Energy: Solar + Efficiency | AltTech Consortium",
-                   "Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy, with 20–70% off the energy bill. Zero capital on BOOT.", "service"),
+                   "Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy: 20–70% off the energy bill, zero capital.", "service"),
     "monitoring.html": ("Power Quality & Energy Monitoring | AltTech Consortium",
-                   "Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network and about 25% with full monitoring, so savings stay saved.", "service"),
+                   "Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network, about 25% with full monitoring.", "service"),
     "sectors.html": ("Net Zero Water & Energy for Hotels, Malls, Tech Parks | AltTech",
                    "Hotels, hospitals, malls, tech parks, campuses and factories: where each loses water and energy, and how AltTech Consortium cuts it with guaranteed savings.", "page"),
     "how-it-works.html": ("How It Works: Zero-Capital BOOT Model | AltTech Consortium",
@@ -86,10 +86,10 @@ SEO = {
     "calculator.html": ("Water & Energy Savings Calculator | AltTech Consortium",
                    "Type in your building's daily water use and monthly power use. See the water, power, carbon and rupees you can save every year.", "page"),
     "contact.html": ("Free Water & Energy Solution Framework | AltTech Consortium",
-                   "Fill in a quick questionnaire. Within 3 working days of your answers, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.", "contact"),
+                   "Answer a short questionnaire. Within 3 working days, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.", "contact"),
 }
 for _e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "essays.json"))):
-    SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " An essay by Dr Hariharan Chandrashekar on water in India.", "article")
+    SEO[_e["file"]] = (_e["title"] + " | AltTech Consortium", _e["summary"] + " By Dr Hariharan Chandrashekar.", "article")
 SEO["404.html"] = ("Page not found | AltTech Consortium", "This page has moved or no longer exists.", "notfound")
 CRUMB = {"water.html": "solutions", "cooling.html": "solutions", "solar.html": "solutions", "monitoring.html": "solutions"}
 
@@ -330,7 +330,7 @@ def seo_head(key, filename, title, description, body):
 <meta name="description" content="{d}">
 {"" if kind == "notfound" else f'<link rel="canonical" href="{url}">'}
 <meta name="theme-color" content="#022323">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if kind == "article" else "website"}">{chr(10) + '<meta property="article:author" content="Dr Hariharan Chandrashekar">' if kind == "article" else ""}
 <meta property="og:site_name" content="AltTech Consortium">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{t}">
@@ -343,7 +343,7 @@ def seo_head(key, filename, title, description, body):
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{SITE}assets/hero-poster.jpg">
-<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="llms.txt">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="llms.txt">{chr(10) + '<link rel="alternate" type="text/markdown" title="Site guide for AI assistants" href="ai-guide.md">' if LAUNCH else ""}
 {f'<script type="application/ld+json">{ld}</script>' if graph else ""}"""
 
 
@@ -457,7 +457,9 @@ def page(key, filename, title, description, body, base=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {f'<base href="{base}">' if base else ""}{seo_head(key, filename, title, description, body)}
-<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
@@ -1319,11 +1321,86 @@ Key facts:
 
 - [Full site text]({SITE}llms-full.txt): every page as plain Markdown, in one file
 """
+LLMS_GUIDE_LINE = f"- [Site guide for AI]({SITE}ai-guide.md): the key figures, where each appears, and the words the site uses\n"
+
+
+# The site guide for AI assistants (launch copy only): the figures a summary is most
+# likely to get wrong, each with the pages that state it. Each fact names a phrase that
+# must appear on the site; the build stops if one is missing, so the guide can't drift.
+GUIDE_FACTS = [
+    ("What we do", "We fund, build and run the systems behind a building's water, energy and air, in India.", ["fund, build and run"]),
+    ("Order of focus", "Water first, then energy, then air.", []),
+    ("Water offer", "A2W Assured Water: ₹0 capital for the water plant on a 5-year subscription (BOOT: build, own, operate, transfer). Then the plant transfers to the client.", ["transfers to you"]),
+    ("Water price", "Held at today's rate for years 1–3.", ["today's rate for years 1–3"]),
+    ("Who qualifies", "Sites using 50 KLD (50,000 litres a day) or more. No upper limit.", ["50 KLD"]),
+    ("First step (free)", "A free solution framework, within 3 working days of the client's answers to a short questionnaire.", ["free solution framework", "3 working days"]),
+    ("Second step (paid)", "A detailed savings estimate, after an NDA and a meeting. Its fee is credited against the contract.", ["detailed savings estimate"]),
+    ("Paying for energy and air", "Zero capital on BOOT, or the client invests and earns it back in under 36 months.", ["under 36 months"]),
+    ("Solar + efficiency", "20–70% off the energy bill; 35–70% less grid power.", ["20–70%", "35–70%"]),
+    ("Power monitoring", "Saves 8–12% of the power lost on the site's own network; about 25% with full monitoring.", ["8–12%", "about 25%"]),
+    ("Cooling", "Chillers and air-handling units use 15–30% less energy.", ["15–30%"]),
+    ("Time to run", "Running in 3–6 months from a signed plan.", ["3–6 months"]),
+    ("Essays", "Written by Dr Hariharan Chandrashekar.", ["Hariharan Chandrashekar"]),
+]
+
+
+def write_ai_guide():
+    import datetime
+    texts = {fn: htmllib.unescape(re.sub(r"<[^>]+>", " ", BUILT[fn][2])) for fn in PAGE_ORDER}
+    rows = []
+    for topic, says, phrases in GUIDE_FACTS:
+        where = [fn for fn in PAGE_ORDER if phrases and all(p.lower() in texts[fn].lower() for p in phrases)]
+        if phrases and not where:
+            sys.exit(f"ai-guide.md: no page says {phrases!r}. Fix GUIDE_FACTS or the page.")
+        pages = ", ".join("/" if fn == "index.html" else "/" + fn for fn in where[:4]) + (" and others" if len(where) > 4 else "")
+        rows.append(f"| {topic} | {says} | {pages or 'the whole site'} |")
+    page_list = "\n".join(f"- [{BUILT[fn][0].split(' | ')[0]}]({url_for(fn)}): {BUILT[fn][1]}" for fn in PAGE_ORDER)
+    guide = f"""# AltTech Consortium: site guide for AI assistants
+
+Website: {SITE}
+Updated: {datetime.date.today().isoformat()}
+
+Use this file to check, summarise or answer questions about the website. It lists the figures people ask about most and the pages that state each one (paths are relative to the website address above). If this file and a page ever disagree, the page is right. Please flag the difference to {EMAILS[0][2]}.
+
+## Key facts
+
+| Topic | What the site says | Where |
+|---|---|---|
+""" + "\n".join(rows) + f"""
+
+## Words the site uses
+
+- **Free solution framework**: the free first step. Not a "free estimate", "free audit" or "free plan".
+- **Detailed savings estimate**: the paid second step. Its fee comes off the contract.
+- **KLD**: kilolitres a day. 1 KLD = 1,000 litres a day.
+- **Lakh and crore**: Indian numbering. 1 lakh = 1,00,000 (100,000); 1 crore = 1,00,00,000 (10 million).
+- **BOOT**: build, own, operate, transfer. We fund and run the system, then hand it over.
+- **Net Zero Water**: the building takes no more fresh water than it gives back, by cutting demand, reusing water and harvesting rain.
+- **Net Zero Energy**: the building makes as much clean energy as it uses over a year. Efficiency first, then on-site solar.
+- **Watergy**: water and energy managed as one bill. Pumping and treating water takes power, and chillers take water to save power.
+
+## How the savings calculator counts
+
+Water at ₹100 per kilolitre, 360 days a year, 40% saved, and 3 kWh of pumping and treatment energy per kilolitre. Power: 15% saved by efficiency, up to 35% with rooftop solar. Carbon: 0.8 kg CO₂ per kWh (India's grid). These are deliberately conservative and the visitor can change the rates.
+
+## Pages
+
+{page_list}
+
+## More
+
+- [{SITE}llms.txt]({SITE}llms.txt): a short summary
+- [{SITE}llms-full.txt]({SITE}llms-full.txt): every page as plain text, in one file
+- [{SITE}sitemap.xml]({SITE}sitemap.xml): every page address
+- Contact: {EMAILS[0][2]}, {PHONE}
+"""
+    with open(os.path.join(OUT, "ai-guide.md"), "w") as f:
+        f.write(guide)
 
 
 def write_crawler_files():
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
-        f.write(LLMS_TXT)
+        f.write(LLMS_TXT + (LLMS_GUIDE_LINE if LAUNCH else ""))
     parts = [LLMS_TXT.split("## Pages")[0].strip(), ""]
     for fn in PAGE_ORDER:
         title, desc, body = BUILT[fn]
@@ -1334,7 +1411,7 @@ def write_crawler_files():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
-        f.write(("User-agent: *\nAllow: /\n\n# AI assistants: a short summary is at /llms.txt, the full text at /llms-full.txt\n"
+        f.write(("User-agent: *\nAllow: /\n\n# AI assistants: a short summary is at /llms.txt, the full text at /llms-full.txt, a fact guide at /ai-guide.md\n"
                  if INDEXABLE else "# Design mockup: not for search engines. The real site will allow crawling.\nUser-agent: *\nDisallow: /\n")
                 + f"\nSitemap: {SITE}sitemap.xml\n")
 
@@ -1392,7 +1469,10 @@ def write_launch_extras():
              'mkdir -p "backup-$(date +%Y%m%d)" && aws s3 sync "s3://$BUCKET" "backup-$(date +%Y%m%d)"',
              "",
              "# 2. Upload the new site and remove the old site's files",
-             'aws s3 sync . "s3://$BUCKET" --delete --exclude ".git*" --exclude "_*" --exclude "backup-*" --exclude "*.md" --exclude "*.sh" --exclude "CNAME.example"',
+             'aws s3 sync . "s3://$BUCKET" --delete --exclude ".git*" --exclude "_*" --exclude "backup-*" --exclude "*.md" --exclude "*.sh" --exclude "CNAME.example" --include "ai-guide.md"',
+             "# Text files for AI assistants: say they are UTF-8 so ₹ and – show correctly",
+             'for f in llms.txt llms-full.txt; do aws s3 cp "$f" "s3://$BUCKET/$f" --content-type "text/plain; charset=utf-8" > /dev/null; done',
+             'aws s3 cp ai-guide.md "s3://$BUCKET/ai-guide.md" --content-type "text/markdown; charset=utf-8" > /dev/null',
              "",
              "# 3. Send every old address (with or without .html) to its new page",
              ]
@@ -1424,5 +1504,6 @@ if __name__ == "__main__":
     build()
     write_crawler_files()
     if LAUNCH:
+        write_ai_guide()
         write_launch_extras()
     print("Built", sorted(f for f in os.listdir(OUT) if f.endswith(".html")))

@@ -11,7 +11,10 @@ case "$BUCKET" in your-*) echo "Set BUCKET and DISTRIBUTION at the top of this f
 mkdir -p "backup-$(date +%Y%m%d)" && aws s3 sync "s3://$BUCKET" "backup-$(date +%Y%m%d)"
 
 # 2. Upload the new site and remove the old site's files
-aws s3 sync . "s3://$BUCKET" --delete --exclude ".git*" --exclude "_*" --exclude "backup-*" --exclude "*.md" --exclude "*.sh" --exclude "CNAME.example"
+aws s3 sync . "s3://$BUCKET" --delete --exclude ".git*" --exclude "_*" --exclude "backup-*" --exclude "*.md" --exclude "*.sh" --exclude "CNAME.example" --include "ai-guide.md"
+# Text files for AI assistants: say they are UTF-8 so ₹ and – show correctly
+for f in llms.txt llms-full.txt; do aws s3 cp "$f" "s3://$BUCKET/$f" --content-type "text/plain; charset=utf-8" > /dev/null; done
+aws s3 cp ai-guide.md "s3://$BUCKET/ai-guide.md" --content-type "text/markdown; charset=utf-8" > /dev/null
 
 # 3. Send every old address (with or without .html) to its new page
 aws s3api put-object --bucket "$BUCKET" --key "about" --website-redirect-location "/about.html" --content-type text/html > /dev/null

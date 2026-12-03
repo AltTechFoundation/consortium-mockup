@@ -38,3 +38,4 @@ Key facts:
 ## Optional
 
 - [Full site text](https://www.alttechconsortium.in/llms-full.txt): every page as plain Markdown, in one file
+- [Site guide for AI](https://www.alttechconsortium.in/ai-guide.md): the key figures, where each appears, and the words the site uses

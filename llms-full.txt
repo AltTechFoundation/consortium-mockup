@@ -17,7 +17,7 @@ Key facts:
 
 ---
 
-# Net Zero Water & Energy for Buildings in India
+# Net Zero Water & Energy in India
 URL: https://www.alttechconsortium.in/
 
 Green technologies for Net Zero Water and Net Zero Energy. We fund, build and run water, energy and air systems for buildings in India. Zero capital.
@@ -533,7 +533,7 @@ Stop carrying your water system. Hand it to a partner who funds it, runs it and 
 # Net Zero Energy: Solar + Efficiency
 URL: https://www.alttechconsortium.in/solar.html
 
-Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy, with 20–70% off the energy bill. Zero capital on BOOT.
+Cut waste first, then make your own power. Efficiency plus on-site solar takes buildings towards Net Zero Energy: 20–70% off the energy bill, zero capital.
 
 Solar + efficiency
 
@@ -644,7 +644,7 @@ Stop paying for power you waste.Fill in the questionnaire. We'll show you the ri
 # Power Quality & Energy Monitoring
 URL: https://www.alttechconsortium.in/monitoring.html
 
-Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network and about 25% with full monitoring, so savings stay saved.
+Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network, about 25% with full monitoring.
 
 Power & monitoring
 
@@ -755,7 +755,7 @@ What you measure, you manage.Fill in the questionnaire. We'll find the hidden lo
 # Chiller & HVAC Efficiency, Cleaner Air
 URL: https://www.alttechconsortium.in/cooling.html
 
-Your central AC takes nearly 60% of your power bill. We re-engineer chillers and air-handling units (AHUs) to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.
+Central AC takes nearly 60% of a building's power bill. We re-engineer chillers and air-handling units to use 15–30% less energy and run them on treated water.
 
 Cooling & air
 
@@ -1290,7 +1290,7 @@ CO₂ avoided a year –
 # Free Water & Energy Solution Framework
 URL: https://www.alttechconsortium.in/contact.html
 
-Fill in a quick questionnaire. Within 3 working days of your answers, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.
+Answer a short questionnaire. Within 3 working days, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.
 
 Contact
 
@@ -1333,7 +1333,7 @@ AltTech Consortium, 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka
 # Should water be used just once?
 URL: https://www.alttechconsortium.in/essay-water-used-once.html
 
-Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists. An essay by Dr Hariharan Chandrashekar on water in India.
+Cities treat fresh water as single-use. The technology to turn used water into drinking water already exists. By Dr Hariharan Chandrashekar.
 
 Essay
 
@@ -1365,7 +1365,7 @@ Turn the idea into savings.A quick questionnaire, and we'll show you what your b
 # What water fix do you have at your office?
 URL: https://www.alttechconsortium.in/essay-office-water-fix.html
 
-When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed? An essay by Dr Hariharan Chandrashekar on water in India.
+When a company says it needs 1 lakh litres a day, how much is waste, how much is habit, and how much can be fixed? By Dr Hariharan Chandrashekar.
 
 Essay
 
@@ -1405,7 +1405,7 @@ Turn the idea into savings.A quick questionnaire, and we'll show you what your b
 # Water woes of India's cities
 URL: https://www.alttechconsortium.in/essay-water-woes-india-cities.html
 
-A long look at how India's cities got here, and what has to change. An essay by Dr Hariharan Chandrashekar on water in India.
+A long look at how India's cities got here, and what has to change. By Dr Hariharan Chandrashekar.
 
 Essay
 

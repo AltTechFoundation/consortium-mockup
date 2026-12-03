@@ -4,14 +4,14 @@
 
 Key facts:
 - Focus, in order: 1. Water, 2. Energy, 3. Air.
-- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price locked at today's spend for 3 years; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
-- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, about 70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the local grid, about 25% with full monitoring).
+- Water offer (A2W Assured Water): ₹0 upfront capital; 5-year BOOT contract, then the plant transfers to the client; water price held at today's rate for years 1–3; volume and quality guaranteed; all water compliance handled (groundwater NOC, pollution-control consents, IS 10500:2012 drinking water, BRSR reporting). For sites using more than 50,000 litres (50 KLD) a day.
+- Energy offers: efficiency plus on-site solar (20–70% off the energy bill, 35–70% less grid power in hybrid mode); power-quality monitoring and asset metering (8–12% saved on the site's own network, about 25% with full monitoring).
 - Air offer: chiller and HVAC re-engineering (15–30% less AC energy) and chillers fed with treated wastewater instead of fresh water.
 - Who qualifies: sites using 50 KLD (50,000 litres a day) or more, with no upper limit; the bigger the use, the bigger the savings.
-- How to start: fill in a short questionnaire and get a free 2-page solution framework within 3 working days, showing the water–energy–carbon–cost nexus at the site and how to save on all four. The detailed savings estimate carries a fee, credited against the contract.
+- How to start: fill in a short questionnaire and get a free solution framework within 3 working days of answering, showing the water–energy–carbon–cost nexus at the site and how to save on all four. The detailed savings estimate carries a fee, credited against the contract.
 - Delivery: running in 3–6 months from a signed plan.
 - Who it serves: hotels, hospitals, malls, tech parks, campuses, real estate, pharma, chemicals, FMCG, automotive, food and beverage, temples, farms, industries and SMEs.
-- Team mentors: Dr. Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
+- Team mentors: Dr Hariharan Chandrashekar (30+ years on zero-energy buildings) and U V Krishna Mohan Rao (3,000+ energy audits, 200M+ sq ft of sustainability consulting).
 - Sister organisation: AltTech Foundation (https://alttech.foundation/), a not-for-profit trust running Foundation Green, RainReach and the WOW Action Forum on urban water.
 - Contact: rangarajan@alttech.foundation, surabhi.jha@alttech.foundation, +91 98454 50543. 252, 2nd Main, 5th Cross, RMV II Stage, Bengaluru, Karnataka 560094.
 
@@ -22,31 +22,19 @@ URL: https://www.alttechconsortium.in/
 
 Green technologies for Net Zero Water and Net Zero Energy. We fund, build and run water, energy and air systems for buildings in India. Zero capital.
 
-Pause film
-
-For hotels, hospitals, malls and tech parks in India
-
 ## Assured water. Zero capital. Lower bills.
 
 We fund, build and run the systems behind your building's water, energy and air. You keep your capital. We guarantee the savings.
 
+Your free solution framework arrives within 3 working days of your answers.
+
 - ₹0: Capital for your water plant
-- 3 yrs: Water price locked at what you pay today
-- 5 yrs: Then the plant transfers to you
-
-Already working Figures to update
-
-36 crore Litres a year saved by 9 client companies
-
-2 High-rise enclaves designed for zero water import
-
-3,000+ Energy audits led by our team
-
-The problem
+- 5 yrs: A 5-year subscription; then the plant transfers to you
+- 3 yrs: Water price held at today's rate for years 1–3
 
 ### Your focus is business. We'll take care of water.
 
-₹40–60 Lakhs a year What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.
+₹40–60 Lakhs a year What a site using 1 lakh litres a day spends on water at tanker rates of ₹110–170 a kilolitre.
 
 #### Water arrives by tanker
 Each tanker costs ₹1,000–3,000, and the borewell goes deeper every year.
@@ -60,69 +48,8 @@ You pay ₹8–14 a unit, and the central AC alone takes nearly 60% of the bill.
 #### Air costs more than it should
 Chillers drink lakhs of litres and burn power to keep your air cool and clean.
 
-Savings calculator
-
-### See what you'll save, in ten seconds.
-
-Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
-
-Water you use a day KLD1 KLD = 1,000 litres a day
-
-Your power bill a month ₹The total on your monthly power bill
-
-You could save, every year –
-
-Water saved –
-
-Power saved –
-
-Carbon avoided –
-
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
-
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
-
-What we do
-
-### Water. Energy. Air.
-Four offers across the three things every building runs on. Each one funded by us, built by us and measured every day.
-
-Water · A2W Assured Water:₹0 Capital · 5-year BOOT
-
-#### Water
-We fund, build, own and run your water system for five years. Then the plant is yours.
-
-- ₹0 upfront capital
-- Price locked for 3 years
-- Volume and quality guaranteed
-- All water compliance handled
-- The plant transfers to you after year 5
-
-Energy · Solar + efficiency:~70% Less grid power
-
-#### Solar + efficiency
-Cut waste first, then make your own power. You produce what you consume.
-
-Energy · Power & monitoring:8–12% Saved on your local grid
-
-#### Power & monitoring
-Fix power quality at the transformer and meter every asset, so savings stay saved.
-
-Air · Cooling & air:15–30% Off your AC energy
-
-#### Cooling & air
-We re-engineer central AC and chiller plants, and feed them treated water instead of fresh.
-
-Not sure?:
-
-#### Start with your bills
-
-Fill in a quick questionnaire. We'll tell you which of these pays back first.
-
-Green technologies, explained
-
-### Net Zero Water. Net Zero Energy. Watergy.
-Three ideas behind everything we build.
+### Three ideas behind everything we build.
+Net Zero Water, Net Zero Energy and Watergy, in plain words.
 
 - Net Zero Water: Your building takes no more fresh water than it gives back. We get there by cutting demand, reusing every litre we can and harvesting rain.
 
@@ -130,21 +57,143 @@ Three ideas behind everything we build.
 
 - Watergy: Water and energy are one bill. Pumping and treating water takes power, and chillers take water to save power. We manage both together.
 
-Who we work with
+### Water. Energy. Air.
+Four offers across the three things every building runs on. Each one funded by us, built by us and measured every day.
+
+Water:₹0 Upfront capital
+
+#### A2W Assured Water
+On a 5-year BOOT contract (build, own, operate, transfer), we fund, build and run your water system. Then the plant is yours.
+
+- Volume and quality guaranteed
+- All water compliance handled
+
+- Day 1 ₹0 capital. We build and run it.
+- Years 1–3 Your water price stays at what you pay today.
+- Year 5 The plant transfers to you.
+
+Energy:35–70% Less grid power
+
+#### Solar + efficiency
+Cut waste first, then make your own power. You produce what you consume.
+
+Energy:8–12% Less power lost on your own network
+
+#### Power & monitoring
+Fix power quality at the transformer and meter every asset, so savings stay saved.
+
+Air:15–30% Off your AC energy
+
+#### Cooling & air
+We re-engineer central AC and chiller plants, and feed them treated water instead of fresh.
+
+#### Start with your bills
+
+Put in your daily water use and monthly power bill. See what each could save.
+
+Energy and air: zero capital on BOOT, or invest and earn it back in under 36 months.
+
+### See what your site could save.
+
+Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
+
+Water you use a day
+KLD
+
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
+
+You could save, every year –
+
+Water saved –
+
+Power saved (efficiency + some solar) –
+
+CO₂ avoided a year –
+
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
+
+Open the full calculator
+
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
+
+### Trusted by
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+### Sites already saving.
+Four of the sites we've worked on, from a hotel campus to a golf course.
+
+5.1 crore litres a year from low-carbon sources
+
+#### A hotel campus, Chennai
+4,200 tonnes of CO₂ avoided from 2023 to 2030.
+
+₹1.6 crore saved a year
+
+#### A 515-villa enclave, Bengaluru
+Every year we harvest 2.5 crore litres of surface water, draw 1.5 crore from shallow wells, and treat and reuse 7.5 crore.
+
+₹70 lakh saved a year, on an ₹88 lakh water bill
+
+#### A glass manufacturing unit, Hyderabad
+We source and reuse 5 crore litres a year across the 32-acre campus.
+
+500 KLD of water saved, every day
+
+#### A golf club, Kolkata
+Our drainage and lake plan catches the course's own rain and surface water, so it stops pumping groundwater.
+
+Swipe to see all four sites →
+
+#### What “guaranteed” means
+
+- Your baseline is set by six months of digital metering.
+- Every kilolitre is metered and logged daily, signed by both sides.
+- On any day we fall short, we pay that day's tanker cost.
+- On capex, part of our fee waits until the savings show on your meters.
 
 ### Built for buildings that use a lot.
 Sites using 50 KLD (50,000 litres a day) or more, on borewells, tankers or a big AC plant. The bigger the use, the bigger the savings. We guarantee them.
 
-Get started
+### Hand us the plant room.
 
-### Your water. Our capital. Your bottom line.
-
-Hand us the plant room. We fund it, run it and answer for every litre and every unit saved.
+We fund it, run it and answer for every litre and every unit saved.
 
 - Fill in a quick questionnaire about your site.
-- Within 3 working days, get your free 2-page solution framework.
-- We meet under NDA and prepare your detailed estimate. Its fee comes off your contract.
-- We build in 3–6 months, then measure every litre and unit saved.
+- Within 3 working days of your answers, you get your free solution framework.
+- We meet under NDA and prepare a detailed savings estimate. Its fee comes off your contract.
+- We invest, design and build the solutions. You pay on measured savings. Prefer to fund it yourself? You earn it back in under 36 months.
 
 ---
 
@@ -159,66 +208,73 @@ Solutions
 
 Water. Energy. Air. Pay nothing upfront, or invest and get your money back in under 36 months.
 
-Four offers
-
 ### Every offer, one way of working.
 We design it, build it, run it and measure it. You choose who funds it.
 
-Water · A2W Assured Water:₹0 Capital · 5-year BOOT
+Water:₹0 Upfront capital
 
-#### Water
-We fund, build, own and run your water system for five years. Then the plant is yours.
+#### A2W Assured Water
+On a 5-year BOOT contract (build, own, operate, transfer), we fund, build and run your water system. Then the plant is yours.
 
-- ₹0 upfront capital
-- Price locked for 3 years
 - Volume and quality guaranteed
 - All water compliance handled
-- The plant transfers to you after year 5
 
-Energy · Solar + efficiency:~70% Less grid power
+- Day 1 ₹0 capital. We build and run it.
+- Years 1–3 Your water price stays at what you pay today.
+- Year 5 The plant transfers to you.
+
+Energy:35–70% Less grid power
 
 #### Solar + efficiency
 Cut waste first, then make your own power. You produce what you consume.
 
-Energy · Power & monitoring:8–12% Saved on your local grid
+Energy:8–12% Less power lost on your own network
 
 #### Power & monitoring
 Fix power quality at the transformer and meter every asset, so savings stay saved.
 
-Air · Cooling & air:15–30% Off your AC energy
+Air:15–30% Off your AC energy
 
 #### Cooling & air
 We re-engineer central AC and chiller plants, and feed them treated water instead of fresh.
 
-Not sure?:
-
 #### Start with your bills
 
-Fill in a quick questionnaire. We'll tell you which of these pays back first.
+Put in your daily water use and monthly power bill. See what each could save.
 
-Savings calculator
+Energy and air: zero capital on BOOT, or invest and earn it back in under 36 months.
 
-### See what you'll save, in ten seconds.
+### See what your site could save.
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-Two ways to pay
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### Our capital or yours.
 Every offer comes with a choice. Pay nothing upfront, or invest yourself and earn it back fast.
@@ -231,7 +287,7 @@ Option 1 · Subscription:
 We design, fund, build, own and run the system on a BOOT contract: build, own, operate, transfer. You pay a single fee.
 
 - Water: a 5-year BOOT, then the plant is yours
-- Water: you pay what you pay today, locked for 3 years
+- Water: your price is held at today's rate for years 1–3
 - Energy and air: the same BOOT model, with a contract term set for your site
 - Spares, repairs and maintenance are ours
 
@@ -247,15 +303,11 @@ Put in the capital yourself and we design, build and commission the system for y
 - Available for water, energy and air
 - Every saving measured, monitored and managed
 
-How we deliver
-
 ### Six stages. Your savings either way.
 
 Study your site → Design → Fund (ours or yours) → Build → Run & maintain → Measure every saving
 
 Existing building? Retrofit it. New project? Do it right the first time.
-
-What you can hold us to
 
 ### Five commitments.
 Whatever we build for you, these come with it.
@@ -285,12 +337,7 @@ Design, finance, build, run and maintain. One contract.
 #### Net Zero, step by step
 Water and energy plans built for your site, towards Net Zero.
 
-The guarantee, in plain words
-
 ### What “guaranteed” means.
-Four things you can take to your owner or CFO.
-
-Draft · confirm against contract terms
 
 #### Your numbers, verified
 We check your figures in the diagnostic, then confirm the baseline with six months of digital metering.
@@ -320,14 +367,12 @@ Water · A2W Assured Water
 We fund, build, own and run your water system for five years, and take your site towards Net Zero Water. Then it's yours.
 
 - ₹0: Upfront capital
-- 3 yrs: Price locked at what you pay today
 - 5 yrs: BOOT contract, then the plant transfers to you
-
-The problem
+- 3 yrs: Water price held at today's rate for years 1–3
 
 ### Managing water. Simplifying operations.
 
-₹40–60 Lakhs a year What a site using 1 lakh litres a day can spend on water, depending on how poor the source is.
+₹40–60 Lakhs a year What a site using 1 lakh litres a day spends on water at tanker rates of ₹110–170 a kilolitre.
 
 #### Tankers and deeper borewells
 Each tanker costs ₹1,000–3,000. The source gets worse every year.
@@ -341,31 +386,37 @@ A 10 lakh sq ft mall needs about 1.5 lakh litres a day just for its AC plant.
 #### Compliance is scattered
 Groundwater, pollution-control and drinking-water rules, all filed separately.
 
-Savings calculator
-
 ### What will your water save?
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-Using 50,000 litres a day or more?You qualify for A2W. Hand us the plant, the people and the paperwork.
-
-Our offer
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### We own the plant. You pay what you pay today.
 One partner, one contract, one invoice. At the end of year five, the plant is yours.
@@ -379,7 +430,7 @@ Design → Build → Operate → Maintain → Transfer
 
 - Prefer to own it now?: Capex option, paid back in under 36 months
 
-- You pay: What you pay today, locked for 3 years
+- You pay: Today's rate, held for years 1–3
 
 - We guarantee: Volume and quality, every day
 
@@ -400,9 +451,7 @@ End of year 5
 #### It becomes yours
 The plant transfers to you for a nominal price. Run it yourself, or renew our operations contract.
 
-Free, no obligation. Rough figures are fine. We reply within 3 working days.
-
-What we build in
+Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days.
 
 ### Every litre, used more than once.
 We match each source to its use, so you buy far less fresh water.
@@ -413,7 +462,7 @@ We match each source to its use, so you buy far less fresh water.
 
 - Use Kitchens, rooms, process
 
-- Recover Wastewater treated to tertiary grade
+- Recover Wastewater treated to tertiary grade (safe for flushing and gardens)
 
 - Reuse Flushing, gardens, chillers, then back to treat
 
@@ -431,8 +480,6 @@ Treated water feeds your AC plant, and the softener plant and its rock salt go.
 
 A2W is for sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-All water compliance, handled
-
 ### Audit-ready, every day.
 Permits stay in your name as occupier. We prepare, file, monitor and renew them.
 
@@ -448,12 +495,7 @@ Tested against IS 10500:2012 at an accredited lab, within acceptable limits.
 #### ESG reporting
 Water and energy data ready for BRSR, including kWh and CO₂ per kilolitre.
 
-The guarantee, in plain words
-
 ### What “guaranteed” means.
-Four things you can take to your owner or CFO.
-
-Draft · confirm against contract terms
 
 #### Your numbers, verified
 We check your figures in the diagnostic, then confirm the baseline with six months of digital metering.
@@ -467,13 +509,11 @@ On any day we fall short, we cover that day's tanker cost. Not you.
 #### On capex, we hold back our fee
 Part of what you pay us is held back until the savings show up on your meters.
 
-Questions
-
 ### Straight answers.
 The questions every facility head asks us first.
 
 **Q: What do I pay?**
-What you pay for water today, locked for three years. There's no upfront capital: we fund the design, build and commissioning.
+What you pay for water today, held at that rate for years 1–3. There's no upfront capital: we fund the design, build and commissioning.
 
 **Q: Is my site big enough?**
 A2W is for sites using 50,000 litres (50 KLD) of water a day or more, with no upper limit: hotels, hospitals, temples, campuses, factories and farms. The bigger the use, the bigger the savings.
@@ -483,8 +523,6 @@ The plant transfers to you for a nominal price. Run it yourself, or renew our op
 
 **Q: Whose name are the permits in?**
 Yours, as the occupier. We prepare, file, monitor and renew them, and keep you audit-ready.
-
-Water · A2W
 
 ### Your water. Our capital. Your plant in five years.
 
@@ -505,9 +543,7 @@ Solar pays off when you cut waste first. We get the mix right, so you produce mu
 
 - ₹8–14: What you pay per unit today
 - 20–70%: Off your energy bill
-- ~70%: Less grid power in hybrid mode
-
-The problem
+- 35–70%: Less grid power in hybrid mode
 
 ### Every unit costs more.
 
@@ -525,29 +561,37 @@ Panels on a wasteful building just power the waste.
 #### Coal you never see
 Much of your grid power still comes from imported coal.
 
-Savings calculator
-
 ### What will your power bill save?
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-What we do
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### Efficiency first. Then generation.
 The trick is the right combination. That's what we design.
@@ -578,11 +622,9 @@ Solar sized to your real load, not your wasteful one.
 Every day
 
 #### Run hybrid
-Together they cut your grid use by about 70%.
+Together they cut your grid use by 35–70%.
 
-Free, no obligation. Rough figures are fine. We reply within 3 working days.
-
-What you get
+Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days.
 
 ### Your bill. Your site. The planet.
 
@@ -595,14 +637,14 @@ Less exposure to tariff rises and grid shutdowns.
 #### The planet gets
 Less coal burnt and less land mined for it.
 
-Stop paying for power you waste.Send us your power bills. We'll show you the right mix.
+Stop paying for power you waste.Fill in the questionnaire. We'll show you the right mix.
 
 ---
 
 # Power Quality & Energy Monitoring
 URL: https://www.alttechconsortium.in/monitoring.html
 
-Fix power quality at the transformer and meter every high-value asset. Save 8–12% on your local grid and about 25% with full monitoring, so savings stay saved.
+Fix power quality at the transformer and meter every high-value asset. Save 8–12% of the power lost on your own network and about 25% with full monitoring, so savings stay saved.
 
 Power & monitoring
 
@@ -611,10 +653,8 @@ Power & monitoring
 Fix power quality at your transformer, and connect every high-value asset so savings stay saved.
 
 - 10–12%: Energy a campus transformer can lose
-- 8–12%: Saved on your local grid
+- 8–12%: Less power lost on your own network
 - ~25%: Saved by measuring and managing
-
-The problem
 
 ### You can't fix what you can't see.
 
@@ -632,29 +672,37 @@ Without data, last year's fixes quietly undo themselves.
 #### Reports take weeks
 By the time you see a problem, you've paid for it.
 
-Savings calculator
-
 ### What will your power bill save?
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-What we do
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### We get your assets to speak to you.
 No compromise on comfort for anyone in the building.
@@ -668,7 +716,7 @@ Monitor power quality → Connect assets → Dashboard → Act on the data
 
 - Contract: BOOT, with a term set for your site
 
-- You save: 8–12% on the local grid, ~25% with full monitoring
+- You save: 8–12% on your own network, ~25% with full monitoring
 
 - Bonus: Longer asset life through better maintenance
 
@@ -687,14 +735,12 @@ Every day
 #### Manage it
 Measure, monitor, manage. Savings stay saved.
 
-Free, no obligation. Rough figures are fine. We reply within 3 working days.
-
-What you get
+Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days.
 
 ### Your bill. Your site. The planet.
 
 #### You save
-8–12% on your local grid, and about 25% with full monitoring.
+8–12% on your own network, and about 25% with full monitoring.
 
 #### Your site gets
 Longer-lasting assets and problems caught early.
@@ -702,14 +748,14 @@ Longer-lasting assets and problems caught early.
 #### The planet gets
 Less power generated for losses nobody used.
 
-What you measure, you manage.Send us your power bills. We'll find the hidden losses.
+What you measure, you manage.Fill in the questionnaire. We'll find the hidden losses.
 
 ---
 
 # Chiller & HVAC Efficiency, Cleaner Air
 URL: https://www.alttechconsortium.in/cooling.html
 
-Your central AC takes nearly 60% of your power bill. We re-engineer chillers and AHUs to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.
+Your central AC takes nearly 60% of your power bill. We re-engineer chillers and air-handling units (AHUs) to use 15–30% less energy and feed them treated water: watergy savings, guaranteed.
 
 Cooling & air
 
@@ -720,8 +766,6 @@ Your central AC takes nearly 60% of your power bill. We re-engineer it to take a
 - ~60%: Of your power bill goes to the AC
 - 15–30%: Less AC energy after our tweaks
 - 30%+: Less spent feeding water to the chillers
-
-The problem
 
 ### Your AC runs your bills.
 
@@ -734,42 +778,50 @@ A large mall uses 1–1.5 lakh litres a day just to keep its chillers running.
 Rock salt, scaling and shorter pipe life add up to constant maintenance.
 
 #### Plants drift out of tune
-Small losses from equipment side to low side, every hour it runs.
+Small losses from the chillers to the air outlets, every hour it runs.
 
 #### Comfort can't slip
 Guests, patients and tenants notice the moment the AC does.
-
-Savings calculator
 
 ### What will your AC save?
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-What we do
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### We tune it, feed it and run it.
 No compromise on comfort. Zero capital on BOOT.
 
-We study the whole plant, from equipment side to low side, and fix what wastes the most first.
+We study the whole plant, from the chillers to the air outlets, and fix what wastes the most first.
 Audit the plant → Re-engineer → Switch to treated water → Run & maintain
 
-- Scope: Chillers, cooling towers, AHUs and the water that feeds them
+- Scope: Chillers, cooling towers, air-handling units and the water that feeds them
 
 - Your investment: ₹0 on BOOT, or capex paid back in under 36 months
 
@@ -782,7 +834,7 @@ Audit the plant → Re-engineer → Switch to treated water → Run & maintain
 Step 1
 
 #### Fix the plant
-Smart tweaks from equipment side to low side cut AC energy by 15–30%.
+Smart tweaks from the chillers to the air outlets cut AC energy by 15–30%.
 
 Step 2
 
@@ -794,9 +846,7 @@ Every day
 #### Keep it tuned
 Better maintenance protocols keep savings up and make your equipment last longer.
 
-Free, no obligation. Rough figures are fine. We reply within 3 working days.
-
-What you get
+Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days.
 
 ### Your bill. Your site. The planet.
 
@@ -809,7 +859,7 @@ Longer-lasting equipment and no more softener maintenance.
 #### The planet gets
 Less coal burnt for power, and less groundwater pumped.
 
-Same comfort. Smaller bill.Send us last year's power bills. We'll show you the AC's share.
+Same comfort. Smaller bill.Fill in the questionnaire. We'll show you the AC's share of your bill.
 
 ---
 
@@ -870,50 +920,56 @@ Your savings are your earnings. We bring payback in quick time, across segments 
 - NDAs that cover your whole MSME cluster
 - A greener face for your brand
 
-Savings calculator
-
 ### See it for your building.
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-And many more
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### If it uses a lot, we'll cut what it costs.
 
 Real estate Pharma Chemicals FMCG Automotive Food & beverage Temples Farms Civil engineering
 
-See it for your building.A quick questionnaire, and we'll show you where your building is losing money.
+Your building, your numbers.A quick questionnaire, and we'll show you where your building is losing money.
 
 ---
 
 # How It Works: Zero-Capital BOOT Model
 URL: https://www.alttechconsortium.in/how-it-works.html
 
-Four steps from your first email to a running water or energy system in 3–6 months. Zero capital on BOOT, or capex paid back in under 36 months.
+Four steps from your questionnaire to a running water or energy system in 3–6 months. Zero capital on BOOT, or capex paid back in under 36 months.
 
 How it works
 
 ## Four steps. Three to six months. Savings, guaranteed.
 
-Here's exactly what happens from your first email to a running system.
-
-The steps
+Here's exactly what happens from your questionnaire to a running system.
 
 ### From your bills to your savings.
 
@@ -925,41 +981,49 @@ Fill in a quick questionnaire. That is all we need to start.
 2
 
 #### Your free solution framework
-Within 3 working days: where your building is losing money, and which solutions fit.
+Within 3 working days of your answers: where your building is losing money, and which solutions fit.
 
 3
 
 #### NDA, meeting and estimate
-We sign an NDA, meet, and prepare your detailed savings estimate and plan, with savings and payback spelt out. The estimate fee is credited against your contract.
+We sign an NDA, meet, and prepare a detailed savings estimate, with savings and payback spelt out. The estimate fee is credited against your contract.
 
 4
 
 #### We build, then measure
 Running within 3–6 months. Then every saving is measured, monitored and managed.
 
-Savings calculator
-
-### See what you'll save, in ten seconds.
+### See what your site could save.
 
 Type in your daily water use (in KLD) and your monthly power bill. Your yearly savings appear as you type.
 
-Water you use a day KLD1 KLD = 1,000 litres a day
+Water you use a day
+KLD
 
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+
+Your power bill a month
+₹
+
+The total on your monthly power bill
+
+You could save – a year
+
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
 You could save, every year –
 
 Water saved –
 
-Power saved –
+Power saved (efficiency + some solar) –
 
-Carbon avoided –
+CO₂ avoided a year –
 
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+Your water price is held at today's rate, and you buy less water: we treat and reuse what you have, so fewer tankers and less fresh water. We count a conservative 40% here. The glass unit below saves 80%.
 
-Power: 15% from efficiency measures, up to 35% with rooftop solar. Water at ₹100 per kilolitre, 360 days a year. Change the rates in the full calculator.
+Open the full calculator
 
-Along the way
+We count water at ₹100 per kilolitre, below typical tanker rates of ₹110–170, over 360 days a year. Power: 15–35%, from efficiency and some rooftop solar. A full solar build saves 35–70%: see Solar. Change the rates in the full calculator.
 
 ### You get the whole team, not just the kit.
 Our engineers and green leaders stay with you after the build.
@@ -982,8 +1046,6 @@ Your team learns to run it, with capacity building on site.
 #### Investor demonstrations
 At the end of the build, we show results to investors and stakeholders.
 
-Questions
-
 ### Straight answers.
 What building owners ask us first.
 
@@ -994,10 +1056,10 @@ Sites using 50 KLD (50,000 litres a day) or more, with no upper limit: hotels, h
 You choose. On a BOOT subscription we fund it and you put up no capital: 5 years for water, a term set for your site for energy and air. Or invest yourself and get your money back in under 36 months.
 
 **Q: What happens after I send my data?**
-Within 3 working days we send you a free 2-page solution framework: how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders.
+Within 3 working days of your answers, we send you a free solution framework on how water, energy, carbon and cost connect at your site, and how we save on all four. To go further, we sign an NDA with your company, meet, and prepare a detailed savings estimate. Its fee is credited against your contract if you go ahead. If you're an SME, the NDA can include your MSME cluster's stakeholders.
 
-**Q: Is the estimate free?**
-The 2-page solution framework is free. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead.
+**Q: Is it free?**
+Yes. The free solution framework costs you nothing. The detailed savings estimate carries a fee, which we credit against your contract when you go ahead.
 
 **Q: What should we prepare?**
 Your recent water and power bills and basic details of your site. We bring the solutions: using less and making your own water or energy, with smart controls where they help.
@@ -1013,11 +1075,9 @@ Implementation never runs past 3 to 6 months. Then we measure, monitor and manag
 - Communication material for your stakeholders
 - Training and capacity building for your team
 
-Step 1
-
 ### Find out where you're losing money.
 
-A quick questionnaire today. Within 3 working days, a free solution framework for your building.
+A quick questionnaire today. Your free solution framework within 3 working days.
 
 ---
 
@@ -1036,8 +1096,6 @@ We design, fund, build and run water, energy and air systems for buildings. Prof
 - 3,000+: Energy audits led
 - 200M+ sq ft: Of sustainability consulting
 
-Why AltTech
-
 ### We fund it. We build it. We prove it.
 Business growth, profit and sustainability can't exist in isolation. So we make them pay for each other.
 
@@ -1052,21 +1110,19 @@ Every saving is measured against a defined payback period.
 
 Sister organisation AltTech Foundation is a non-government, not-for-profit, industry-led and industry-managed trust. It works on sustainability education and action. See what it does on our We give back page, or visit alttech.foundation ↗
 
-Meet the team
-
 ### The people who answer for your savings.
 
 #### Mentors
 
 HC
 
-#### Dr. Hariharan Chandrashekar
+#### Dr Hariharan Chandrashekar
 Mentor
 Thirty years on zero-energy buildings, free from the grid for energy, water and waste.
 Founder, BCIL AltTech Foundation
 
 **Q: Full profile**
-Dr. Hariharan is an environmental economist, entrepreneur, sustainability professional, mentor, writer, policy advocate and urban analyst. He is founder of BCIL AltTech Foundation, a non-government, not-for-profit, industry-led and industry-managed trust. His work over thirty years has focused on zero-energy development strategies for buildings, with freedom from the grid for energy, water and waste.
+Dr Hariharan is an environmental economist, entrepreneur, sustainability professional, mentor, writer, policy advocate and urban analyst. He is founder of BCIL AltTech Foundation, a non-government, not-for-profit, industry-led and industry-managed trust. His work over thirty years has focused on zero-energy development strategies for buildings, with freedom from the grid for energy, water and waste.
 
 UV
 
@@ -1130,8 +1186,6 @@ We give back
 
 We put our net proceeds back into sustainability education and action, with our sister organisation, AltTech Foundation.
 
-Where the money goes
-
 ### Three programmes. One planet.
 Every project you do with us helps fund these. Each one is run by AltTech Foundation.
 
@@ -1144,18 +1198,11 @@ Eco-education and water literacy for schoolchildren in government and corporatio
 #### WOW Action Forum
 A regular forum where experts and city leaders take on urban water problems, in public.
 
-Our sister organisation
-
-### AltTech Foundation
+### AltTech Foundation, our sister organisation
 
 A non-government, not-for-profit, industry-led and industry-managed trust. It runs our education and action programmes, from schools to city halls.
 
-Why we do it
-
-### We have to mend, like there's no tomorrow.
-The last hundred years did real damage. Business can undo it, and make money doing it.
-
-Work with us.We better your bottom line, while we do our bit to heal the planet.
+We have to mend, like there's no tomorrow.The last hundred years did real damage. Business can undo it, and make money doing it. Work with us.
 
 ---
 
@@ -1169,8 +1216,6 @@ Resources
 ## Straight talk on water, energy and air.
 
 Essays and ideas from our team on Net Zero Water, Net Zero Energy and watergy: how buildings and cities use water, energy and air, and how to use all three better.
-
-Essays
 
 ### Read, then ask us.
 
@@ -1192,89 +1237,83 @@ URL: https://www.alttechconsortium.in/calculator.html
 
 Type in your building's daily water use and monthly power use. See the water, power, carbon and rupees you can save every year.
 
-Savings calculator
-
 ## See what your building can save.
 
-Type in your daily water use and your monthly power bill. See the water, power, carbon and money your building can save every year.
+Two numbers: the water you use a day and your monthly power bill. You get the yearly savings in water, power, carbon and rupees.
 
-### Your site
+Water you use a day
+KLD
 
-Water you use a day KLD1 KLD = 1,000 litres a day
-Your power bill a month ₹The total on your monthly power bill
+1 KLD = 1,000 litres a day
+We work with sites using 50 KLD (50,000 litres a day) or more, so water is left out of this total. Your power savings still count.
 
-### Your rates (change to yours)
+Your power bill a month
+₹
 
-What you pay for water ₹ per kilolitreTanker or municipal rate
-What you pay per unit of power ₹ per unitTurns your bill into units, for the carbon figure
-We work with sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
+The total on your monthly power bill
 
-You could save, every year – Water – · Power –
+**Q: Change the rates ₹100 per kilolitre · ₹10 per unit **
 
-#### Water
+What you pay for water
+₹ per KL
+
+Tanker or municipal rate
+
+What you pay per unit of power
+₹ per unit
+
+Turns your bill into units, for the carbon figure
+
+You could save, every year –
+Water–
+Power–
+CO₂ avoided a year–
+
+Free. We check these figures against your real bills and reply within 3 working days. These figures do not count a full solar build, which will increase your savings.
+
+### Water
 You use a year –
 You save (40%) –
 Energy in that water –
-Carbon avoided –
+CO₂ avoided –
 
-#### Power
+### Power
 Your power bill a year –
 Efficiency measures (15%) –
 Rooftop solar (up to 20% more) –
 You save –
 Units saved –
-Carbon avoided –
-
-Total carbon avoided a year –
-
-Your free solution framework turns these into a plan for your site.
-
-How we calculate
-
-### Simple sums. Your numbers.
-An estimate to start the conversation. Your free solution framework works from your real bills and site.
-
-#### Water
-The calculator counts 360 days a year and assumes we save 40% of the water you use, by cutting waste and reusing what you already have. Every 1,000 litres you don't have to pump and treat saves about 3 kWh of energy (with pumps running at 60–70% efficiency), and every kWh avoids 0.8 kg of CO₂.
-
-#### Power
-Energy savings run from 15% of your power bill, through efficiency measures, to 35% when rooftop solar is added. Anything above 15% needs rooftop solar. Carbon is counted at the power station: each unit saved avoids four units of fuel energy, at 0.8 kg of CO₂ each. Your rate per unit turns the bill into units.
-
-Want the real numbers?Fill in a quick questionnaire. In 3 working days, a free 2-page solution framework for your site.
+CO₂ avoided a year –
 
 ---
 
 # Free Water & Energy Solution Framework
 URL: https://www.alttechconsortium.in/contact.html
 
-Fill in a quick questionnaire. Within 3 working days, get a free 2-page solution framework: your building's water, energy, carbon and cost, and how to save on all four.
+Fill in a quick questionnaire. Within 3 working days of your answers, get a free solution framework: your building's water, energy, carbon and cost, and how to save on all four.
 
 Contact
 
 ## Start with a free solution framework.
 
-Fill in a quick questionnaire. Within 3 working days, Rangarajan or Surabhi sends you a free 2-page solution framework: the water, energy, carbon and cost picture of your building.
+Rangarajan or Surabhi reads every questionnaire and writes your free solution framework themselves.
 
 ### Where is your building losing money?
 
-Fill in a quick questionnaire about your site. Within 3 working days you get a free 2-page solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.
+A free solution framework: how water, energy, carbon and cost connect in your building, and how we save on all four.
 
 For sites using 50 KLD (50,000 litres a day) or more. The more you use, the more you save.
 
-Free, no obligation. Rough figures are fine. We reply within 3 working days.
-Prefer to talk first? Write to rangarajan@alttech.foundation or call +91 98454 50543.
-
-What happens next
+Free, no obligation. Rough figures are fine. Your free solution framework arrives within 3 working days.
+Prefer to talk first? Email rangarajan@alttech.foundation Call +91 98454 50543
 
 ### We reply with a plan, not a pitch.
 
-1 Within 3 working days, we send your free 2-page solution framework: water, energy, carbon and cost, and how we save on all four.
+1 Within 3 working days of your answers, we send your free solution framework on water, energy, carbon and cost, and how we save on all four.
 
 2 We sign an NDA, meet you, and prepare a detailed savings estimate. Its fee is credited against your contract.
 
-3 You get a solution plan with savings and payback.
-
-Prefer to talk?
+3 We invest, design and build the solutions. You pay on measured savings. Prefer to fund it yourself? You earn it back in under 36 months.
 
 ### Call or write.
 
